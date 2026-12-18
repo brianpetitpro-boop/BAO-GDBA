@@ -313,63 +313,102 @@ async function initAddForm() {
   initScanner("openScanner", value => { $("code_barres").value = value; });
 }
 
+
 /* ---------- Scanner vidéo partagé par Recherche et Ajouter ---------- */
-let cameraStream = null;
+
+let scannerControls = null;
 let scanning = false;
+
 async function initScanner(buttonId, onCodeRead) {
   const button = $(buttonId);
   if (!button) return;
+
   button.onclick = async () => {
-    $("scannerCard").classList.remove("hidden");
-    $("scanStatus").textContent = "Demande d’autorisation à Chrome…";
+    const scannerCard = $("scannerCard");
+    const video = $("video");
+    const status = $("scanStatus");
+
+    scannerCard.classList.remove("hidden");
+    status.textContent = "Préparation de la caméra…";
+
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-      $("scanStatus").textContent = "La caméra nécessite une adresse HTTPS et un navigateur compatible.";
+      status.textContent =
+        "La caméra nécessite une connexion HTTPS et un navigateur compatible.";
       return;
     }
+
+    if (!window.ZXingBrowser?.BrowserMultiFormatReader) {
+      status.textContent =
+        "Le lecteur de codes-barres n'a pas pu être chargé. Vérifie ta connexion Internet.";
+      return;
+    }
+
+    stopScanner(false);
+
     try {
-      cameraStream = await navigator.mediaDevices.getUserMedia({
-        video: {facingMode:{ideal:"environment"}}, audio:false
-      });
-      $("video").srcObject = cameraStream;
-      await $("video").play();
-      if (!("BarcodeDetector" in window)) {
-        $("scanStatus").textContent = "Caméra activée, mais lecture automatique non disponible sur ce navigateur.";
-        return;
-      }
-      const detector = new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]});
-      $("scanStatus").textContent = "Place le code devant l’objectif.";
+      const reader = new ZXingBrowser.BrowserMultiFormatReader();
+
       scanning = true;
-      while (cameraStream && scanning) {
-        const video = $("video");
-        if (video.readyState >= 2) {
-          const codes = await detector.detect(video);
-          if (codes.length) {
-            const code = codes[0].rawValue;
+      status.textContent = "Ouverture de la caméra…";
+
+      scannerControls = await reader.decodeFromVideoDevice(
+        undefined,
+        video,
+        (result, error) => {
+          if (!scanning) return;
+
+          if (result) {
+            const code = result.getText();
+
+            scanning = false;
+            status.textContent = "Code lu : " + code;
+
             onCodeRead(code);
-            $("scanStatus").textContent = "Code lu : " + code;
-            stopScanner();
-            break;
+            stopScanner(false);
           }
         }
-        await new Promise(resolve => setTimeout(resolve, 180));
+      );
+
+      if (scanning) {
+        status.textContent = "Caméra activée. Place le code-barres devant l'objectif.";
       }
+
     } catch (error) {
-      $("scanStatus").textContent = "Impossible d’ouvrir la caméra : " + error.message;
+      scanning = false;
       stopScanner(false);
+
+      status.textContent =
+        "Impossible d'ouvrir la caméra : " + error.message;
     }
-     
   };
+
   $("closeScanner").onclick = () => stopScanner();
 }
+
 function stopScanner(hide = true) {
   scanning = false;
-  if (cameraStream) {
-    cameraStream.getTracks().forEach(track => track.stop());
-    cameraStream = null;
+
+  if (scannerControls) {
+    scannerControls.stop();
+    scannerControls = null;
   }
-  if ($("video")) $("video").srcObject = null;
-  if (hide) $("scannerCard")?.classList.add("hidden");
+
+  const video = $("video");
+
+  if (video) {
+    if (video.srcObject) {
+      video.srcObject.getTracks().forEach(track => track.stop());
+      video.srcObject = null;
+    }
+
+    video.pause();
+  }
+
+  if (hide) {
+    $("scannerCard")?.classList.add("hidden");
+  }
 }
+
 
 /* ---------- Démarrage : détecte la page et initialise ses fonctions ---------- */
 (async function startApplication() {
