@@ -343,12 +343,12 @@ body {
 /* CERCLES : beaucoup plus discrets */
 .tile::before,
 .tile::after {
-  opacity: .22;
+  opacity: .42;
 }
 
 .tile-geant::before,
 .tile-geant::after {
-  opacity: .16;
+  opacity: .36;
 }
 
 /* MOBILE : cartes moins hautes et moins de vide */
