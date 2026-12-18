@@ -426,3 +426,8 @@ body {
     font-size: 1.35rem;
   }
 }
+
+/* Suppression des boutons ronds avec flèche */
+.tile-arrow {
+display: none !important;
+}
