@@ -11,129 +11,136 @@
  * - le site doit être servi en HTTPS ;
  * - l'utilisateur doit autoriser l'accès à la caméra ;
  * - la bibliothèque ZXing doit avoir été chargée avant ce fichier.
+
+/*
+ * SCANNER.JS — lecteur de codes-barres
+ * Retour à decodeFromVideoDevice(), utilisé dans l'ancienne version.
  */
 (() => {
   "use strict";
 
-  let activeControls = null;
-  let activeStream = null;
-  let isScanning = false;
+  let controls = null;
+  let scanning = false;
+  let starting = false;
 
-  const byId = id => document.getElementById(id);
+  const $ = id => document.getElementById(id);
 
-  /** Arrête proprement le lecteur et chaque piste caméra. */
-  function stopScanner(hidePanel = true) {
-    isScanning = false;
+  function stopScanner(hide = true) {
+    scanning = false;
+    starting = false;
 
-    // ZXing renvoie un objet de contrôle qui arrête sa boucle de lecture.
-    if (activeControls) {
-      try { activeControls.stop(); } catch (error) {
-        console.warn("Arrêt ZXing :", error);
+    if (controls) {
+      try { controls.stop(); } catch (e) {
+        console.warn("Arrêt ZXing :", e);
       }
-      activeControls = null;
+      controls = null;
     }
 
-    // On arrête également les pistes directement : cela libère la caméra
-    // même si le navigateur ou la bibliothèque conserve encore le flux.
-    const video = byId("video");
-    const stream = activeStream || video?.srcObject;
-    if (stream && typeof stream.getTracks === "function") {
-      stream.getTracks().forEach(track => track.stop());
-    }
-    activeStream = null;
-
+    const video = $("video");
     if (video) {
+      const stream = video.srcObject;
+      if (stream?.getTracks) {
+        stream.getTracks().forEach(track => track.stop());
+      }
       video.pause();
       video.srcObject = null;
     }
 
-    if (hidePanel) byId("scannerCard")?.classList.add("hidden");
+    if (hide) $("scannerCard")?.classList.add("hidden");
   }
 
-  /**
-   * Démarre la caméra à la suite d'un clic utilisateur.
-   * onRead reçoit la chaîne décodée, par exemple un EAN-13.
-   */
   async function startScanner(onRead) {
-    const panel = byId("scannerCard");
-    const video = byId("video");
-    const status = byId("scanStatus");
+    const panel = $("scannerCard");
+    const video = $("video");
+    const status = $("scanStatus");
 
-    if (!panel || !video || !status) return;
+    if (!panel || !video || !status || starting || scanning) return;
+
     stopScanner(false);
     panel.classList.remove("hidden");
     status.textContent = "Préparation de la caméra…";
 
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-      status.textContent = "La caméra nécessite HTTPS. Ouvre le site avec son adresse GitHub Pages.";
+      status.textContent = "La caméra nécessite une connexion HTTPS.";
       return;
     }
+
     if (!window.ZXingBrowser?.BrowserMultiFormatReader) {
-      status.textContent = "Le lecteur de codes-barres n'a pas été chargé. Vérifie la connexion Internet puis recharge la page.";
+      status.textContent = "Le lecteur de codes-barres n'a pas été chargé. Recharge la page.";
       return;
     }
+
+    starting = true;
 
     try {
-      // Demande explicitement la caméra arrière lorsqu'elle est disponible.
       const reader = new ZXingBrowser.BrowserMultiFormatReader();
-      isScanning = true;
-      status.textContent = "Demande d'accès à la caméra…";
+      scanning = true;
+      status.textContent = "Ouverture de la caméra…";
 
-      // decodeFromConstraints laisse ZXing gérer le flux vidéo et le cycle
-      // de lecture. facingMode=environment demande la caméra arrière à Safari.
-      const controlsPromise = reader.decodeFromConstraints(
-        {
-          audio: false,
-          video: {
-            facingMode: { ideal: "environment" },
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          }
-        },
+      // Méthode utilisée dans l'ancienne version fonctionnelle.
+      const newControls = await reader.decodeFromVideoDevice(
+        undefined,
         video,
         (result, error) => {
-          if (!isScanning || !result) return;
-          const decodedText = result.getText();
-          isScanning = false;
-          status.textContent = "Code lu : " + decodedText;
-          // Le contrôle est arrêté juste après sa résolution ci-dessous.
-          try { onRead(decodedText); }
-          catch (callbackError) { console.error("Traitement du code lu :", callbackError); }
+          if (!scanning || !result) return;
+
+          const code = result.getText();
+          scanning = false;
+          status.textContent = "Code lu : " + code;
+
+          stopScanner(false);
+
+          try {
+            onRead(code);
+          } catch (e) {
+            console.error("Erreur de traitement du code :", e);
+          }
         }
       );
 
-      const controls = await controlsPromise;
-      // Le lecteur peut être fermé pendant l'ouverture de la caméra.
-      if (isScanning) {
-        activeControls = controls;
-        const stream = video.srcObject;
-        if (stream && typeof stream.getTracks === "function") activeStream = stream;
-        status.textContent = "Caméra activée. Place le code-barres dans l'image.";
+      starting = false;
+
+      if (scanning) {
+        controls = newControls;
+        status.textContent =
+          "Caméra activée. Place le code-barres dans l'image.";
       } else {
-        controls?.stop?.();
-        stopScanner(false);
+        newControls?.stop?.();
       }
 
     } catch (error) {
+      scanning = false;
+      starting = false;
       stopScanner(false);
-      const message = error?.name === "NotAllowedError"
-        ? "Accès caméra refusé. Autorise la caméra dans les réglages de Safari."
-        : error?.name === "NotFoundError"
-          ? "Aucune caméra compatible n'a été trouvée."
-          : "Impossible d'ouvrir la caméra : " + (error?.message || "erreur inconnue");
-      status.textContent = message;
+
+      console.error("Erreur scanner :", error);
+
+      if (error.name === "NotAllowedError") {
+        status.textContent = "Accès caméra refusé. Autorise la caméra dans les réglages du navigateur.";
+      } else if (error.name === "NotFoundError") {
+        status.textContent = "Aucune caméra compatible trouvée.";
+      } else {
+        status.textContent = "Impossible d'ouvrir la caméra : " +
+          (error.message || "erreur inconnue");
+      }
     }
   }
 
-  /** Relie un bouton à la fonction de lecture voulue pour cette page. */
   function attach(buttonId, onRead) {
-    const button = byId(buttonId);
+    const button = $(buttonId);
     if (!button) return;
+
     button.addEventListener("click", () => startScanner(onRead));
-    byId("closeScanner")?.addEventListener("click", () => stopScanner(true));
+
+    const close = $("closeScanner");
+    if (close && !close.dataset.scannerBound) {
+      close.dataset.scannerBound = "true";
+      close.addEventListener("click", () => stopScanner(true));
+    }
   }
 
-  // API volontairement réduite : les autres fichiers ne manipulent pas
-  // directement les objets caméra ou les contrôles ZXing.
-  window.PinceauScanner = { attach, stop: stopScanner };
+  window.PinceauScanner = {
+    attach,
+    stop: stopScanner
+  };
 })();
