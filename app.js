@@ -1,430 +1,329 @@
-/* APPLICATION PINCEAU FINDER
-   Ce fichier regroupe la connexion, les fonctions communes et le code propre
-   aux pages Recherche, Recherche+, Ajouter et Inventaire. */
+/*
+ * APP.JS — cœur de l'application Pinceau Finder
+ * =============================================
+ * Responsabilités de ce fichier :
+ * 1. créer le client Supabase ;
+ * 2. gérer la connexion et la déconnexion ;
+ * 3. fournir les fonctions communes de lecture et d'affichage ;
+ * 4. initialiser les fonctions correspondant à la page ouverte.
+ *
+ * Le scanner, l'inventaire visuel et Excel sont séparés dans leurs propres
+ * fichiers : un module ne doit pas contenir le CSS ou le code d'un autre.
+ */
+(() => {
+  "use strict";
 
-"use strict";
+  const $ = id => document.getElementById(id);
+  const TABLE = "pinceaux";
 
-/* ---------- Connexion et fonctions communes ---------- */
-const supabaseClient = window.supabase.createClient(
-  window.PINCEAU_SUPABASE_URL,
-  window.PINCEAU_SUPABASE_ANON_KEY
-);
-const TABLE = "pinceaux";
-const $ = id => document.getElementById(id);
+  if (!window.supabase?.createClient) {
+    console.error("Supabase JS n'est pas chargé.");
+    return;
+  }
+  if (!window.PINCEAU_SUPABASE_URL || !window.PINCEAU_SUPABASE_ANON_KEY) {
+    console.error("La configuration Supabase est absente de config.js.");
+    return;
+  }
 
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[char]));
-}
-function normalize(value) {
-  return String(value ?? "").trim().toLocaleLowerCase("fr");
-}
-async function currentUser() {
-  const { data, error } = await supabaseClient.auth.getUser();
-  if (error) throw error;
-  return data.user;
-}
-async function signOut() {
-  await supabaseClient.auth.signOut();
-  location.reload();
-}
-async function loadUserPinceaux() {
-  const { data, error } = await supabaseClient.from(TABLE).select("*")
-    .order("ligne", { ascending: true }).order("colonne", { ascending: true });
-  if (error) throw error;
-  return data || [];
-}
-function loginMarkup() {
-  return `<section class="card auth-card">
-    <h2>Connexion</h2>
-    <p class="small">Connecte-toi pour accéder à la base de pinceaux de ton magasin.</p>
-    <label for="authEmail">Adresse e-mail</label>
-    <input id="authEmail" type="email" autocomplete="username" placeholder="nom@exemple.fr">
-    <label for="authPassword">Mot de passe</label>
-    <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mot de passe">
-    <div class="actions"><button class="primary" id="loginBtn">Se connecter</button></div>
-    <p class="small" id="authMessage" role="status"></p>
-  </section>`;
-}
-async function setupAuth(onConnected) {
-  const { data, error } = await supabaseClient.auth.getUser();
-  const user = error ? null : data.user;
- if (user) {
-  $("appContent")?.classList.remove("hidden");
-  $("headerActions")?.classList.remove("hidden");
+  const db = window.supabase.createClient(
+    window.PINCEAU_SUPABASE_URL,
+    window.PINCEAU_SUPABASE_ANON_KEY
+  );
 
-  // Active le bouton de déconnexion
-  $("logoutBtn").onclick = signOut;
+  /** Échappe les caractères HTML avant insertion dans une chaîne HTML. */
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+  }
+  const normalize = value => String(value ?? "").trim().toLocaleLowerCase("fr");
 
-  await onConnected(user);
-  return;
-}
-  const login = $("loginArea");
-  if (login) {
-    login.innerHTML = loginMarkup();
-    $("loginBtn").onclick = async () => {
-      $("authMessage").textContent = "Connexion en cours…";
-      const { error: signInError } = await supabaseClient.auth.signInWithPassword({
+  async function getCurrentUser() {
+    const { data, error } = await db.auth.getUser();
+    if (error) throw error;
+    return data.user;
+  }
+
+  async function loadUserPinceaux() {
+    const { data, error } = await db.from(TABLE).select("*")
+      .order("ligne", { ascending: true })
+      .order("colonne", { ascending: true });
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function signOut() {
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+    window.location.reload();
+  }
+
+  /** Construit le formulaire de connexion. */
+  function renderLogin() {
+    const area = $("loginArea");
+    if (!area) return;
+    area.innerHTML = `
+      <section class="card auth-card">
+        <h2>Connexion</h2>
+        <p class="small">Connecte-toi pour accéder à l'inventaire de pinceaux.</p>
+        <label for="authEmail">Adresse e-mail</label>
+        <input id="authEmail" type="email" autocomplete="username">
+        <label for="authPassword">Mot de passe</label>
+        <input id="authPassword" type="password" autocomplete="current-password">
+        <div class="actions"><button class="primary" id="loginBtn" type="button">Se connecter</button></div>
+        <p id="authMessage" class="small" role="status"></p>
+      </section>`;
+    $("loginBtn").addEventListener("click", async () => {
+      const message = $("authMessage");
+      message.textContent = "Connexion en cours…";
+      const { error } = await db.auth.signInWithPassword({
         email: $("authEmail").value.trim(),
         password: $("authPassword").value
       });
-      if (signInError) $("authMessage").textContent = signInError.message;
-      else location.reload();
+      if (error) message.textContent = "Connexion impossible : " + error.message;
+      else window.location.reload();
+    });
+  }
+
+  /** Vérifie la session avant de révéler le contenu protégé. */
+  async function requireAuthentication() {
+    let user = null;
+    try { user = await getCurrentUser(); }
+    catch (error) { console.warn("Vérification de session :", error); }
+
+    if (!user) {
+      renderLogin();
+      return null;
+    }
+
+    $("loginArea")?.replaceChildren();
+    $("appContent")?.classList.remove("hidden");
+    $("headerActions")?.classList.remove("hidden");
+    $("logoutBtn")?.addEventListener("click", signOut);
+    return user;
+  }
+
+  function typologyClass(value) {
+    const v = normalize(value);
+    if (v.includes("aquarelle")) return "typologie-aquarelle";
+    if (v.includes("huile")) return "typologie-huile";
+    if (v.includes("scolaire")) return "typologie-scolaire";
+    if (v.includes("multi")) return "typologie-multi";
+    return "";
+  }
+
+  function brushCard(record) {
+    const fibre = record.fibres_naturelles ? "Naturelles"
+      : record.fibres_synthetiques ? "Synthétiques" : "Non renseignées";
+    return `<article class="result ${typologyClass(record.typologie)}">
+      <div class="itemtop">
+        <strong>${escapeHtml(record.marque || "Marque non renseignée")} · ${escapeHtml(record.famille || "Famille non renseignée")}</strong>
+        <span class="pill">${escapeHtml(record.typologie || "—")}</span>
+      </div>
+      <div class="loc">
+        <div><span class="small">COLONNE</span><strong>${escapeHtml(record.colonne || "—")}</strong></div>
+        <div><span class="small">LIGNE</span><strong>${escapeHtml(record.ligne || "—")}</strong></div>
+      </div>
+      <div class="itemmeta">
+        Taille : ${escapeHtml(record.taille || "—")}<br>
+        Forme : ${escapeHtml(record.forme_pointe || "—")}<br>
+        Fibres : ${escapeHtml(fibre)}<br>
+        Code-barres : ${escapeHtml(record.code_barres || "—")}<br>
+        Référence : ${escapeHtml(record.reference_magasin || "—")}
+      </div>
+      ${record.commentaire ? `<p class="itemmeta"><strong>Commentaire :</strong> ${escapeHtml(record.commentaire)}</p>` : ""}
+      <div class="actions">
+        <a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(record.id)}">Modifier</a>
+        <button class="danger" type="button" data-delete-id="${escapeHtml(record.id)}">Supprimer</button>
+      </div>
+    </article>`;
+  }
+
+  function renderResults(target, rows) {
+    const container = $(target);
+    if (!container) return;
+    container.innerHTML = rows.length
+      ? rows.map(brushCard).join("")
+      : '<p class="small">Aucun pinceau ne correspond à ces critères.</p>';
+    container.querySelectorAll("[data-delete-id]").forEach(button => {
+      button.addEventListener("click", () => deleteBrush(button.dataset.deleteId));
+    });
+  }
+
+  async function deleteBrush(id) {
+    if (!window.confirm("Supprimer définitivement cette fiche ?")) return;
+    const { error } = await db.from(TABLE).delete().eq("id", id);
+    if (error) window.alert("Suppression impossible : " + error.message);
+    else window.location.reload();
+  }
+
+  async function initQuickSearch() {
+    const rows = await loadUserPinceaux();
+    const run = () => {
+      const value = normalize($("query").value);
+      if (!value) { $("searchResults").replaceChildren(); return; }
+      renderResults("searchResults", rows.filter(row =>
+        normalize(row.code_barres) === value || normalize(row.reference_magasin) === value
+      ));
+    };
+    $("searchBtn").addEventListener("click", run);
+    $("query").addEventListener("keydown", event => {
+      if (event.key === "Enter") run();
+    });
+    window.PinceauScanner?.attach("scanBtn", value => {
+      $("query").value = value;
+      run();
+    });
+  }
+
+  async function initAdvancedSearch() {
+    const rows = await loadUserPinceaux();
+    const fields = [
+      ["colonne","adv_colonne"], ["ligne","adv_ligne"], ["marque","adv_marque"],
+      ["famille","adv_famille"], ["typologie","adv_typologie"],
+      ["forme_pointe","adv_forme_pointe"], ["taille","adv_taille"],
+      ["code_barres","adv_code_barres"], ["reference_magasin","adv_reference_magasin"]
+    ];
+    $("advancedSearchBtn").addEventListener("click", () => {
+      const criteria = fields.map(([field,id]) => [field, $(id).value.trim()])
+        .filter(([,value]) => value !== "");
+      const fibre = $("adv_fibres").value;
+      const comment = normalize($("adv_commentaire").value);
+      if (!criteria.length && !fibre && !comment) {
+        $("searchResults").innerHTML = '<p class="small">Renseigne au moins un critère.</p>';
+        return;
+      }
+      const matches = rows.filter(row => {
+        const fieldsMatch = criteria.every(([field,value]) =>
+          normalize(row[field]) === normalize(value));
+        const fibreMatch = !fibre ||
+          (fibre === "naturelles" && row.fibres_naturelles === true) ||
+          (fibre === "synthetiques" && row.fibres_synthetiques === true);
+        return fieldsMatch && fibreMatch &&
+          (!comment || normalize(row.commentaire).includes(comment));
+      });
+      renderResults("searchResults", matches);
+    });
+    $("resetAdvancedBtn").addEventListener("click", () => {
+      fields.forEach(([,id]) => { $(id).value = ""; });
+      $("adv_fibres").value = "";
+      $("adv_commentaire").value = "";
+      $("searchResults").replaceChildren();
+    });
+    window.PinceauScanner?.attach("advScanBtn", value => {
+      $("adv_code_barres").value = value;
+      $("advancedSearchBtn").click();
+    });
+  }
+
+  function readForm() {
+    const fibre = document.querySelector('input[name="type_fibres"]:checked')?.value || "aucune";
+    return {
+      colonne: $("colonne").value.trim(),
+      ligne: $("ligne").value.trim(),
+      taille: $("taille").value.trim(),
+      marque: $("marque").value,
+      famille: $("famille").value.trim(),
+      typologie: $("typologie").value,
+      forme_pointe: $("forme_pointe").value,
+      fibres_naturelles: fibre === "naturelles",
+      fibres_synthetiques: fibre === "synthetiques",
+      code_barres: $("code_barres").value.trim(),
+      reference_magasin: $("reference_magasin").value.trim(),
+      commentaire: $("commentaire").value.trim()
     };
   }
-}
 
-/* ---------- Présentation commune des fiches ---------- */
-function typologieClass(typologie) {
-  const value = normalize(typologie);
-  if (value.includes("aquarelle")) return "typologie-aquarelle";
-  if (value.includes("huile")) return "typologie-huile";
-  if (value.includes("scolaire")) return "typologie-scolaire";
-  if (value.includes("multi")) return "typologie-multi";
-  return "";
-}
-function brushCard(record) {
-  const fibres = record.fibres_naturelles ? "Naturelles"
-    : record.fibres_synthetiques ? "Synthétiques" : "Non renseignées";
-  return `<article class="result ${typologieClass(record.typologie)}">
-    <div class="itemtop">
-      <strong>${esc(record.marque || "Marque non renseignée")} · ${esc(record.famille || "Famille non renseignée")}</strong>
-      <span class="pill">${esc(record.typologie || "—")}</span>
-    </div>
-    <div class="loc">
-      <div><span class="small">COLONNE</span><strong>${esc(record.colonne || "—")}</strong></div>
-      <div><span class="small">LIGNE</span><strong>${esc(record.ligne || "—")}</strong></div>
-    </div>
-    <div class="itemmeta">
-      Taille : ${esc(record.taille || "Non renseignée")}<br>
-      Forme de pointe : ${esc(record.forme_pointe || "Non renseignée")}<br>
-      Fibres : ${esc(fibres)}<br>
-      Code-barres : ${esc(record.code_barres || "—")}<br>
-      Référence magasin : ${esc(record.reference_magasin || "—")}
-    </div>
-    ${record.commentaire ? `<div class="itemmeta"><strong>Commentaire :</strong> ${esc(record.commentaire)}</div>` : ""}
-    <div class="actions">
-      <a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(record.id)}">Modifier</a>
-      <button class="danger" data-delete="${esc(record.id)}">Supprimer</button>
-    </div>
-  </article>`;
-}
-function showResults(containerId, rows) {
-  const container = $(containerId);
-  if (!container) return;
-  container.innerHTML = rows.length
-    ? rows.map(brushCard).join("")
-    : '<p class="small">Aucun pinceau ne correspond aux critères renseignés.</p>';
-  container.querySelectorAll("[data-delete]").forEach(button => {
-    button.addEventListener("click", () => deleteRecord(button.dataset.delete));
-  });
-}
-async function deleteRecord(id) {
-  if (!confirm("Supprimer définitivement cette fiche ?")) return;
-  const { error } = await supabaseClient.from(TABLE).delete().eq("id", id);
-  if (error) alert("Suppression impossible : " + error.message);
-  else location.reload();
-}
-
-/* ---------- Recherche rapide : référence ou code-barres seulement ---------- */
-async function initQuickSearch() {
-  const records = await loadUserPinceaux();
-  const run = () => {
-    const query = normalize($("query").value);
-    if (!query) { $("searchResults").innerHTML = ""; return; }
-    const matches = records.filter(record =>
-      [record.reference_magasin, record.code_barres].some(value => normalize(value) === query)
-    );
-    showResults("searchResults", matches);
-  };
-  $("searchBtn").onclick = run;
-  $("query").addEventListener("keydown", event => {
-    if (event.key === "Enter") run();
-  });
-  initScanner("scanBtn", value => { $("query").value = value; run(); });
-}
-
-/* ---------- Recherche+ : critères combinés, champs vides ignorés ---------- */
-async function initAdvancedSearch() {
-  const records = await loadUserPinceaux();
-  const fields = [
-    ["colonne", "adv_colonne"], ["ligne", "adv_ligne"],
-    ["marque", "adv_marque"], ["famille", "adv_famille"],
-    ["typologie", "adv_typologie"], ["forme_pointe", "adv_forme_pointe"],
-    ["taille", "adv_taille"], ["code_barres", "adv_code_barres"],
-    ["reference_magasin", "adv_reference_magasin"]
-  ];
-  $("advancedSearchBtn").onclick = () => {
-    const criteria = fields.map(([field, id]) => [field, $(id).value.trim()])
-      .filter(([, value]) => value !== "");
-    const fibre = $("adv_fibres").value;
-    const comment = normalize($("adv_commentaire").value);
-    if (!criteria.length && !fibre && !comment) {
-      $("searchResults").innerHTML = '<p class="small">Renseigne au moins un critère avant de lancer la recherche.</p>';
-      return;
-    }
-    const matches = records.filter(record => {
-      const fieldMatch = criteria.every(([field, value]) => normalize(record[field]) === normalize(value));
-      const fibreMatch = !fibre ||
-        (fibre === "naturelles" && record.fibres_naturelles === true) ||
-        (fibre === "synthetiques" && record.fibres_synthetiques === true);
-      const commentMatch = !comment || normalize(record.commentaire).includes(comment);
-      return fieldMatch && fibreMatch && commentMatch;
-    });
-    showResults("searchResults", matches);
-  };
-  $("resetAdvancedBtn").onclick = () => {
-    fields.forEach(([, id]) => { $(id).value = ""; });
-    $("adv_fibres").value = "";
-    $("adv_commentaire").value = "";
-    $("searchResults").innerHTML = "";
-  };
-   initScanner("advScanBtn", value => {
-  $("adv_code_barres").value = value;
-  $("advancedSearchBtn").click();
-});
-}
-
-/* ---------- Inventaire et tri des tailles ---------- */
-function sizeForSort(value) {
-  const text = String(value || "").trim().replace(",", ".");
-  if (!text) return Number.POSITIVE_INFINITY;
-  const fraction = text.match(/^(\d+(?:\.\d+)?)\s*\/\s*0$/);
-  if (fraction) return -Number(fraction[1]);
-  const number = Number(text);
-  return Number.isFinite(number) ? number : Number.POSITIVE_INFINITY;
-}
-function compareBrushes(a, b) {
-  const column = String(a.colonne || "").localeCompare(String(b.colonne || ""), "fr", {numeric:true,sensitivity:"base"});
-  if (column) return column;
-  const line = String(a.ligne || "").localeCompare(String(b.ligne || ""), "fr", {numeric:true,sensitivity:"base"});
-  if (line) return line;
-  const sizeDiff = sizeForSort(a.taille) - sizeForSort(b.taille);
-  if (sizeDiff) return sizeDiff;
-  return String(a.taille || "").localeCompare(String(b.taille || ""), "fr", {numeric:true});
-}
-async function initInventory() {
-  const records = await loadUserPinceaux();
-  const render = () => {
-    const column = normalize($("filterColonne").value);
-    const line = normalize($("filterLigne").value);
-    const filtered = records.filter(record =>
-      (!column || normalize(record.colonne) === column) &&
-      (!line || normalize(record.ligne) === line)
-    ).sort(compareBrushes);
-    $("resultCount").textContent = `${filtered.length} pinceau(x) affiché(s) sur ${records.length}`;
-    $("inventoryResults").innerHTML = filtered.length
-      ? filtered.map(brushCard).join("")
-      : '<p class="small">Aucun pinceau ne correspond à ces critères.</p>';
-    $("inventoryResults").querySelectorAll("[data-delete]").forEach(button =>
-      button.addEventListener("click", () => deleteRecord(button.dataset.delete))
-    );
-  };
-  $("filterColonne").addEventListener("input", render);
-  $("filterLigne").addEventListener("input", render);
-  render();
-}
-
-/* ---------- Formulaire d'ajout et de modification ---------- */
-function formData() {
-  return {
-    colonne: $("colonne").value.trim(), ligne: $("ligne").value.trim(),
-    taille: $("taille").value.trim(), marque: $("marque").value,
-    famille: $("famille").value.trim(), typologie: $("typologie").value,
-    forme_pointe: $("forme_pointe").value,
-    fibres_naturelles: $("fibres_naturelles").checked,
-    fibres_synthetiques: $("fibres_synthetiques").checked,
-    code_barres: $("code_barres").value.trim(),
-    reference_magasin: $("reference_magasin").value.trim(),
-    commentaire: $("commentaire").value.trim()
-  };
-}
-function fillForm(record) {
-  ["colonne","ligne","taille","marque","famille","typologie","forme_pointe","code_barres","reference_magasin","commentaire"]
-    .forEach(key => { $(key).value = record[key] || ""; });
-  $("fibres_naturelles").checked = !!record.fibres_naturelles;
-  $("fibres_synthetiques").checked = !!record.fibres_synthetiques;
-}
-function showSaveSuccess() {
-  const message = $("saveMessage");
-  message.innerHTML = `<span class="success-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.3 12 13 4.5"/></svg></span><span>Pinceau enregistré avec succès !</span>`;
-  message.classList.add("save-success");
-  clearTimeout(showSaveSuccess.timer);
-  showSaveSuccess.timer = setTimeout(() => {
-    message.classList.remove("save-success");
-    message.textContent = "";
-  }, 1500);
-}
-async function initAddForm() {
-  let editingId = new URLSearchParams(location.search).get("id");
-  if (editingId) {
-    const { data, error } = await supabaseClient.from(TABLE).select("*").eq("id", editingId).single();
-    if (error) throw error;
-    fillForm(data);
-    $("formTitle").textContent = "Modifier un pinceau";
-    $("saveBtn").textContent = "Enregistrer les modifications";
-    $("cancelBtn").classList.remove("hidden");
+  function fillForm(row) {
+    ["colonne","ligne","taille","marque","famille","typologie","forme_pointe","code_barres","reference_magasin","commentaire"]
+      .forEach(key => { $(key).value = row[key] ?? ""; });
+    const fibre = row.fibres_naturelles ? "naturelles"
+      : row.fibres_synthetiques ? "synthetiques" : "aucune";
+    const radio = document.querySelector(`input[name="type_fibres"][value="${fibre}"]`);
+    if (radio) radio.checked = true;
   }
-  $("saveBtn").onclick = async () => {
-    try {
-      const values = formData();
-      if (!values.colonne || !values.ligne) {
-        alert("Renseigne au minimum la colonne et la ligne."); return;
-      }
-      if (values.fibres_naturelles && values.fibres_synthetiques) {
-        alert("Choisis un seul type de fibres."); return;
-      }
-      const user = await currentUser();
-      if (values.code_barres || values.reference_magasin) {
-        const conditions = [
-          values.code_barres ? `code_barres.eq.${values.code_barres}` : null,
-          values.reference_magasin ? `reference_magasin.eq.${values.reference_magasin}` : null
-        ].filter(Boolean).join(",");
-        const { data: duplicates, error } = await supabaseClient.from(TABLE).select("id").or(conditions).limit(1);
-        if (error) throw error;
-        if (duplicates?.some(item => item.id !== editingId) &&
-            !confirm("Un pinceau avec ce code-barres ou cette référence existe déjà. Enregistrer quand même ?")) return;
-      }
-      const request = editingId
-        ? supabaseClient.from(TABLE).update(values).eq("id", editingId)
-        : supabaseClient.from(TABLE).insert({...values, user_id:user.id});
-      const { error } = await request;
+
+  async function initAddForm() {
+    const editingId = new URLSearchParams(window.location.search).get("id");
+    if (editingId) {
+      const { data, error } = await db.from(TABLE).select("*").eq("id", editingId).single();
       if (error) throw error;
-      if (editingId) {
-        alert("Fiche modifiée.");
-        location.href = "index.html";
-      } else {
-        // On conserve les caractéristiques, comme dans le formulaire d'origine.
-        $("code_barres").value = "";
-        $("reference_magasin").value = "";
-        $("taille").value = "";
-        $("formTitle").textContent = "Pinceau enregistré · suivant";
-        $("saveBtn").textContent = "Enregistrer le pinceau suivant";
-        $("code_barres").focus();
-        showSaveSuccess();
-      }
-    } catch (error) {
-      alert("Enregistrement impossible : " + error.message);
-    }
-  };
-  $("cancelBtn").onclick = () => { location.href = "index.html"; };
-  $("clearComment").onclick = () => { $("commentaire").value = ""; $("commentaire").focus(); };
-  initScanner("openScanner", value => { $("code_barres").value = value; });
-}
-
-
-/* ---------- Scanner vidéo partagé par Recherche et Ajouter ---------- */
-
-let scannerControls = null;
-let scanning = false;
-
-async function initScanner(buttonId, onCodeRead) {
-  const button = $(buttonId);
-  if (!button) return;
-
-  button.onclick = async () => {
-    const scannerCard = $("scannerCard");
-    const video = $("video");
-    const status = $("scanStatus");
-
-    scannerCard.classList.remove("hidden");
-    status.textContent = "Préparation de la caméra…";
-
-    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-      status.textContent =
-        "La caméra nécessite une connexion HTTPS et un navigateur compatible.";
-      return;
+      fillForm(data);
+      $("formTitle").textContent = "Modifier un pinceau";
+      $("saveBtn").textContent = "Enregistrer les modifications";
+      $("cancelBtn").classList.remove("hidden");
     }
 
-    if (!window.ZXingBrowser?.BrowserMultiFormatReader) {
-      status.textContent =
-        "Le lecteur de codes-barres n'a pas pu être chargé. Vérifie ta connexion Internet.";
-      return;
-    }
-
-    stopScanner(false);
-
-    try {
-      const reader = new ZXingBrowser.BrowserMultiFormatReader();
-
-      scanning = true;
-      status.textContent = "Ouverture de la caméra…";
-
-      scannerControls = await reader.decodeFromVideoDevice(
-        undefined,
-        video,
-        (result, error) => {
-          if (!scanning) return;
-
-          if (result) {
-            const code = result.getText();
-
-            scanning = false;
-            status.textContent = "Code lu : " + code;
-
-            onCodeRead(code);
-            stopScanner(false);
-          }
+    $("saveBtn").addEventListener("click", async () => {
+      const button = $("saveBtn");
+      button.disabled = true;
+      try {
+        const values = readForm();
+        if (!values.colonne || !values.ligne) {
+          window.alert("Renseigne au minimum la colonne et la ligne.");
+          return;
         }
-      );
+        const user = await getCurrentUser();
 
-      if (scanning) {
-        status.textContent = "Caméra activée. Place le code-barres devant l'objectif.";
+        // Vérification des doublons par requêtes séparées : les références
+        // ne sont jamais injectées dans une expression PostgREST .or().
+        for (const [field, value] of [
+          ["code_barres", values.code_barres],
+          ["reference_magasin", values.reference_magasin]
+        ]) {
+          if (!value) continue;
+          let query = db.from(TABLE).select("id").eq(field, value).limit(2);
+          const { data, error } = await query;
+          if (error) throw error;
+          const duplicate = (data || []).some(row => row.id !== editingId);
+          if (duplicate && !window.confirm(`Un pinceau possède déjà cette valeur (${field}). Enregistrer quand même ?`)) return;
+        }
+
+        const operation = editingId
+          ? db.from(TABLE).update(values).eq("id", editingId)
+          : db.from(TABLE).insert({ ...values, user_id: user.id });
+        const { error } = await operation;
+        if (error) throw error;
+
+        if (editingId) {
+          window.alert("Fiche modifiée.");
+          window.location.href = "index.html";
+        } else {
+          ["code_barres","reference_magasin","taille","commentaire"].forEach(id => { $(id).value = ""; });
+          $("saveMessage").textContent = "Pinceau enregistré. Tu peux saisir le suivant.";
+          $("code_barres").focus();
+        }
+      } catch (error) {
+        window.alert("Enregistrement impossible : " + error.message);
+      } finally {
+        button.disabled = false;
       }
-
-    } catch (error) {
-      scanning = false;
-      stopScanner(false);
-
-      status.textContent =
-        "Impossible d'ouvrir la caméra : " + error.message;
-    }
-  };
-
-  $("closeScanner").onclick = () => stopScanner();
-}
-
-function stopScanner(hide = true) {
-  scanning = false;
-
-  if (scannerControls) {
-    scannerControls.stop();
-    scannerControls = null;
-  }
-
-  const video = $("video");
-
-  if (video) {
-    if (video.srcObject) {
-      video.srcObject.getTracks().forEach(track => track.stop());
-      video.srcObject = null;
-    }
-
-    video.pause();
-  }
-
-  if (hide) {
-    $("scannerCard")?.classList.add("hidden");
-  }
-}
-
-
-/* ---------- Démarrage : détecte la page et initialise ses fonctions ---------- */
-(async function startApplication() {
-  try {
-    if (!window.PINCEAU_SUPABASE_URL || !window.PINCEAU_SUPABASE_ANON_KEY) {
-      $("loginArea").innerHTML = '<section class="card"><strong>Configuration Supabase manquante.</strong></section>';
-      return;
-    }
-    const pageName = document.body.dataset.page;
-    await setupAuth(async () => {
-      if (pageName === "search") await initQuickSearch();
-      if (pageName === "advanced") await initAdvancedSearch();
-      if (pageName === "inventory") await initInventory();
-      if (pageName === "add") await initAddForm();
     });
-  } catch (error) {
-    alert("Erreur de chargement : " + error.message);
+    $("cancelBtn").addEventListener("click", () => { window.location.href = "index.html"; });
+    $("clearComment").addEventListener("click", () => { $("commentaire").value = ""; });
+    window.PinceauScanner?.attach("openScanner", value => { $("code_barres").value = value; });
   }
+
+  async function init() {
+    try {
+      const user = await requireAuthentication();
+      if (!user) return;
+      const page = document.body.dataset.page;
+      if (page === "search") await initQuickSearch();
+      if (page === "advanced") await initAdvancedSearch();
+      if (page === "add") await initAddForm();
+      if (page === "inventory") {
+        // Les modules inventaire s'abonnent à cet événement après authentification.
+        document.dispatchEvent(new CustomEvent("pinceau:authenticated", { detail: { userId: user.id } }));
+      }
+    } catch (error) {
+      console.error("Initialisation Pinceau Finder :", error);
+      const area = $("loginArea");
+      if (area) area.innerHTML = `<section class="card"><p role="alert">Erreur de chargement : ${escapeHtml(error.message)}</p></section>`;
+    }
+  }
+
+  // API publique minimale consommée par inventory-map.js et inventory-tools.js.
+  window.PinceauApp = { db, table: TABLE, $, escapeHtml, normalize, loadUserPinceaux, getCurrentUser };
+  document.addEventListener("DOMContentLoaded", init);
 })();

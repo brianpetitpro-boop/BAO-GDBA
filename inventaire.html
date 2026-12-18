@@ -1,88 +1,61 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>MAIS OU VA CE PINCEAU ? — Inventaire</title>
-<link rel="stylesheet" href="personnalisation.css?v=6">
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="inventory-map.css?v=1">
-<link rel="icon" type="image/png" href="image_temporaire.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pinceau Finder — Inventaire</title>
+  <link rel="stylesheet" href="personnalisation.css?v=2">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="inventory-map.css?v=2">
 </head>
 <body data-page="inventory">
-<header>
- <div class="header-copy">
-  <h1>MAIS OU VA CE PINCEAU ?</h1>
-  <p>Inventaire des pinceaux</p>
- </div>
- <div class="header-actions hidden" id="headerActions">
-  <a class="btn secondary" href="index.html" aria-label="Retour à la recherche">←</a>
-  <button class="secondary" id="logoutBtn" aria-label="Déconnexion" title="Déconnexion">⇥</button>
- </div>
-</header>
-<main>
- <div id="loginArea"></div>
- <div id="appContent" class="hidden">
-  <section class="card inventory-visual-card">
-   <h2>Inventaire visuel</h2>
-   <p class="small inventory-help">Vue d’ensemble des 16 colonnes. Molette pour zoomer, boutons +/− ou pincement à deux doigts sur mobile. Déplace la vue en faisant glisser la zone.</p>
-   <div id="inventoryVisual" aria-live="polite"><p class="small">Chargement de l’inventaire…</p></div>
-  </section>
-
-  <!-- Compatibilité conservée avec initInventory() de app.js : ne pas supprimer ces éléments. -->
-  <section class="card inventory-legacy" aria-hidden="true">
-   <h2>Inventaire</h2>
-   <div class="filters">
-    <div><label for="filterColonne">Colonne</label> <select id="filterColonne">
-     <option value="">Choisir une colonne</option>
-     <optgroup label="Principal"><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></optgroup>
-     <optgroup label="Léonard"><option>Léo 1</option><option>Léo 2</option><option>Léo 3</option><option>Léo 4</option><option>Léo 5</option><option>Léo 6</option><option>Léo 7</option><option>Léo 8</option><option>Léo 9</option><option>Léo 10</option><option>Léo 11</option><option>Léo 12</option><option>Léo 13</option><option>Léo 14</option><option>Léo 15</option><option>Léo 16</option><option>Léo 17</option><option>Léo 18</option></optgroup>
-     <optgroup label="Linéo - H/A"><option>Lin-H/A 1</option><option>Lin-H/A 2</option><option>Lin-H/A 3</option><option>Lin-H/A 4</option><option>Lin-H/A 5</option><option>Lin-H/A 6</option><option>Lin-H/A 7</option><option>Lin-H/A 8</option><option>Lin-H/A 9</option><option>Lin-H/A 10</option><option>Lin-H/A 11</option></optgroup>
-     <optgroup label="Linéo - Aqua"><option>Lin-Aqua 1</option><option>Lin-Aqua 2</option><option>Lin-Aqua 3</option><option>Lin-Aqua 4</option><option>Lin-Aqua 5</option><option>Lin-Aqua 6</option><option>Lin-Aqua 7</option><option>Lin-Aqua 8</option><option>Lin-Aqua 9</option><option>Lin-Aqua 10</option><option>Lin-Aqua 11</option></optgroup>
-     <optgroup label="Princeton"><option>Pri 1</option><option>Pri 2</option><option>Pri 3</option><option>Pri 4</option><option>Pri 5</option><option>Pri 6</option><option>Pri 7</option><option>Pri 8</option><option>Pri 9</option><option>Pri 10</option></optgroup>
-    </select></div>
-    <div><label for="filterLigne">Ligne</label><input id="filterLigne" placeholder="Toutes les lignes"></div>
-   </div>
-   <p class="count" id="resultCount"></p>
-   <div id="inventoryResults"></div>
-  </section>
-
-  <!-- Bloc Excel original conservé : mêmes identifiants et même moteur. -->
-  <section class="card" id="excelTools">
-   <h2>Gestion avec Excel</h2>
-   <p class="small">Exporte l'inventaire complet ou importe un fichier Excel pour synchroniser la base : ajouts, mises à jour et suppressions.</p>
-   <div class="actions">
-    <button class="primary" id="exportExcelBtn" type="button">↓ Exporter tout en Excel</button>
-    <button class="secondary" id="chooseExcelBtn" type="button">↑ Importer un fichier Excel</button>
-   </div>
-   <input id="excelFileInput" type="file" accept=".xlsx,.xls" hidden>
-   <p class="small" id="excelStatus" role="status" aria-live="polite"></p>
-  </section>
-
-  <section class="card hidden" id="syncPreview" aria-live="polite">
-   <h2>Vérifier la synchronisation</h2>
-   <p class="small" id="syncFileName"></p>
-   <div class="sync-counts">
-    <div><strong id="syncAddCount">0</strong><span>À ajouter</span></div>
-    <div><strong id="syncUpdateCount">0</strong><span>À mettre à jour</span></div>
-    <div><strong id="syncDeleteCount">0</strong><span>À supprimer</span></div>
-    <div><strong id="syncSameCount">0</strong><span>Déjà identiques</span></div>
-   </div>
-   <p class="search-note">Le fichier Excel sera considéré comme l'inventaire complet. Les pinceaux absents du fichier seront supprimés de la base après confirmation.</p>
-   <div id="syncWarnings" class="small"></div>
-   <div class="actions">
-    <button class="primary" id="confirmSyncBtn" type="button">Confirmer la synchronisation</button>
-    <button class="secondary" id="cancelSyncBtn" type="button">Annuler</button>
-   </div>
-  </section>
- </div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="config.js"></script>
-<script src="app.js?v=6"></script>
-<script src="inventory-tools.js?v=1"></script>
-<script src="inventory-map.js?v=1"></script>
+  <header>
+    <div><h1>MAIS OU VA CE PINCEAU ?</h1><p>Inventaire des pinceaux</p></div>
+    <div class="header-actions hidden" id="headerActions">
+      <a class="btn secondary" href="index.html">Retour</a>
+      <button class="secondary" id="logoutBtn" type="button">Déconnexion</button>
+    </div>
+  </header>
+  <main>
+    <div id="loginArea"></div>
+    <div id="appContent" class="hidden">
+      <section class="card">
+        <h2>Inventaire visuel</h2>
+        <p class="small">Les 16 colonnes principales sont affichées. Les emplacements spécifiques apparaissent dans une section distincte.</p>
+        <div id="inventoryVisual"><p class="small">Chargement…</p></div>
+      </section>
+      <section class="card">
+        <h2>Gestion Excel</h2>
+        <p class="small">L'export crée une copie du contenu. L'import prépare un aperçu avant toute modification. Les références absentes du fichier seront supprimées lors d'une synchronisation confirmée.</p>
+        <div class="actions">
+          <button class="primary" id="exportExcelBtn" type="button">Exporter en Excel</button>
+          <button class="secondary" id="chooseExcelBtn" type="button">Importer un Excel</button>
+        </div>
+        <input id="excelFileInput" type="file" accept=".xlsx,.xls" hidden>
+        <p id="excelStatus" class="small" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card hidden" id="syncPreview" aria-live="polite">
+        <h2>Vérifier avant synchronisation</h2>
+        <p id="syncFileName" class="small"></p>
+        <div class="sync-counts">
+          <div><strong id="syncAddCount">0</strong><span>Ajouts</span></div>
+          <div><strong id="syncUpdateCount">0</strong><span>Mises à jour</span></div>
+          <div><strong id="syncDeleteCount">0</strong><span>Suppressions</span></div>
+          <div><strong id="syncSameCount">0</strong><span>Identiques</span></div>
+        </div>
+        <p id="syncWarnings" class="warning"></p>
+        <div class="actions">
+          <button class="primary" id="confirmSyncBtn" type="button">Confirmer</button>
+          <button class="secondary" id="cancelSyncBtn" type="button">Annuler</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js?v=2"></script>
+  <script src="inventory-map.js?v=2"></script>
+  <script src="inventory-tools.js?v=2"></script>
 </body>
 </html>
