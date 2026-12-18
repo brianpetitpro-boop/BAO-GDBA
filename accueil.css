@@ -32,26 +32,32 @@ body {
   padding: clamp(42px, 8vh, 76px) 0 54px;
 }
 
+/* HEADER ANTHRACITE */
 .home-header {
-  margin-bottom: clamp(28px, 5vw, 44px);
+  width: 100vw;
+  margin: 0 calc(50% - 50vw) 38px;
+  padding: 35px 20px 30px;
   text-align: center;
+  background: #292824;
+  border-bottom: 3px solid #702f40;
 }
 
 .home-header h1 {
   margin: 0;
+  color: #eae7e0;
   font-family: "Baskerville", "Times New Roman", serif;
   font-size: clamp(2.2rem, 5vw, 3.25rem);
   font-weight: 400;
-  letter-spacing: .12em;
+  letter-spacing: .13em;
   line-height: 1.05;
 }
 
 .home-header::after {
   display: block;
-  width: 44px;
+  width: 42px;
   height: 1px;
-  margin: 20px auto 0;
-  background: #aaa398;
+  margin: 17px auto 0;
+  background: #89847b;
   content: "";
 }
 
