@@ -1,189 +1,181 @@
-
 /* =========================================
-   PINCEAU FINDER — PAGE D'ACCUEIL
-   Style indépendant des autres pages.
+   BAO GDBA — ACCUEIL
+   Univers beaux-arts : chaleureux, créatif et professionnel.
    ========================================= */
 
 :root {
-  --ink: #25231f;
-  --muted: #716d65;
-  --paper: #f4f0e8;
+  color-scheme: light;
+  --ink: #292722;
+  --muted: #716b60;
+  --paper: #f3eee4;
   --card: #fffdf8;
-  --line: #e7e0d4;
-  --accent: #9b5638;
+  --line: #ded5c7;
+  --terracotta: #b95736;
+  --blue: #426d83;
+  --green: #687b52;
+  --ochre: #bd8a32;
+  --shadow: 0 10px 28px rgba(48, 39, 27, .07);
+  --shadow-hover: 0 16px 34px rgba(48, 39, 27, .13);
 }
 
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+html {
+  min-height: 100%;
+  background: var(--paper);
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(
-      circle at 12% 8%,
-      rgba(196, 151, 105, .16),
-      transparent 30rem
-    ),
-    var(--paper);
+  margin: 0;
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(185, 87, 54, .09), transparent 34rem),
+    radial-gradient(ellipse at 92% 88%, rgba(66, 109, 131, .08), transparent 32rem),
+    repeating-linear-gradient(0deg, rgba(89, 72, 48, .012) 0, rgba(89, 72, 48, .012) 1px, transparent 1px, transparent 5px),
+    var(--paper);
+  font-family: "Trebuchet MS", "Avenir Next", Avenir, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .home {
-  width: min(100% - 36px, 920px);
-  margin: auto;
-  padding: clamp(42px, 8vh, 84px) 0 28px;
+  width: min(100% - 48px, 1080px);
+  margin: 0 auto;
+  padding: clamp(42px, 8vh, 82px) 0 34px;
 }
 
 .home-header {
-  margin-bottom: 34px;
+  margin-bottom: clamp(28px, 5vw, 48px);
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(89, 72, 48, .18);
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  color: var(--accent);
-  font-size: .76rem;
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-h1 {
+.home-header h1 {
   margin: 0;
-  font-family: Georgia, serif;
-  font-size: clamp(2.5rem, 8vw, 4.4rem);
-  font-weight: 500;
-  letter-spacing: -.045em;
-}
-
-.intro {
-  margin-top: 12px;
-  color: var(--muted);
+  color: var(--ink);
+  font-size: clamp(2.2rem, 6vw, 3.65rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.02;
 }
 
 .tile-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(14px, 2.2vw, 24px);
 }
 
 .tile {
   position: relative;
   display: flex;
-  min-height: 255px;
+  min-height: clamp(220px, 27vw, 290px);
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
   overflow: hidden;
-  padding: 24px;
+  padding: clamp(22px, 3vw, 34px);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 2px;
   background: var(--card);
-  color: inherit;
+  color: var(--ink);
   text-decoration: none;
-  box-shadow: 0 8px 26px rgba(48, 39, 27, .045);
-  transition: transform .18s ease, box-shadow .18s ease;
+  box-shadow: var(--shadow);
+  isolation: isolate;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
 }
 
-.tile:hover,
-.tile:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 34px rgba(48, 39, 27, .10);
-}
-
-.tile:focus-visible {
-  outline: 3px solid rgba(155, 86, 56, .35);
-  outline-offset: 3px;
-}
-
-.tile-number {
+.tile::before {
   position: absolute;
-  top: 20px;
-  left: 23px;
-  color: #a49b8e;
-  font-size: .78rem;
-  font-weight: 800;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: var(--tile-accent, var(--terracotta));
+  content: "";
+}
+
+.tile::after {
+  position: absolute;
+  z-index: -1;
+  top: -54px;
+  right: -54px;
+  width: 170px;
+  height: 170px;
+  border: 1px solid color-mix(in srgb, var(--tile-accent, var(--terracotta)) 24%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px color-mix(in srgb, var(--tile-accent, var(--terracotta)) 5%, transparent),
+              0 0 0 46px color-mix(in srgb, var(--tile-accent, var(--terracotta)) 3%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tile-accent, var(--terracotta)) 48%, var(--line));
+  box-shadow: var(--shadow-hover);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--tile-accent, var(--terracotta));
+  outline-offset: 4px;
 }
 
 .tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
   margin-bottom: auto;
-  font-size: 2rem;
+  border: 1px solid color-mix(in srgb, var(--tile-accent, var(--terracotta)) 35%, transparent);
+  color: var(--tile-accent, var(--terracotta));
+  background: rgba(255, 253, 248, .72);
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 .tile-title {
-  max-width: 17ch;
-  font-family: Georgia, serif;
-  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  max-width: 22ch;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
   line-height: 1.12;
 }
 
 .tile-description {
-  max-width: 28ch;
-  margin-top: 9px;
+  max-width: 34ch;
+  margin-top: 10px;
   color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.45;
+  font-size: .92rem;
+  line-height: 1.5;
 }
 
 .tile-arrow {
   position: absolute;
-  right: 22px;
-  bottom: 22px;
-  color: var(--accent);
-  font-size: 1.25rem;
+  right: 25px;
+  bottom: 25px;
+  color: var(--tile-accent, var(--terracotta));
+  font-size: 1.15rem;
+  font-weight: 700;
+  transition: transform .2s ease;
 }
 
-.tile-pinceaux { background: #f8eee5; }
-.tile-geant { background: #edf1e8; }
-.tile-ressources { background: #eeeaf4; }
-.tile-infos { background: #f7eddf; }
-
-.home-footer {
-  margin-top: 28px;
-  color: #928a7e;
-  font-size: .78rem;
-  text-align: center;
+.tile:hover .tile-arrow {
+  transform: translate(3px, -3px);
 }
 
-/* Adaptation aux petits écrans */
-@media (max-width: 560px) {
-  .home {
-    width: min(100% - 24px, 420px);
-    padding-top: 38px;
-  }
-
-  .tile-grid {
-    gap: 10px;
-  }
-
-  .tile {
-    min-height: 205px;
-    padding: 17px;
-    border-radius: 17px;
-  }
-
-  .tile-title {
-    font-size: 1.22rem;
-  }
-
-  .tile-description {
-    font-size: .8rem;
-  }
+.tile-pinceaux {
+  --tile-accent: var(--terracotta);
+  background: linear-gradient(135deg, #fffaf3 0%, #f5e8dc 100%);
 }
 
-@media (max-width: 350px) {
-  .tile-grid {
-    grid-template-columns: 1fr;
-  }
+.tile-geant {
+  --tile-accent: var(--blue);
+  background: linear-gradient(135deg, #f8fbfa 0%, #e4edf0 100%);
 }
 
-/* Respecte les préférences d'accessibilité */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: .01ms !important;
-  }
-}
+.tile-ressources {
+  --tile-accent: var(--green);
+  background: linear-gradient(135deg
