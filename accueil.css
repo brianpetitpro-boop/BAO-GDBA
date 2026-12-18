@@ -1,16 +1,15 @@
-/* BAO GDBA — Accueil | Direction éditoriale raffinée */
-
+/* BAO GDBA — Accueil | Atelier graphique contemporain */
 :root {
   color-scheme: light;
-  --paper: #f3f0e9;
-  --card: #fbfaf6;
-  --ink: #292923;
-  --muted: #77736b;
-  --line: #ded9cf;
-  --wine: #794653;
-  --slate: #607783;
-  --olive: #737a5b;
-  --clay: #ad7663;
+  --paper: #eae7e0;
+  --ink: #292824;
+  --muted: #716e67;
+  --wine: #702f40;
+  --wine-dark: #552331;
+  --blue: #d8e0e2;
+  --sand: #e5ddd0;
+  --sage: #dce2d6;
+  --line: rgba(48, 43, 37, .13);
 }
 
 * { box-sizing: border-box; }
@@ -20,116 +19,110 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--ink);
-  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.72), transparent 44rem), var(--paper);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255,255,255,.55), transparent 38rem),
+    var(--paper);
   font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 .home {
-  width: min(100% - 48px, 940px);
+  width: min(100% - 48px, 1040px);
   margin: 0 auto;
-  padding: clamp(42px, 8vh, 78px) 0 56px;
+  padding: clamp(42px, 8vh, 76px) 0 54px;
 }
 
 .home-header {
-  margin-bottom: clamp(30px, 5vw, 48px);
+  margin-bottom: clamp(28px, 5vw, 44px);
   text-align: center;
 }
 
 .home-header h1 {
   margin: 0;
   font-family: "Baskerville", "Times New Roman", serif;
-  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
   font-weight: 400;
-  letter-spacing: .13em;
-  line-height: 1.1;
+  letter-spacing: .12em;
+  line-height: 1.05;
 }
 
 .home-header::after {
   display: block;
-  width: 42px;
+  width: 44px;
   height: 1px;
-  margin: 22px auto 0;
+  margin: 20px auto 0;
   background: #aaa398;
   content: "";
 }
 
 .tile-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 30px);
-  max-width: 820px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
   margin: 0 auto;
 }
 
 .tile {
-  --accent: var(--wine);
+  --accent: #655b50;
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 340px;
-  aspect-ratio: .79;
+  min-height: 218px;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-end;
   overflow: hidden;
-  padding: clamp(24px, 3.5vw, 36px) 24px 32px;
-  border: 1px solid #d8d2c7;
-  outline: 1px solid rgba(255,255,255,.88);
-  outline-offset: -5px;
-  background: var(--card);
+  padding: 25px 26px 23px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
   color: var(--ink);
-  text-align: center;
+  text-align: left;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(48, 43, 35, .045);
-  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  background: var(--sand);
+  box-shadow: 0 5px 16px rgba(48, 43, 35, .035);
   isolation: isolate;
+  transition: transform .24s ease, box-shadow .24s ease, filter .24s ease;
 }
 
 .tile::before {
   position: absolute;
   z-index: -1;
-  top: 14%;
-  left: 50%;
-  width: 48%;
+  top: -54px;
+  right: -34px;
+  width: 190px;
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--accent) 48%, white);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   border-radius: 50%;
   content: "";
-  transform: translateX(-50%);
-  transition: transform .35s ease, border-color .3s ease;
 }
 
 .tile::after {
   position: absolute;
   z-index: -1;
-  top: calc(14% + 10px);
-  left: 50%;
-  width: calc(48% - 20px);
+  top: -25px;
+  right: -5px;
+  width: 132px;
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, white);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   border-radius: 50%;
   content: "";
-  transform: translateX(-50%);
 }
 
 .tile:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--accent) 45%, #d8d2c7);
-  box-shadow: 0 16px 34px rgba(48, 43, 35, .09);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(48, 43, 35, .09);
+  filter: saturate(1.05);
 }
-
-.tile:hover::before { transform: translateX(-50%) scale(1.045); }
 
 .tile:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 
 .tile-icon {
   position: absolute;
   top: 20px;
-  left: 24px;
+  left: 25px;
   color: var(--accent);
   font-size: 0;
   line-height: 1;
@@ -138,50 +131,48 @@ body {
 .tile-icon::after {
   font-family: "Avenir Next", Avenir, sans-serif;
   font-size: .62rem;
-  font-weight: 600;
-  letter-spacing: .16em;
+  font-weight: 650;
+  letter-spacing: .15em;
 }
 
 .tile-pinceaux .tile-icon::after { content: "01  /  ATELIER"; }
 .tile-geant .tile-icon::after { content: "02  /  BOUTIQUE"; }
-.tile-ressources .tile-icon::after { content: "03  /  ARCHIVES"; }
-.tile-infos .tile-icon::after { content: "04  /  JOURNAL"; }
+.tile-ressources .tile-icon::after { content: "03  /  RESSOURCES"; }
+.tile-infos .tile-icon::after { content: "04  /  INFORMATIONS"; }
 
 .tile-title {
   display: block;
-  max-width: 18ch;
-  margin-top: auto;
-  color: var(--ink);
+  max-width: 22ch;
+  margin-top: 40px;
   font-family: "Baskerville", "Times New Roman", serif;
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
   font-weight: 400;
   letter-spacing: -.025em;
-  line-height: 1.13;
+  line-height: 1.12;
 }
 
 .tile-description {
-  max-width: 28ch;
-  margin-top: 12px;
+  max-width: 34ch;
+  margin-top: 9px;
   color: var(--muted);
-  font-size: .78rem;
-  font-weight: 400;
-  letter-spacing: .025em;
-  line-height: 1.55;
+  font-size: .76rem;
+  line-height: 1.5;
 }
 
 .tile-arrow {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
   display: inline-flex;
-  width: 30px;
-  height: 30px;
+  width: 31px;
+  height: 31px;
   align-items: center;
   justify-content: center;
-  margin-top: 22px;
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, white);
+  border: 1px solid currentColor;
   border-radius: 50%;
   color: var(--accent);
   font-size: .95rem;
-  font-weight: 400;
-  transition: background .25s ease, color .25s ease, transform .25s ease;
+  transition: transform .24s ease, background .24s ease, color .24s ease;
 }
 
 .tile:hover .tile-arrow {
@@ -190,46 +181,122 @@ body {
   color: white;
 }
 
-.tile-pinceaux { --accent: var(--wine); }
-.tile-geant { --accent: var(--slate); }
-.tile-ressources { --accent: var(--olive); }
-.tile-infos { --accent: var(--clay); }
-
-@media (min-width: 900px) {
-  .tile { min-height: 370px; }
+/* Le Géant : rubrique principale */
+.tile-geant {
+  --accent: #f0dfe0;
+  grid-column: 1 / -1;
+  min-height: 245px;
+  padding: 30px 34px;
+  color: #fffaf5;
+  background: linear-gradient(112deg, var(--wine-dark), var(--wine) 62%, #824655);
+  border-color: rgba(68, 28, 39, .35);
 }
 
-@media (max-width: 600px) {
+.tile-geant::before {
+  top: -112px;
+  right: 8%;
+  width: 370px;
+  border-color: rgba(255,255,255,.23);
+}
+
+.tile-geant::after {
+  top: -68px;
+  right: calc(8% + 44px);
+  width: 282px;
+  border-color: rgba(255,255,255,.17);
+}
+
+.tile-geant .tile-icon { color: #f2dfe0; }
+.tile-geant .tile-icon::after { content: "01  /  BOUTIQUE & MATÉRIEL"; }
+
+.tile-geant .tile-title {
+  max-width: 16ch;
+  margin-top: 48px;
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+}
+
+.tile-geant .tile-description { color: rgba(255,250,245,.76); }
+
+.tile-geant .tile-arrow {
+  right: 32px;
+  bottom: 30px;
+  width: 39px;
+  height: 39px;
+  color: #fffaf5;
+}
+
+.tile-geant:hover .tile-arrow {
+  background: #fffaf5;
+  color: var(--wine);
+}
+
+.tile-pinceaux { --accent: #702f40; background: #eee5e2; }
+.tile-ressources { --accent: #536a72; background: var(--blue); }
+.tile-infos { --accent: #53634b; background: var(--sage); }
+
+@media (max-width: 680px) {
   .home {
-    width: min(100% - 30px, 430px);
-    padding: 38px 0 36px;
+    width: min(100% - 30px, 520px);
+    padding: 38px 0 34px;
   }
 
-  .home-header { margin-bottom: 28px; }
-  .tile-grid { gap: 12px; }
+  .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 
   .tile {
-    min-height: 255px;
-    padding: 20px 12px 20px;
-    outline-offset: -4px;
+    min-height: 190px;
+    padding: 21px 17px 20px;
   }
 
-  .tile::before { top: 17%; width: 52%; }
-  .tile::after { top: calc(17% + 8px); width: calc(52% - 16px); }
+  .tile-geant {
+    grid-column: 1 / -1;
+    min-height: 220px;
+    padding: 25px 22px;
+  }
 
-  .tile-icon { top: 15px; left: 13px; }
-  .tile-icon::after { font-size: .48rem; letter-spacing: .09em; }
+  .tile-geant::before { right: -38px; width: 260px; }
+  .tile-geant::after { right: 0; width: 190px; }
 
-  .tile-title { font-size: clamp(1.08rem, 4.2vw, 1.35rem); }
-  .tile-description { margin-top: 8px; font-size: .68rem; }
-  .tile-arrow { width: 26px; height: 26px; margin-top: 15px; }
+  .tile-icon { top: 17px; left: 18px; }
+  .tile-icon::after { font-size: .52rem; letter-spacing: .1em; }
+
+  .tile-title {
+    margin-top: 35px;
+    font-size: clamp(1.15rem, 4vw, 1.4rem);
+  }
+
+  .tile-description { font-size: .69rem; }
+
+  .tile-arrow {
+    right: 15px;
+    bottom: 15px;
+    width: 27px;
+    height: 27px;
+  }
+
+  .tile-geant .tile-title {
+    font-size: clamp(1.65rem, 6vw, 2.1rem);
+  }
+
+  .tile-geant .tile-arrow {
+    right: 20px;
+    bottom: 20px;
+  }
 }
 
 @media (max-width: 360px) {
-  .tile { min-height: 230px; padding-right: 9px; padding-left: 9px; }
-  .tile-icon::after { font-size: .43rem; }
-  .tile-title { font-size: 1rem; }
-  .tile-description { font-size: .63rem; }
+  .tile {
+    min-height: 175px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .tile-icon { left: 13px; }
+  .tile-icon::after { font-size: .46rem; }
+  .tile-title { font-size: 1.08rem; }
+  .tile-description { font-size: .64rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -238,4 +305,3 @@ body {
     transition-duration: .01ms !important;
   }
 }
-```
