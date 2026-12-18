@@ -130,3 +130,56 @@ button:active { transform: scale(.985); }
   .sync-counts { grid-template-columns: repeat(2,1fr); }
 }
 \n/* Niveaux de zoom de l'inventaire : classes CSS pilotées par inventory-map.js. */\n.iv-world[data-zoom="20"] { transform: scale(0.20); }\n.iv-world[data-zoom="30"] { transform: scale(0.30); }\n.iv-world[data-zoom="40"] { transform: scale(0.40); }\n.iv-world[data-zoom="50"] { transform: scale(0.50); }\n.iv-world[data-zoom="60"] { transform: scale(0.60); }\n.iv-world[data-zoom="70"] { transform: scale(0.70); }\n.iv-world[data-zoom="80"] { transform: scale(0.80); }\n.iv-world[data-zoom="90"] { transform: scale(0.90); }\n.iv-world[data-zoom="100"] { transform: scale(1.00); }\n.iv-world[data-zoom="110"] { transform: scale(1.10); }\n.iv-world[data-zoom="120"] { transform: scale(1.20); }\n.iv-world[data-zoom="130"] { transform: scale(1.30); }\n.iv-world[data-zoom="140"] { transform: scale(1.40); }\n.iv-world[data-zoom="150"] { transform: scale(1.50); }\n.iv-world[data-zoom="160"] { transform: scale(1.60); }\n.iv-world[data-zoom="170"] { transform: scale(1.70); }\n.iv-world[data-zoom="180"] { transform: scale(1.80); }\n.iv-world[data-zoom="190"] { transform: scale(1.90); }\n.iv-world[data-zoom="200"] { transform: scale(2.00); }\n.iv-world[data-zoom="210"] { transform: scale(2.10); }\n.iv-world[data-zoom="220"] { transform: scale(2.20); }\n.iv-world[data-zoom="230"] { transform: scale(2.30); }\n.iv-world[data-zoom="240"] { transform: scale(2.40); }\n.iv-world[data-zoom="250"] { transform: scale(2.50); }\n
+
+/* ==========================================
+   BAO GDBA — Harmonisation et mobile
+   ========================================== */
+
+/* Même famille de police que l'accueil */
+body {
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+button,
+.btn,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Les deux boutons restent côte à côte */
+.header-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-actions > * {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Ajustement sur téléphone */
+@media (max-width: 520px) {
+  header {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-actions {
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .header-actions > * {
+    flex: 0 0 auto;
+    padding: 8px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
