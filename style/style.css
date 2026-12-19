@@ -524,4 +524,5 @@ button:active { transform: scale(.985); }
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  margin-bottom: 5px;
 }
