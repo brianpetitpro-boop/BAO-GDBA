@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BAO - Ajouter un nouveau pinceau</title>
+  <link rel="stylesheet" href="../../style/personnalisation.css?v=2">
+  <link rel="stylesheet" href="../../style/style.css?v=2">
+  <link rel="icon" href="../../ressources/logo-pinceau.png">
+</head>
+
+<body data-page="add">
+
+  <header>
+    <div><h1>MAIS OU VA CE PINCEAU ?</h1><p>Ajouter ou modifier une fiche</p></div>
+    <div class="header-actions hidden" id="headerActions">
+      <a class="btn secondary" href="../mais-ou-va-ce-pinceau.html">Retour</a>
+      <button class="secondary" id="logoutBtn" type="button">Déconnexion</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="loginArea"></div>
+    <div id="appContent" class="hidden">
+
+      <section class="card">
+        <h2 id="formTitle">Enregistrer un pinceau</h2>
+        <div class="grid">
+          <div><label for="colonne">Colonne / emplacement</label><select id="colonne"><option value="">Choisir une colonne</option>
+            <optgroup label="Principal">
+                <option value="01">01</option>
+                <option value="02">02</option>
+                <option value="03">03</option>
+                <option value="04">04</option>
+                <option value="05">05</option>
+                <option value="06">06</option>
+                <option value="07">07</option>
+                <option value="08">08</option>
+                <option value="09">09</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+              </optgroup>
+              <optgroup label="Léonard">
+                <option>Léo 1</option>
+                <option>Léo 2</option>
+                <option>Léo 3</option>
+                <option>Léo 4</option>
+                <option>Léo 5</option>
+                <option>Léo 6</option>
+                <option>Léo 7</option>
+                <option>Léo 8</option>
+                <option>Léo 9</option>
+                <option>Léo 10</option>
+                <option>Léo 11</option>
+                <option>Léo 12</option>
+                <option>Léo 13</option>
+                <option>Léo 14</option>
+                <option>Léo 15</option>
+                <option>Léo 16</option>
+                <option>Léo 17</option>
+                <option>Léo 18</option>
+              </optgroup>
+              <optgroup label="Linéo - H/A">
+                <option>Lin-H/A 1</option>
+                <option>Lin-H/A 2</option>
+                <option>Lin-H/A 3</option>
+                <option>Lin-H/A 4</option>
+                <option>Lin-H/A 5</option>
+                <option>Lin-H/A 6</option>
+                <option>Lin-H/A 7</option>
+                <option>Lin-H/A 8</option>
+                <option>Lin-H/A 9</option>
+                <option>Lin-H/A 10</option>
+                <option>Lin-H/A 11</option>
+              </optgroup>
+              <optgroup label="Linéo - Aqua">
+                <option>Lin-Aqua 1</option>
+                <option>Lin-Aqua 2</option>
+                <option>Lin-Aqua 3</option>
+                <option>Lin-Aqua 4</option>
+                <option>Lin-Aqua 5</option>
+                <option>Lin-Aqua 6</option>
+                <option>Lin-Aqua 7</option>
+                <option>Lin-Aqua 8</option>
+                <option>Lin-Aqua 9</option>
+                <option>Lin-Aqua 10</option>
+                <option>Lin-Aqua 11</option>
+              </optgroup>
+              <optgroup label="Princeton">
+                <option>Pri 1</option>
+                <option>Pri 2</option>
+                <option>Pri 3</option>
+                <option>Pri 4</option>
+                <option>Pri 5</option>
+                <option>Pri 6</option>
+                <option>Pri 7</option>
+                <option>Pri 8</option>
+                <option>Pri 9</option>
+                <option>Pri 10</option>
+              </optgroup>
+            </select>
+          </div>
+          <div><label for="ligne">Ligne</label><input id="ligne" inputmode="numeric" placeholder="Ex. 12"></div>
+        </div>
+
+        <label for="marque">Marque</label>
+          <select id="marque">
+            <option>Borciani Bonazzi</option>
+            <option>Da Vinci</option>
+            <option>Gerstaecker</option>
+            <option>ILA</option>
+            <option>Isabey</option>
+            <option>Jax-Hair</option>
+            <option>Kum</option>
+            <option>Léonard</option>
+            <option>Linéo</option>
+            <option>Pébéo</option>
+            <option>Pentel</option>
+            <option>Raphaël</option>
+            <option>Royal and Langnickel</option>
+            <option>Winsor and Newton</option>
+          </select>
+
+        <label for="famille">Numéro de série / famille</label><input id="famille" placeholder="Ex. 250">
+
+        <label for="typologie">Typologie</label>
+          <select id="typologie">
+            <option>Huile / Acrylique</option>
+            <option>Aquarelle</option>
+            <option>Scolaire</option>
+            <option>Multi-technique</option>
+          </select>
+
+        <label for="forme_pointe">Forme de pointe</label>
+          <select id="forme_pointe">
+            <option>Amande</option>
+            <option>Biseau</option>
+            <option>Brosse</option>
+            <option>Carrée et biseautée</option>
+            <option>Eventail</option>
+            <option>Eventail cranté</option>
+            <option>Langue de chat</option>
+            <option>Mouilleur</option>
+            <option>Palette</option>
+            <option>Peigne</option>
+            <option>Pied de biche</option>
+            <option>Pinceau à brèche</option>
+            <option>Pinceau à chiqueter</option>
+            <option>Plate</option>
+            <option>Plate courte</option>
+            <option>Plate longue</option>
+            <option>Queue de baleine</option>
+            <option>Queue de morue</option>
+            <option>Ronde</option>
+            <option>Ronde courte</option>
+            <option>Ronde longue</option>
+            <option>Sabre</option>
+            <option>Spalter</option>
+            <option>Traceur</option>
+            <option>Trainard</option>
+            <option>Trident</option>
+            <option>Usée bombée</option>
+          </select>
+
+        <fieldset><legend>Type de fibres</legend>
+          <label class="inline"><input type="radio" name="type_fibres" id="fibres_aucune" value="aucune" checked> Non renseigné</label>
+          <label class="inline"><input type="radio" name="type_fibres" id="fibres_naturelles" value="naturelles"> Naturelles</label>
+          <label class="inline"><input type="radio" name="type_fibres" id="fibres_synthetiques" value="synthetiques"> Synthétiques</label>
+        </fieldset>
+
+        <hr>
+
+        <label for="code_barres">Code-barres</label>
+        <div class="grid"><input id="code_barres" inputmode="numeric" placeholder="Code-barres"><button class="secondary" id="openScanner" type="button">Scanner</button></div>
+
+        <label for="reference_magasin">Référence magasin</label><input id="reference_magasin" placeholder="Référence magasin">
+
+        <label for="taille">Taille</label><input id="taille" placeholder="Ex. 3, 12, 3/0, 5/0">
+
+        <label for="commentaire">Commentaire</label><textarea id="commentaire" placeholder="Commentaire facultatif"></textarea>
+        <div class="actions">
+          <button class="primary" id="saveBtn" type="button">Enregistrer</button>
+          <button class="secondary hidden" id="cancelBtn" type="button">Annuler la modification</button>
+          <button class="secondary" id="clearComment" type="button">Effacer le commentaire</button>
+        </div>
+        <p id="saveMessage" class="small" role="status"></p>
+
+      </section>
+
+      <section class="card scanner-card hidden" id="scannerCard">
+        <h2>Scanner un code-barres</h2>
+        <div class="scanner-frame"><video id="video" playsinline muted autoplay></video></div>
+        <p class="small" id="scanStatus" role="status" aria-live="polite"></p>
+        <button class="danger" id="closeScanner" type="button">Fermer le scanner</button>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js"></script>
+  <script src="../../codeJS/config.js"></script>
+  <script src="../../codeJS/scanner.js?v=2"></script>
+  <script src="../../codeJS/app.js?v=2"></script>
+
+</body>
+</html>

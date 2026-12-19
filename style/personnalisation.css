@@ -1,0 +1,27 @@
+/*
+ * PERSONNALISATION VISUELLE
+ * -------------------------
+ * Les couleurs, dimensions et arrondis sont centralisés ici.
+ * Pour changer l'apparence générale, commence par ce fichier.
+ */
+:root {
+  --couleur-fond: #f7f7f7;
+  --couleur-carte: #ffffff;
+  --couleur-texte: #171717;
+  --couleur-texte-secondaire: #666666;
+  --couleur-principale: #111111;
+  --couleur-entete: #111111;
+  --couleur-bordure: #dedede;
+  --couleur-champ: #ffffff;
+  --couleur-bouton-secondaire: #eeeeee;
+  --couleur-danger: #f3e5e5;
+  --couleur-aquarelle: #d9ecff;
+  --couleur-huile: #ffdddd;
+  --couleur-scolaire: #fff2b8;
+  --couleur-multi: #d9f3df;
+  --largeur-contenu: 820px;
+  --rayon-carte: 16px;
+  --rayon-champ: 10px;
+  --rayon-bouton: 10px;
+  --espace-page: 18px;
+}

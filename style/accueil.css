@@ -1,0 +1,433 @@
+/* BAO GDBA — Accueil | Atelier graphique contemporain */
+:root {
+  color-scheme: light;
+  --paper: #eae7e0;
+  --ink: #292824;
+  --muted: #716e67;
+  --wine: #702f40;
+  --wine-dark: #552331;
+  --blue: #d8e0e2;
+  --sand: #d5d5d5;
+  --sage: #dce2d6;
+  --line: rgba(48, 43, 37, .13);
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--paper); }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255,255,255,.55), transparent 38rem),
+    var(--paper);
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.home {
+  width: min(100% - 48px, 1040px);
+  margin: 0 auto;
+  padding: clamp(42px, 8vh, 76px) 0 54px;
+}
+
+/* HEADER ANTHRACITE */
+.home-header {
+  width: 100vw;
+  margin: 0 calc(50% - 50vw) 38px;
+  padding: 35px 20px 30px;
+  text-align: center;
+  background: #292824;
+  border-bottom: 3px solid #702f40;
+}
+
+.home-header h1 {
+  margin: 0;
+  color: #eae7e0;
+  font-family: "Baskerville", "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: .13em;
+  line-height: 1.05;
+}
+
+.home-header::after {
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 17px auto 0;
+  background: #89847b;
+  content: "";
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 auto;
+}
+
+.tile {
+  --accent: #655b50;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 218px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 25px 26px 23px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  background: var(--sand);
+  box-shadow: 0 5px 16px rgba(48, 43, 35, .035);
+  isolation: isolate;
+  transition: transform .24s ease, box-shadow .24s ease, filter .24s ease;
+}
+
+.tile::before {
+  position: absolute;
+  z-index: -1;
+  top: -54px;
+  right: -34px;
+  width: 190px;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.tile::after {
+  position: absolute;
+  z-index: -1;
+  top: -25px;
+  right: -5px;
+  width: 132px;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(48, 43, 35, .09);
+  filter: saturate(1.05);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.tile-icon {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  color: var(--accent);
+  font-size: 0;
+  line-height: 1;
+}
+
+.tile-icon::after {
+  font-family: "Avenir Next", Avenir, sans-serif;
+  font-size: .62rem;
+  font-weight: 650;
+  letter-spacing: .15em;
+}
+
+.tile-pinceaux .tile-icon::after { content: "01  /  ATELIER"; }
+.tile-geant .tile-icon::after { content: "02  /  BOUTIQUE"; }
+.tile-ressources .tile-icon::after { content: "03  /  RESSOURCES"; }
+.tile-infos .tile-icon::after { content: "04  /  INFORMATIONS"; }
+
+.tile-title {
+  display: block;
+  max-width: 22ch;
+  margin-top: 40px;
+  font-family: "Baskerville", "Times New Roman", serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+
+.tile-description {
+  max-width: 34ch;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.5;
+}
+
+.tile-arrow {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  display: inline-flex;
+  width: 31px;
+  height: 31px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: .95rem;
+  transition: transform .24s ease, background .24s ease, color .24s ease;
+}
+
+.tile:hover .tile-arrow {
+  transform: translate(2px, -2px);
+  background: var(--accent);
+  color: white;
+}
+
+/* Le Géant : rubrique principale */
+.tile-geant {
+  --accent: #f0dfe0;
+  grid-column: 1 / -1;
+  min-height: 245px;
+  padding: 30px 34px;
+  color: #fffaf5;
+  background: linear-gradient(112deg, var(--wine-dark), var(--wine) 62%, #824655);
+  border-color: rgba(68, 28, 39, .35);
+}
+
+.tile-geant::before {
+  top: -112px;
+  right: 8%;
+  width: 370px;
+  border-color: rgba(255,255,255,.23);
+}
+
+.tile-geant::after {
+  top: -68px;
+  right: calc(8% + 44px);
+  width: 282px;
+  border-color: rgba(255,255,255,.17);
+}
+
+.tile-geant .tile-icon { color: #f2dfe0; }
+.tile-geant .tile-icon::after { content: "01  /  BOUTIQUE & MATÉRIEL"; }
+
+.tile-geant .tile-title {
+  max-width: 16ch;
+  margin-top: 48px;
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+}
+
+.tile-geant .tile-description { color: rgba(255,250,245,.76); }
+
+.tile-geant .tile-arrow {
+  right: 32px;
+  bottom: 30px;
+  width: 39px;
+  height: 39px;
+  color: #fffaf5;
+}
+
+.tile-geant:hover .tile-arrow {
+  background: #fffaf5;
+  color: var(--wine);
+}
+
+.tile-pinceaux { --accent: #702f40; background: #eee5e2; }
+.tile-ressources { --accent: #536a72; background: var(--blue); }
+.tile-infos { --accent: #53634b; background: var(--sage); }
+
+@media (max-width: 680px) {
+  .home {
+    width: min(100% - 30px, 520px);
+    padding: 38px 0 34px;
+  }
+
+  .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tile {
+    min-height: 190px;
+    padding: 21px 17px 20px;
+  }
+
+  .tile-geant {
+    grid-column: 1 / -1;
+    min-height: 220px;
+    padding: 25px 22px;
+  }
+
+  .tile-geant::before { right: -38px; width: 260px; }
+  .tile-geant::after { right: 0; width: 190px; }
+
+  .tile-icon { top: 17px; left: 18px; }
+  .tile-icon::after { font-size: .52rem; letter-spacing: .1em; }
+
+  .tile-title {
+    margin-top: 35px;
+    font-size: clamp(1.15rem, 4vw, 1.4rem);
+  }
+
+  .tile-description { font-size: .69rem; }
+
+  .tile-arrow {
+    right: 15px;
+    bottom: 15px;
+    width: 27px;
+    height: 27px;
+  }
+
+  .tile-geant .tile-title {
+    font-size: clamp(1.65rem, 6vw, 2.1rem);
+  }
+
+  .tile-geant .tile-arrow {
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tile {
+    min-height: 175px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .tile-icon { left: 13px; }
+  .tile-icon::after { font-size: .46rem; }
+  .tile-title { font-size: 1.08rem; }
+  .tile-description { font-size: .64rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =================================
+   CORRECTIONS VISUELLES
+   ================================= */
+
+/* HEADER : collé en haut, sans barre rouge */
+.home {
+  padding-top: 0;
+}
+
+.home-header {
+  margin-top: 0;
+  margin-bottom: 30px;
+  border-bottom: none;
+  padding-top: 34px;
+  padding-bottom: 27px;
+}
+
+.home-header::after {
+  display: none;
+}
+
+/* TITRE DU GEANT : une seule ligne sur ordinateur */
+.tile-geant .tile-title {
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+}
+
+/* CERCLES : beaucoup plus discrets */
+.tile::before,
+.tile::after {
+  opacity: .42;
+}
+
+.tile-geant::before,
+.tile-geant::after {
+  opacity: .36;
+}
+
+/* MOBILE : cartes moins hautes et moins de vide */
+@media (max-width: 680px) {
+  .home {
+    padding-top: 0;
+  }
+
+  .home-header {
+    margin-bottom: 20px;
+    padding-top: 28px;
+    padding-bottom: 23px;
+  }
+
+  .tile {
+    min-height: 155px;
+    padding: 17px 14px 16px;
+  }
+
+  .tile-icon {
+    top: 14px;
+    left: 14px;
+  }
+
+  .tile-title {
+    margin-top: 27px;
+    font-size: 1.12rem;
+  }
+
+  .tile-description {
+    margin-top: 6px;
+    font-size: .68rem;
+  }
+
+  .tile-geant {
+    min-height: 175px;
+    padding: 20px;
+  }
+
+  .tile-geant .tile-title {
+    margin-top: 36px;
+    font-size: clamp(1.35rem, 5vw, 2rem);
+    white-space: normal;
+  }
+
+  .tile-geant .tile-icon {
+    top: 15px;
+    left: 20px;
+  }
+
+  .tile-geant .tile-arrow {
+    right: 16px;
+    bottom: 16px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* PETITS ECRANS */
+@media (max-width: 380px) {
+  .tile {
+    min-height: 145px;
+    padding: 15px 11px;
+  }
+
+  .tile-title {
+    font-size: 1rem;
+  }
+
+  .tile-geant {
+    min-height: 165px;
+  }
+
+  .tile-geant .tile-title {
+    font-size: 1.35rem;
+  }
+}
+
+/* Suppression des boutons ronds avec flèche */
+.tile-arrow {
+display: none !important;
+}
