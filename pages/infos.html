@@ -1,27 +1,98 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BAO GDBA</title>
-  <link rel="stylesheet" href="../style/accueil.css?v=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eae7e0">
+  <title>BAO GDBA — Informations & réunions</title>
+  <link rel="stylesheet" href="../style/style.css?v=4">
   <link rel="icon" href="../ressources/logo-palette.png">
+  <link rel="stylesheet" href="../style/infos.css?v=1">
 </head>
 <body>
-  <main class="home">
-    <header class="home-header">
-      <h1>Infos générales</h1>
-    </header>
+  <header>
+    <div><h1>INFORMATIONS & RÉUNIONS</h1><p>Le tableau de communication de l'équipe</p></div>
+    <div class="header-actions">
+      <a class="btn secondary" href="../index.html">BAO</a>
+      <button class="secondary hidden" id="logoutBtn" type="button">Déconnexion</button>
+    </div>
+  </header>
+  <main>
+    <div id="loginArea"></div>
+    <div id="appContent" class="hidden">
+      <nav class="tabs" aria-label="Rubriques">
+        <button class="tab active" data-tab="infos" type="button">Informations</button>
+        <button class="tab" data-tab="reunions" type="button">Réunions</button>
+      </nav>
 
-    <section class="tile" style="min-height:180px">
-      <span class="tile-title">Espace en préparation</span>
-      <span class="tile-description">
-      Ca là, tout ça, on verra plus tard, pour le moment on touche à rien ici 
-      </span>
-    </section>
+      <section id="infosPanel" class="tab-panel">
+        <div class="section-heading">
+          <div><h2>Informations de l'équipe</h2><p class="small">Les informations en cours sont affichées en premier.</p></div>
+          <button class="primary" id="newInfoBtn" type="button">+ Nouvelle information</button>
+        </div>
+        <div id="infoFormCard" class="card hidden">
+          <h2 id="infoFormTitle">Créer une information</h2>
+          <form id="infoForm">
+            <input id="infoId" type="hidden">
+            <label for="infoTitle">Titre</label>
+            <input id="infoTitle" maxlength="120" required placeholder="Ex. Inventaire, congés, nouvelle procédure…">
+            <label for="infoContent">Information</label>
+            <textarea id="infoContent" required maxlength="5000" placeholder="Rédigez le message à partager avec l'équipe…"></textarea>
+            <div class="grid">
+              <div><label for="infoCategory">Catégorie</label>
+                <select id="infoCategory"><option value="Général">Général</option><option value="Organisation">Organisation</option><option value="Important">Important</option><option value="Procédure">Procédure</option><option value="Événement">Événement</option></select>
+              </div>
+              <div><label for="infoPriority">Mise en avant</label>
+                <select id="infoPriority"><option value="normal">Normale</option><option value="important">Importante</option><option value="urgent">Prioritaire</option></select>
+              </div>
+            </div>
+            <div class="grid">
+              <div><label for="infoStart">Date de début (facultative)</label><input id="infoStart" type="date"></div>
+              <div><label for="infoEnd">Date de fin (facultative)</label><input id="infoEnd" type="date"></div>
+            </div>
+            <p class="small">Sans date de début, l'information est considérée comme disponible immédiatement. Sans date de fin, elle reste en cours jusqu'à sa modification ou suppression.</p>
+            <div class="actions"><button class="primary" type="submit">Enregistrer</button><button class="secondary" id="cancelInfoBtn" type="button">Annuler</button></div>
+            <p class="small" id="infoFormMessage" role="status"></p>
+          </form>
+        </div>
+        <div id="infosLoading" class="card">Chargement des informations…</div>
+        <div id="activeInfos"></div>
+        <div id="upcomingInfos"></div>
+        <details class="archive-section" id="archiveSection">
+          <summary>Informations terminées <span id="archiveCount"></span></summary>
+          <div id="archivedInfos"></div>
+        </details>
+      </section>
 
-    <a href="../index.html">Retour</a>
+      <section id="reunionsPanel" class="tab-panel hidden">
+        <div class="section-heading">
+          <div><h2>Réunions</h2><p class="small">Ordres du jour, décisions et suivi pour les collègues absents.</p></div>
+          <button class="primary" id="newMeetingBtn" type="button">+ Nouvelle réunion</button>
+        </div>
+        <div id="meetingFormCard" class="card hidden">
+          <h2 id="meetingFormTitle">Préparer une réunion</h2>
+          <form id="meetingForm">
+            <input id="meetingId" type="hidden">
+            <label for="meetingTitle">Titre de la réunion</label><input id="meetingTitle" required maxlength="160" placeholder="Ex. Réunion d'équipe">
+            <div class="grid">
+              <div><label for="meetingDate">Date</label><input id="meetingDate" type="date" required></div>
+              <div><label for="meetingTime">Heure (facultative)</label><input id="meetingTime" type="time"></div>
+            </div>
+            <label for="meetingAgenda">Ordre du jour</label><textarea id="meetingAgenda" required placeholder="Un sujet par ligne, dans l'ordre souhaité…"></textarea>
+            <label for="meetingNotes">Compte rendu / décisions</label><textarea id="meetingNotes" placeholder="À compléter après la réunion : décisions, informations à retenir…"></textarea>
+            <label for="meetingActions">Actions à suivre</label><textarea id="meetingActions" placeholder="Action — personne responsable — échéance"></textarea>
+            <div class="actions"><button class="primary" type="submit">Enregistrer la réunion</button><button class="secondary" id="cancelMeetingBtn" type="button">Annuler</button></div>
+            <p class="small" id="meetingFormMessage" role="status"></p>
+          </form>
+        </div>
+        <div id="meetingsLoading" class="card">Chargement des réunions…</div>
+        <div id="meetingsList"></div>
+      </section>
+      <p class="small footer-note" id="pageMessage" role="status"></p>
+    </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../codeJS/config.js"></script>
+  <script src="../codeJS/infos.js?v=1"></script>
 </body>
 </html>
