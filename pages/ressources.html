@@ -4,66 +4,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Lexique des symboles et pictogrammes - BAO</title>
 
   <link rel="stylesheet" href="../../style/style.css">
 
   <style>
-    /* ===== PAGE ===== */
+    /* ===== STRUCTURE GÉNÉRALE ===== */
 
     .lexique-picto {
-      max-width: 1050px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 20px;
     }
 
     .intro-picto {
-      margin-bottom: 25px;
+      margin: 20px 0 30px;
       line-height: 1.6;
-    }
-
-    /* ===== RECHERCHE ===== */
-
-    .search-wrap {
-      position: sticky;
-      top: 10px;
-      z-index: 10;
-      padding: 12px 0;
-      background: #f7f5f0;
-    }
-
-    #recherchePicto {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 13px 16px;
-      border: 1px solid #c9c4bd;
-      border-radius: 6px;
-      font-size: 1rem;
-      background: white;
-    }
-
-    #recherchePicto:focus {
-      outline: 2px solid #bd897d;
-      outline-offset: 2px;
-    }
-
-    #aucunResultat {
-      display: none;
-      padding: 15px 0;
-      font-style: italic;
+      text-align: left;
     }
 
     /* ===== SECTIONS ===== */
 
     .picto-section {
-      margin: 32px 0;
+      margin: 35px 0;
     }
 
     .picto-section h2 {
       margin: 0 0 12px;
-      padding-bottom: 9px;
+      padding-bottom: 10px;
       border-bottom: 2px solid #bd897d;
-      font-size: 1.4rem;
+      text-align: left;
     }
 
     /* ===== LISTE VERTICALE ===== */
@@ -73,51 +44,44 @@
       grid-template-columns: 90px minmax(0, 1fr);
       align-items: center;
       gap: 20px;
-      padding: 17px 12px;
+      padding: 18px 12px;
       border-bottom: 1px solid #dedbd6;
+      text-align: left;
       min-width: 0;
-      background: transparent;
-    }
-
-    .picto-entry[hidden],
-    .picto-section[hidden] {
-      display: none !important;
     }
 
     .picto-entry > div:last-child {
       min-width: 0;
       overflow-wrap: anywhere;
+      text-align: left;
     }
 
     .picto-entry h3 {
-      margin: 0 0 6px;
+      margin: 0 0 7px;
       font-size: 1.05rem;
+      text-align: left;
     }
 
     .picto-entry p {
-      margin: 4px 0;
-      line-height: 1.55;
+      margin: 5px 0;
+      line-height: 1.6;
+      text-align: left;
     }
 
-    .picto-entry strong {
-      font-weight: 650;
-    }
-
-    /* ===== ZONE DES SYMBOLES ===== */
+    /* ===== ZONE DES PICTOGRAMMES ===== */
 
     .picto-symbol {
       width: 76px;
       height: 76px;
-      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: auto;
-      box-sizing: border-box;
       overflow: hidden;
+      box-sizing: border-box;
       font-size: 30px;
       line-height: 1;
-      text-align: center;
+      flex-shrink: 0;
     }
 
     .picto-symbol > * {
@@ -163,20 +127,20 @@
       white-space: nowrap;
     }
 
-    /* ===== CODE PIGMENTAIRE ===== */
+    /* ===== CODES PIGMENTAIRES ===== */
 
     .pigment-code {
       display: inline-block;
       padding: 8px 10px;
       border: 1px solid #aaa;
       border-radius: 4px;
-      background: #fff;
+      background: white;
       font-size: 15px;
       font-weight: bold;
       white-space: nowrap;
     }
 
-    /* ===== PICTOGRAMMES CLP SCHÉMATIQUES ===== */
+    /* ===== PICTOGRAMMES CLP ===== */
 
     .clp-diamond {
       width: 47px;
@@ -200,35 +164,30 @@
 
     /* ===== LABELS ===== */
 
-    .label-ap {
-      width: 54px;
-      height: 54px;
-      border: 3px solid #277447;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #277447;
-      font-size: 19px;
-      font-weight: bold;
-      box-sizing: border-box;
-    }
-
+    .label-ap,
     .label-cl {
       width: 54px;
       height: 54px;
-      border: 3px solid #a34a32;
       border-radius: 50%;
       display: flex;
       justify-content: center;
       align-items: center;
-      color: #a34a32;
+      box-sizing: border-box;
       font-size: 19px;
       font-weight: bold;
-      box-sizing: border-box;
     }
 
-    /* ===== PETITS SYMBOLES ===== */
+    .label-ap {
+      border: 3px solid #277447;
+      color: #277447;
+    }
+
+    .label-cl {
+      border: 3px solid #a34a32;
+      color: #a34a32;
+    }
+
+    /* ===== AUTRES SYMBOLES ===== */
 
     .symbol-text {
       font-size: 27px;
@@ -246,7 +205,16 @@
       color: #286c45;
     }
 
-    /* ===== RESPONSIVE ===== */
+    /* ===== BOUTONS DE NAVIGATION ===== */
+
+    .navigation-picto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 35px 0 15px;
+    }
+
+    /* ===== MOBILE ===== */
 
     @media (max-width: 600px) {
       .lexique-picto {
@@ -256,7 +224,7 @@
       .picto-entry {
         grid-template-columns: 62px minmax(0, 1fr);
         gap: 12px;
-        padding: 14px 4px;
+        padding: 15px 4px;
       }
 
       .picto-symbol {
@@ -303,25 +271,12 @@
       Les emballages de matériel artistique comportent de nombreux symboles.
       Ils renseignent sur les caractéristiques des produits, leur composition,
       leur comportement, leur utilisation ou encore les précautions à prendre.
-      Ce lexique rassemble les principaux symboles rencontrés dans les rayons
-      beaux-arts.
-    </p>
-
-    <div class="search-wrap">
-      <input
-        type="search"
-        id="recherchePicto"
-        placeholder="Rechercher un symbole, un terme, une propriété..."
-        aria-label="Rechercher dans le lexique"
-      >
-    </div>
-
-    <p id="aucunResultat">
-      Aucun résultat ne correspond à votre recherche.
+      Ce lexique rassemble les principales indications rencontrées dans les
+      rayons beaux-arts.
     </p>
 
     <!-- ====================================== -->
-    <!-- OPACITÉ ET TRANSPARENCE -->
+    <!-- 1. OPACITÉ ET TRANSPARENCE -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -373,7 +328,7 @@
           <div class="opacity-square opacity-half"></div>
         </div>
         <div>
-          <h3>À ne pas confondre : transparence et dilution</h3>
+          <h3>Transparence et dilution</h3>
           <p>
             Une peinture transparente n'est pas simplement une peinture
             diluée. La transparence est une caractéristique du pigment
@@ -384,7 +339,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- RÉSISTANCE À LA LUMIÈRE -->
+    <!-- 2. RÉSISTANCE À LA LUMIÈRE -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -450,7 +405,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- PIGMENTS ET COULEURS -->
+    <!-- 3. PIGMENTS -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -480,8 +435,7 @@
         <div>
           <h3>Préfixes des pigments</h3>
           <p>
-            Les deux premières lettres du code indiquent généralement
-            la famille de couleur :
+            Les lettres indiquent généralement la famille de couleur :
           </p>
           <p>
             PY : Pigment Yellow (jaune).<br>
@@ -529,7 +483,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- PAPIERS ET SUPPORTS -->
+    <!-- 4. PAPIERS -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -546,9 +500,9 @@
             mètre carré. Il est exprimé en grammes par mètre carré (g/m²).
           </p>
           <p>
-            Un papier de 300 g/m² est plus épais et généralement plus résistant
-            à l'eau qu'un papier de 90 g/m², mais le grammage ne suffit pas
-            à déterminer la qualité d'un papier.
+            Un papier de 300 g/m² est plus lourd qu'un papier de 90 g/m²,
+            mais le grammage ne suffit pas à déterminer la qualité
+            ou la résistance d'un papier.
           </p>
         </div>
       </div>
@@ -639,7 +593,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- DESSIN ET OUTILS -->
+    <!-- 5. DESSIN -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -688,7 +642,7 @@
 
       <div class="picto-entry">
         <div class="picto-symbol">
-          <span class="symbol-text">AP</span>
+          <span class="symbol-text">EAU</span>
         </div>
         <div>
           <h3>Feutre à base d'eau</h3>
@@ -716,7 +670,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- PINCEAUX -->
+    <!-- 6. PINCEAUX -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -777,7 +731,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- SÉCURITÉ -->
+    <!-- 7. SÉCURITÉ CLP -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -913,7 +867,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- LABELS ET NORMES -->
+    <!-- 8. LABELS ET NORMES -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -998,7 +952,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- RÉSINES ET MODELAGE -->
+    <!-- 9. RÉSINES ET MODELAGE -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -1089,7 +1043,7 @@
     </section>
 
     <!-- ====================================== -->
-    <!-- VERNIS ET FINITIONS -->
+    <!-- 10. VERNIS ET FINITIONS -->
     <!-- ====================================== -->
 
     <section class="picto-section">
@@ -1149,6 +1103,10 @@
       </div>
     </section>
 
+    <!-- ====================================== -->
+    <!-- CONCLUSION -->
+    <!-- ====================================== -->
+
     <p class="intro-picto">
       <strong>À retenir :</strong> les symboles et conventions peuvent varier
       selon les fabricants, les gammes et les pays. Pour toute question
@@ -1156,58 +1114,17 @@
       de données de sécurité du produit restent les références à consulter.
     </p>
 
-    <p style="text-align:center; margin-top:35px;">
-      <a class="btn tierce" href="../ressources.html">Retour aux ressources</a>
-      <a class="btn tierce" href="../../index.html">Accueil BAO</a>
-    </p>
+    <div class="navigation-picto">
+      <a class="btn tierce" href="../ressources.html">
+        Retour aux ressources
+      </a>
+
+      <a class="btn tierce" href="../../index.html">
+        Accueil BAO
+      </a>
+    </div>
 
   </main>
-
-  <!-- ====================================== -->
-  <!-- RECHERCHE -->
-  <!-- ====================================== -->
-
-  <script>
-    const recherche = document.getElementById("recherchePicto");
-    const fiches = document.querySelectorAll(".picto-entry");
-    const sections = document.querySelectorAll(".picto-section");
-    const aucunResultat = document.getElementById("aucunResultat");
-
-    function normaliser(texte) {
-      return texte
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
-    }
-
-    recherche.addEventListener("input", function () {
-      const terme = normaliser(this.value);
-      let nombreResultats = 0;
-
-      fiches.forEach(function (fiche) {
-        const contenu = normaliser(fiche.textContent);
-        const correspond = contenu.includes(terme);
-
-        fiche.hidden = !correspond;
-
-        if (correspond) {
-          nombreResultats++;
-        }
-      });
-
-      sections.forEach(function (section) {
-        const fichesVisibles = section.querySelectorAll(
-          ".picto-entry:not([hidden])"
-        );
-
-        section.hidden = fichesVisibles.length === 0;
-      });
-
-      aucunResultat.style.display =
-        nombreResultats === 0 ? "block" : "none";
-    });
-  </script>
 
 </body>
 </html>
