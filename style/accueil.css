@@ -449,7 +449,7 @@ img {
   margin: 0 auto;
   width: 70px;
   height: 70px;
-  opacity: 0.5; /* 50 % d'opacité */
+  opacity: 0.7; /* 70 % d'opacité */
   transition: opacity 0.25s ease;
   filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
 }
