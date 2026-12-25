@@ -1,813 +1,1109 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BAO GDBA</title>
-  <link rel="stylesheet" href="../../style/style.css?v=9">
-  <link rel="icon" href="../../ressources/logo-palette.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mélanges de couleurs à connaître | BAO</title>
+
+  <style>
+    :root {
+      --fond: #f5f3ee;
+      --carte: #fffefa;
+      --texte: #37352f;
+      --secondaire: #77736b;
+      --bordure: #e2ded5;
+      --accent: #84745d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 16px 50px;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: Arial, sans-serif;
+    }
+
+    .page-melanges {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .page-intro {
+      margin-bottom: 30px;
+    }
+
+    .page-intro h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+    }
+
+    .page-intro p {
+      max-width: 780px;
+      color: var(--secondaire);
+      line-height: 1.65;
+    }
+
+    .melanges-outils {
+      display: flex;
+      gap: 10px;
+      margin: 24px 0 30px;
+      flex-wrap: wrap;
+    }
+
+    .melanges-outils input,
+    .melanges-outils select {
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--bordure);
+      border-radius: 9px;
+      background: white;
+      color: var(--texte);
+      font-size: .95rem;
+    }
+
+    .melanges-outils input {
+      flex: 1 1 240px;
+    }
+
+    .melanges-outils select {
+      flex: 0 1 240px;
+    }
+
+    .melanges-compteur {
+      margin: 0 0 20px;
+      color: var(--secondaire);
+      font-size: .85rem;
+    }
+
+    .melanges-categorie {
+      margin-bottom: 36px;
+    }
+
+    .melanges-categorie h2 {
+      margin: 0 0 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #d8d2c8;
+      font-size: 1.35rem;
+    }
+
+    .melanges-grille {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .melange-recette {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--bordure);
+      border-radius: 12px;
+      background: var(--carte);
+    }
+
+    .melange-recette-entete {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .melange-apercu {
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(0,0,0,.12);
+      border-radius: 9px;
+    }
+
+    .melange-recette h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .melange-code {
+      color: var(--secondaire);
+      font-family: monospace;
+      font-size: .78rem;
+    }
+
+    .melange-pigments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .melange-pigments li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #f0eee9;
+      font-size: .79rem;
+      line-height: 1.4;
+    }
+
+    .pigment-carre {
+      display: inline-block;
+      flex: 0 0 13px;
+      width: 13px;
+      height: 13px;
+      border: 1px solid rgba(0,0,0,.15);
+      border-radius: 3px;
+    }
+
+    .melange-indication {
+      margin: 0;
+      color: #625e57;
+      font-size: .87rem;
+      line-height: 1.5;
+    }
+
+    .melange-recette[hidden],
+    .melanges-categorie[hidden] {
+      display: none;
+    }
+
+    .melanges-note {
+      margin-top: 30px;
+      padding: 17px;
+      border-left: 3px solid #a99a80;
+      border-radius: 5px;
+      background: #ece8df;
+      color: #625e57;
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+
+    .melanges-vide {
+      display: none;
+      padding: 25px;
+      color: var(--secondaire);
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 18px 12px 35px;
+      }
+
+      .melanges-grille {
+        grid-template-columns: 1fr;
+      }
+
+      .melanges-outils {
+        flex-direction: column;
+      }
+
+      .melanges-outils input,
+      .melanges-outils select {
+        width: 100%;
+        flex: auto;
+      }
+
+      .melange-recette {
+        padding: 14px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  
-  <header>
-    <div><h1>RESSOURCES</h1><p>Compilation de toutes les ressources utiles sur le matériel et la pratique de l'art</p></div>
-    <a class="btn secondary" href="../ressources.html">Ressources</a>
-    <a class="btn secondary" href="../../index.html">BAO</a>
+
+<main class="page-melanges">
+
+  <header class="page-intro">
+    <h1>Mélanges de couleurs à connaître</h1>
+    <p>
+      Une bibliothèque de recettes de couleurs pour l'aquarelle et les
+      beaux-arts. Découvre les associations de pigments, leurs proportions
+      et les nuances que tu peux obtenir en les mélangeant.
+    </p>
   </header>
 
-  <main class="home">
-    <section class="card">
-      <h2>Mélanges de couleurs à connaître</h2>
+  <div class="melanges-outils">
+    <input
+      type="search"
+      id="rechercheMelange"
+      placeholder="Rechercher un mélange ou un pigment..."
+      aria-label="Rechercher un mélange ou un pigment"
+    >
 
-      
-<section class="melanges-section">
+    <select id="filtreCategorie" aria-label="Filtrer par catégorie">
+      <option value="">Toutes les catégories</option>
+    </select>
+  </div>
 
- <style>
-.melanges-bibliotheque {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+  <p class="melanges-compteur" id="compteurMelanges"></p>
+
+  <div id="bibliothequeMelanges"></div>
+
+  <p class="melanges-vide" id="aucunMelange">
+    Aucun mélange ne correspond à ta recherche.
+  </p>
+
+  <div class="melanges-note">
+    <strong>À savoir :</strong> les proportions indiquées sont des parts
+    de pigments et constituent des points de départ. Les résultats
+    varient selon les marques, les concentrations et le pouvoir colorant
+    des pigments. Les codes hexadécimaux sont des approximations
+    destinées à l'affichage à l'écran.
+
+    En aquarelle, pour obtenir des couleurs claires, privilégie la
+    dilution et le blanc du papier plutôt que l'ajout de blanc opaque.
+  </div>
+
+</main>
+
+<script>
+const recettes = [
+
+/* ==================================================
+   1. NOIRS ET GRIS CHROMATIQUES
+================================================== */
+
+{
+  cat:"Noirs et gris chromatiques",
+  nom:"Gris de Payne",
+  hex:"#343944",
+  pigments:[
+    ["#36558B","2 parts de bleu outremer (PB29)"],
+    ["#292929","1 part de noir de carbone (PBk7)"]
+  ],
+  note:"Gris bleu profond pour les nuages d'orage, les ombres froides et les paysages nocturnes."
+},
+{
+  cat:"Noirs et gris chromatiques",
+  nom:"Gris de Jane",
+  hex:"#55504E",
+  pigments:[
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Gris doux, légèrement violacé, intéressant pour les pierres, les ombres et les ciels nuageux."
+},
+{
+  cat:"Noirs et gris chromatiques",
+  nom:"Noir chromatique chaud",
+  hex:"#292B29",
+  pigments:[
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#60402F","1 part de terre d'ombre brûlée (PBr7)"]
+  ],
+  note:"Noir naturel légèrement brun. Plus d'ombre brûlée le réchauffe ; plus d'outremer le refroidit."
+},
+{
+  cat:"Noirs et gris chromatiques",
+  nom:"Noir chromatique froid",
+  hex:"#202A38",
+  pigments:[
+    ["#36558B","2 parts de bleu outremer (PB29)"],
+    ["#806044","1 part de terre d'ombre naturelle (PBr7)"]
+  ],
+  note:"Noir bleuté et profond, idéal pour les reflets froids et les scènes nocturnes."
+},
+{
+  cat:"Noirs et gris chromatiques",
+  nom:"Noir violacé",
+  hex:"#302638",
+  pigments:[
+    ["#542477","2 parts de violet de dioxazine (PV23)"],
+    ["#087C55","1 part de vert phtalo (PG7)"]
+  ],
+  note:"Noir très sombre avec une nuance violette. Ajouter le vert progressivement."
+},
+{
+  cat:"Noirs et gris chromatiques",
+  nom:"Brun Van Dyck approché",
+  hex:"#51443A",
+  pigments:[
+    ["#806044","2 parts de terre d'ombre naturelle (PBr7)"],
+    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"],
+    ["#292929","Une pointe de noir de carbone (PBk7)"]
+  ],
+  note:"Brun sombre et profond. Évoque le brun Van Dyck traditionnel sans reproduire exactement sa composition historique."
+},
+{
+  cat:"Noirs et gris chromatiques",
+  nom:"Gris neutre par complémentaires",
+  hex:"#77766F",
+  pigments:[
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#E87925","1 part d'orange transparent (PO71)"]
+  ],
+  note:"Gris modulable selon l'équilibre des complémentaires. Ajuster progressivement pour neutraliser la couleur."
+},
+
+/* ==================================================
+   2. TERRES, BEIGES ET PIERRES
+================================================== */
+
+{
+  cat:"Terres, beiges et pierres",
+  nom:"Beige sable",
+  hex:"#C9AE87",
+  pigments:[
+    ["#C69A45","2 parts de jaune ocre (PY43)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Pour les plages, les murs en pierre claire et les paysages secs."
+},
+{
+  cat:"Terres, beiges et pierres",
+  nom:"Grège",
+  hex:"#BDA58B",
+  pigments:[
+    ["#806044","2 parts de terre d'ombre naturelle (PBr7)"],
+    ["#C69A45","1 part de jaune ocre (PY43)"],
+    ["#36558B","Une pointe de bleu outremer (PB29)"]
+  ],
+  note:"Beige grisé très doux pour les tissus, les façades et les ombres des objets clairs."
+},
+{
+  cat:"Terres, beiges et pierres",
+  nom:"Ocre doré clair",
+  hex:"#D2B58D",
+  pigments:[
+    ["#C69A45","2 parts de jaune ocre (PY43)"],
+    ["#D9B66B","1 part de jaune de Naples (PBr24)"]
+  ],
+  note:"Teinte chaude et lumineuse pour les pierres ensoleillées, les vieux papiers et les terres sèches."
+},
+{
+  cat:"Terres, beiges et pierres",
+  nom:"Terre de taupe",
+  hex:"#92775F",
+  pigments:[
+    ["#806044","2 parts de terre d'ombre naturelle (PBr7)"],
+    ["#8060A0","1 part de violet de cobalt (PV14)"]
+  ],
+  note:"Brun gris légèrement mauve, pour les écorces, les fourrures et les ombres chaudes."
+},
+{
+  cat:"Terres, beiges et pierres",
+  nom:"Pierre calcaire",
+  hex:"#A98D73",
+  pigments:[
+    ["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#C69A45","1 part de jaune ocre (PY43)"]
+  ],
+  note:"Brun beige minéral pour les pierres calcaires et les murs anciens."
+},
+{
+  cat:"Terres, beiges et pierres",
+  nom:"Gris ardoise chaude",
+  hex:"#77736B",
+  pigments:[
+    ["#36558B","2 parts de bleu outremer (PB29)"],
+    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"],
+    ["#C69A45","Une pointe de jaune ocre (PY43)"]
+  ],
+  note:"Gris minéral légèrement brun pour les toits, les rochers et les vieilles pierres."
+},
+{
+  cat:"Terres, beiges et pierres",
+  nom:"Brun terre cuite",
+  hex:"#76513E",
+  pigments:[
+    ["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],
+    ["#A84B32","1 part de rouge oxyde (PR101)"]
+  ],
+  note:"Brun rouge chaleureux pour les pots, les briques, les tuiles et les sols argileux."
+},
+
+/* ==================================================
+   3. VERTS NATURELS
+================================================== */
+
+{
+  cat:"Verts naturels et végétation",
+  nom:"Vert olive naturel",
+  hex:"#596B42",
+  pigments:[
+    ["#C69A45","2 parts de jaune ocre (PY43)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Vert terreux et doux pour les feuillages méditerranéens et les herbes sèches."
+},
+{
+  cat:"Verts naturels et végétation",
+  nom:"Vert de Hooker approché",
+  hex:"#466B4D",
+  pigments:[
+    ["#087C55","2 parts de vert phtalo (PG7)"],
+    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Vert sombre et naturel. Le vert de Hooker est historiquement un mélange dont la composition varie selon les fabricants."
+},
+{
+  cat:"Verts naturels et végétation",
+  nom:"Vert de vessie approché",
+  hex:"#8B9B4E",
+  pigments:[
+    ["#D9D33D","2 parts de jaune citron (PY3)"],
+    ["#087C55","1 part de vert phtalo (PG7)"],
+    ["#A84B32","Une pointe de rouge oxyde (PR101)"]
+  ],
+  note:"Vert végétal lumineux et légèrement terreux pour les feuilles fraîches et les prairies."
+},
+{
+  cat:"Verts naturels et végétation",
+  nom:"Vert forêt profond",
+  hex:"#3E5942",
+  pigments:[
+    ["#087C55","2 parts de vert phtalo (PG7)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#60402F","Une pointe de terre d'ombre brûlée (PBr7)"]
+  ],
+  note:"Vert très sombre pour les sous-bois, les conifères et les ombres végétales."
+},
+{
+  cat:"Verts naturels et végétation",
+  nom:"Vert mousse",
+  hex:"#A2A45B",
+  pigments:[
+    ["#C69A45","2 parts de jaune ocre (PY43)"],
+    ["#087C55","1 part de vert phtalo (PG7)"],
+    ["#806044","Une pointe de terre d'ombre naturelle (PBr7)"]
+  ],
+  note:"Vert doux et sourd pour la mousse, les lichens et les feuillages anciens."
+},
+{
+  cat:"Verts naturels et végétation",
+  nom:"Vert sauge",
+  hex:"#748B70",
+  pigments:[
+    ["#087C55","2 parts de vert phtalo (PG7)"],
+    ["#A84B32","1 part de rouge oxyde (PR101)"]
+  ],
+  note:"Vert grisé et doux. En aquarelle, obtenir la clarté par dilution et blanc du papier."
+},
+{
+  cat:"Verts naturels et végétation",
+  nom:"Vert chartreuse naturel",
+  hex:"#89964C",
+  pigments:[
+    ["#D9D33D","2 parts de jaune citron (PY3)"],
+    ["#087C55","1 part de bleu phtalo (PB15:3)"]
+  ],
+  note:"Vert jaune éclatant à assombrir avec une touche d'ocre pour les jeunes pousses."
+},
+
+/* ==================================================
+   4. EAUX ET CIELS
+================================================== */
+
+{
+  cat:"Eaux, mers et ciels",
+  nom:"Turquoise marin",
+  hex:"#6CA9B0",
+  pigments:[
+    ["#087C9A","2 parts de bleu phtalo (PB15:3)"],
+    ["#087C55","1 part de vert phtalo (PG7)"]
+  ],
+  note:"Turquoise intense pour les eaux tropicales et les reflets lumineux."
+},
+{
+  cat:"Eaux, mers et ciels",
+  nom:"Bleu océan profond",
+  hex:"#477F91",
+  pigments:[
+    ["#36558B","2 parts de bleu outremer (PB29)"],
+    ["#087C9A","1 part de bleu phtalo (PB15:3)"]
+  ],
+  note:"Bleu profond et intense pour les mers, les vagues et les zones d'eau à l'ombre."
+},
+{
+  cat:"Eaux, mers et ciels",
+  nom:"Bleu glacier",
+  hex:"#9ABDC1",
+  pigments:[
+    ["#659CB5","1 part de bleu céruléum (PB35 ou PB36)"],
+    ["#087C55","Une pointe de vert phtalo (PG7)"]
+  ],
+  note:"Bleu pâle légèrement turquoise pour la glace, les eaux froides et les reflets de ciel."
+},
+{
+  cat:"Eaux, mers et ciels",
+  nom:"Bleu brume",
+  hex:"#7897AD",
+  pigments:[
+    ["#36558B","2 parts de bleu outremer (PB29)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Bleu légèrement grisé pour les montagnes lointaines, les brumes et les ciels voilés."
+},
+{
+  cat:"Eaux, mers et ciels",
+  nom:"Bleu canard",
+  hex:"#648B9C",
+  pigments:[
+    ["#087C9A","2 parts de bleu phtalo (PB15:3)"],
+    ["#087C55","1 part de vert phtalo (PG7)"],
+    ["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Bleu-vert profond et légèrement assourdi pour les eaux sombres et les ombres colorées."
+},
+
+/* ==================================================
+   5. ROUGES ET ROSES
+================================================== */
+
+{
+  cat:"Rouges, roses et carmins",
+  nom:"Rouge brique",
+  hex:"#A63D42",
+  pigments:[
+    ["#A84B32","2 parts de rouge oxyde (PR101)"],
+    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Rouge terreux pour les briques, les toits, les murs anciens et les poteries."
+},
+{
+  cat:"Rouges, roses et carmins",
+  nom:"Rouge carmin profond",
+  hex:"#9D3444",
+  pigments:[
+    ["#C52D70","2 parts de quinacridone magenta (PR122)"],
+    ["#D83E36","1 part de rouge pyrrole (PR254)"]
+  ],
+  note:"Rouge intense légèrement framboise pour les fleurs, les tissus et les accents colorés."
+},
+{
+  cat:"Rouges, roses et carmins",
+  nom:"Rouge vermillon approché",
+  hex:"#B64B48",
+  pigments:[
+    ["#D83E36","2 parts de rouge pyrrole (PR254)"],
+    ["#D9B66B","1 part de jaune transparent (PY150)"]
+  ],
+  note:"Rouge chaud tirant vers l'orange pour les coquelicots, les fruits et les détails lumineux."
+},
+{
+  cat:"Rouges, roses et carmins",
+  nom:"Rose ancien",
+  hex:"#C77A79",
+  pigments:[
+    ["#D65B79","2 parts de quinacridone rose (PV19)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Rose poudré et légèrement terreux pour les pétales, les tissus anciens et les carnations."
+},
+{
+  cat:"Rouges, roses et carmins",
+  nom:"Rouge lie-de-vin",
+  hex:"#873E50",
+  pigments:[
+    ["#C52D70","2 parts de quinacridone magenta (PR122)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#60402F","Une pointe de terre d'ombre brûlée (PBr7)"]
+  ],
+  note:"Rouge sombre violacé pour les fruits mûrs, les fleurs profondes et les ombres rouges."
+},
+
+/* ==================================================
+   6. VIOLETS
+================================================== */
+
+{
+  cat:"Violets et mauves",
+  nom:"Violet royal",
+  hex:"#684B83",
+  pigments:[
+    ["#C52D70","2 parts de quinacridone magenta (PR122)"],
+    ["#36558B","1 part de bleu outremer (PB29)"]
+  ],
+  note:"Violet riche et lumineux pour les fleurs, les ombres colorées et les compositions expressives."
+},
+{
+  cat:"Violets et mauves",
+  nom:"Lilas doux",
+  hex:"#9278A5",
+  pigments:[
+    ["#C52D70","1 part de quinacridone magenta (PR122)"],
+    ["#36558B","1 part de bleu outremer (PB29)"]
+  ],
+  note:"À utiliser très dilué pour un lilas léger, les fleurs printanières et les ciels colorés."
+},
+{
+  cat:"Violets et mauves",
+  nom:"Mauve grisé",
+  hex:"#755B70",
+  pigments:[
+    ["#684B83","2 parts de violet (PV23 ou PR122 + PB29)"],
+    ["#C69A45","1 part de jaune ocre (PY43)"]
+  ],
+  note:"Violet assourdi et légèrement terreux pour les ombres des fleurs, les pierres et les tissus."
+},
+{
+  cat:"Violets et mauves",
+  nom:"Aubergine",
+  hex:"#593B55",
+  pigments:[
+    ["#542477","2 parts de violet de dioxazine (PV23)"],
+    ["#A84B32","1 part de rouge oxyde (PR101)"]
+  ],
+  note:"Violet profond et chaud pour les fruits, les fleurs sombres et les ombres violettes."
+},
+{
+  cat:"Violets et mauves",
+  nom:"Prune",
+  hex:"#8B647F",
+  pigments:[
+    ["#C52D70","2 parts de quinacridone magenta (PR122)"],
+    ["#8060A0","1 part de violet de cobalt (PV14)"],
+    ["#806044","Une pointe de terre d'ombre naturelle (PBr7)"]
+  ],
+  note:"Violet rougeâtre et velouté pour les fruits, les pétales et les détails décoratifs."
+},
+
+/* ==================================================
+   7. ORANGES
+================================================== */
+
+{
+  cat:"Oranges et dorés",
+  nom:"Orange brûlé",
+  hex:"#D66B32",
+  pigments:[
+    ["#D83E36","2 parts de rouge pyrrole (PR254)"],
+    ["#D9B66B","2 parts de jaune transparent (PY150)"],
+    ["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Orange chaud et profond pour les feuilles d'automne, les poteries et les couchers de soleil."
+},
+{
+  cat:"Oranges et dorés",
+  nom:"Orange lumineux",
+  hex:"#E58A3A",
+  pigments:[
+    ["#D83E36","1 part de rouge pyrrole (PR254)"],
+    ["#D9B66B","2 parts de jaune transparent (PY150)"]
+  ],
+  note:"Orange vif et solaire pour les fleurs, les fruits et les zones de lumière chaude."
+},
+{
+  cat:"Oranges et dorés",
+  nom:"Orange terre cuite",
+  hex:"#BD7040",
+  pigments:[
+    ["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],
+    ["#C69A45","1 part de jaune ocre (PY43)"]
+  ],
+  note:"Orange terreux et mat pour les murs, les sols, les poteries et les feuillages d'automne."
+},
+{
+  cat:"Oranges et dorés",
+  nom:"Ambre doré",
+  hex:"#D6A24E",
+  pigments:[
+    ["#D9B66B","2 parts de jaune transparent (PY150)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Jaune orangé chaleureux pour les lumières de fin de journée et les feuilles dorées."
+},
+
+/* ==================================================
+   8. TONS CLAIRS ET MUTÉS
+================================================== */
+
+{
+  cat:"Tons clairs et couleurs mutées",
+  nom:"Beige rosé poudré",
+  hex:"#D8CFC0",
+  pigments:[
+    ["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],
+    ["#D65B79","1 part de quinacridone rose (PV19)"]
+  ],
+  note:"À employer très dilué pour les carnations, les tissus et les fleurs pâles."
+},
+{
+  cat:"Tons clairs et couleurs mutées",
+  nom:"Vert céladon",
+  hex:"#C9D0C5",
+  pigments:[
+    ["#087C55","1 part de vert phtalo (PG7)"],
+    ["#A84B32","1 part de rouge oxyde (PR101)"]
+  ],
+  note:"Vert grisé très dilué pour la céramique, les feuillages pâles et les ombres légères."
+},
+{
+  cat:"Tons clairs et couleurs mutées",
+  nom:"Mauve poudré",
+  hex:"#D4C7CE",
+  pigments:[
+    ["#D65B79","1 part de quinacridone rose (PV19)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#C69A45","Une pointe de jaune ocre (PY43)"]
+  ],
+  note:"Violet désaturé et délicat pour les pétales, les brumes et les ombres claires."
+},
+{
+  cat:"Tons clairs et couleurs mutées",
+  nom:"Ivoire chaud",
+  hex:"#E0D4B8",
+  pigments:[
+    ["#D9B66B","1 part de jaune de Naples (PBr24)"],
+    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Crème doux pour les tissus, les murs, les fleurs pâles et les objets en ivoire."
+},
+{
+  cat:"Tons clairs et couleurs mutées",
+  nom:"Gris perle chaud",
+  hex:"#C6C5BD",
+  pigments:[
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Gris clair et légèrement chaud à obtenir par une dilution généreuse."
+},
+
+/* ==================================================
+   9. MÉLANGES MAGIQUES
+================================================== */
+
+{
+  cat:"Mélanges magiques et granuleux",
+  nom:"Violet granuleux",
+  hex:"#6B6D91",
+  pigments:[
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Peut produire une séparation des pigments et une granulation visible selon les marques et le papier."
+},
+{
+  cat:"Mélanges magiques et granuleux",
+  nom:"Vert granuleux minéral",
+  hex:"#827D67",
+  pigments:[
+    ["#536F45","1 part de vert oxyde de chrome (PG17)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Vert minéral doux. La granulation dépend du pigment utilisé, du papier et de la dilution."
+},
+{
+  cat:"Mélanges magiques et granuleux",
+  nom:"Rose et bleu mystérieux",
+  hex:"#A68A9C",
+  pigments:[
+    ["#D65B79","1 part de quinacridone rose (PV19)"],
+    ["#659CB5","1 part de bleu céruléum (PB35)"]
+  ],
+  note:"Mauve doux pouvant présenter une granulation avec certains bleus céruléum."
+},
+{
+  cat:"Mélanges magiques et granuleux",
+  nom:"Vert de paysage vivant",
+  hex:"#7D947E",
+  pigments:[
+    ["#087C55","1 part de vert phtalo (PG7)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#C69A45","1 part de jaune ocre (PY43)"]
+  ],
+  note:"Mélange riche en nuances. Les pigments peuvent se séparer légèrement et créer des variations dans le feuillage."
+},
+{
+  cat:"Mélanges magiques et granuleux",
+  nom:"Terre changeante",
+  hex:"#A47B5B",
+  pigments:[
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#C69A45","1 part de jaune ocre (PY43)"],
+    ["#A84B32","1 part de rouge oxyde (PR101)"]
+  ],
+  note:"Mélange tricolore qui peut donner des bruns variés selon les proportions. Excellent pour les sols et les rochers."
+},
+
+/* ==================================================
+   10. NOUVEAUX BEIGES ET CARNATIONS
+================================================== */
+
+{
+  cat:"Beiges clairs et carnations",
+  nom:"Beige coquille d'œuf",
+  hex:"#E5D7BD",
+  pigments:[
+    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Beige très doux et légèrement chaud pour les coquillages, les tissus clairs et les lumières sur les pierres."
+},
+{
+  cat:"Beiges clairs et carnations",
+  nom:"Beige crème très clair",
+  hex:"#EEE1C9",
+  pigments:[
+    ["#D9B66B","1 part de jaune de Naples (PBr24)"],
+    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"À utiliser très dilué pour les papiers anciens, les tissus et les carnations claires."
+},
+{
+  cat:"Beiges clairs et carnations",
+  nom:"Beige rosé clair",
+  hex:"#D9C4A9",
+  pigments:[
+    ["#D9A08C","2 parts de terre de Sienne naturelle (PBr7)"],
+    ["#D65B79","1 part de quinacridone rose (PV19)"],
+    ["#36558B","Une pointe de bleu outremer (PB29)"]
+  ],
+  note:"Beige délicatement rosé et neutralisé pour les joues, les visages, les mains et les ombres de peau."
+},
+{
+  cat:"Beiges clairs et carnations",
+  nom:"Rose de peau juvénile",
+  hex:"#EFC6AE",
+  pigments:[
+    ["#D65B79","2 parts de quinacridone rose (PV19)"],
+    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
+    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Rose pêche délicat, frais et lumineux pour les joues, les lèvres discrètes et les carnations jeunes."
+},
+{
+  cat:"Beiges clairs et carnations",
+  nom:"Carnation pêche",
+  hex:"#DBA58C",
+  pigments:[
+    ["#D65B79","1 part de quinacridone rose (PV19)"],
+    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Pêche chaud et naturel pour les portraits, les épaules et les zones de peau éclairées."
+},
+{
+  cat:"Beiges clairs et carnations",
+  nom:"Carnation dorée",
+  hex:"#C78D76",
+  pigments:[
+    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
+    ["#D65B79","1 part de quinacridone rose (PV19)"],
+    ["#A66A43","1 part de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Teinte chaude et dorée pour les carnations ensoleillées et les ombres chaudes du visage."
+},
+
+/* ==================================================
+   11. VERTS OLIVE ET VÉGÉTATION DORÉE
+================================================== */
+
+{
+  cat:"Verts olive et végétation dorée",
+  nom:"Vert olive doré",
+  hex:"#9B9349",
+  pigments:[
+    ["#E2C34D","2 parts de jaune de cadmium moyen (PY35)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Vert olive chaud, lumineux et légèrement doré. Parfait pour les oliviers et les feuillages méditerranéens."
+},
+{
+  cat:"Verts olive et végétation dorée",
+  nom:"Olive clair lumineux",
+  hex:"#B3A65D",
+  pigments:[
+    ["#E2C34D","3 parts de jaune de cadmium moyen (PY35)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#A66A43","Une pointe de terre de Sienne brûlée (PBr7)"]
+  ],
+  note:"Vert jaune doux pour les feuilles d'olivier éclairées et les végétaux légèrement secs."
+},
+{
+  cat:"Verts olive et végétation dorée",
+  nom:"Olive sombre",
+  hex:"#73733D",
+  pigments:[
+    ["#36558B","2 parts de bleu outremer (PB29)"],
+    ["#C69A45","2 parts de jaune ocre (PY43)"],
+    ["#60402F","1 part de terre d'ombre brûlée (PBr7)"]
+  ],
+  note:"Vert olive profond, terreux et naturel pour les feuillages épais et les ombres végétales."
+},
+
+/* ==================================================
+   12. BEIGES NATURELS ET TONS POUDRÉS
+================================================== */
+
+{
+  cat:"Beiges naturels et tons poudrés",
+  nom:"Beige lin naturel",
+  hex:"#D8C6A5",
+  pigments:[
+    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
+    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"],
+    ["#36558B","Une pointe de bleu outremer (PB29)"]
+  ],
+  note:"Beige naturel légèrement grisé pour les tissus en lin, les toiles, les paniers et les décors champêtres."
+},
+{
+  cat:"Beiges naturels et tons poudrés",
+  nom:"Beige champignon",
+  hex:"#CDBB9E",
+  pigments:[
+    ["#A66A43","2 parts de terre d'ombre naturelle (PBr7)"],
+    ["#36558B","1 part de bleu outremer (PB29)"],
+    ["#D9B66B","Une pointe de jaune de Naples (PBr24)"]
+  ],
+  note:"Beige grisé et légèrement taupe pour les champignons, les pierres claires et les matières naturelles."
+},
+{
+  cat:"Beiges naturels et tons poudrés",
+  nom:"Rose beige poudré",
+  hex:"#E3C9B9",
+  pigments:[
+    ["#D65B79","1 part de quinacridone rose (PV19)"],
+    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
+    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
+  ],
+  note:"Rose très doux et désaturé pour les fleurs anciennes, les joues pâles et les tissus poudrés."
 }
 
-.melanges-categorie {
-  margin: 0;
+];
+
+
+/* ==================================================
+   AFFICHAGE AUTOMATIQUE DES RECETTES
+================================================== */
+
+const bibliotheque = document.getElementById("bibliothequeMelanges");
+const recherche = document.getElementById("rechercheMelange");
+const filtre = document.getElementById("filtreCategorie");
+const compteur = document.getElementById("compteurMelanges");
+const messageVide = document.getElementById("aucunMelange");
+
+const categories = [...new Set(recettes.map(r => r.cat))];
+
+categories.forEach(categorie => {
+  const option = document.createElement("option");
+  option.value = categorie;
+  option.textContent = categorie;
+  filtre.appendChild(option);
+});
+
+function creerRecette(recette) {
+  const article = document.createElement("article");
+  article.className = "melange-recette";
+
+  const entete = document.createElement("div");
+  entete.className = "melange-recette-entete";
+
+  const apercu = document.createElement("div");
+  apercu.className = "melange-apercu";
+  apercu.style.backgroundColor = recette.hex;
+
+  const titreBloc = document.createElement("div");
+
+  const titre = document.createElement("h3");
+  titre.textContent = recette.nom;
+
+  const code = document.createElement("span");
+  code.className = "melange-code";
+  code.textContent = recette.hex;
+
+  titreBloc.append(titre, code);
+  entete.append(apercu, titreBloc);
+
+  const liste = document.createElement("ul");
+  liste.className = "melange-pigments";
+
+  recette.pigments.forEach(pigment => {
+    const item = document.createElement("li");
+
+    const carre = document.createElement("span");
+    carre.className = "pigment-carre";
+    carre.style.backgroundColor = pigment[0];
+
+    const texte = document.createElement("span");
+    texte.textContent = pigment[1];
+
+    item.append(carre, texte);
+    liste.appendChild(item);
+  });
+
+  const indication = document.createElement("p");
+  indication.className = "melange-indication";
+  indication.textContent = recette.note;
+
+  article.append(entete, liste, indication);
+
+  return article;
 }
 
-.melanges-categorie h2 {
-  margin: 0 0 14px;
-  padding-bottom: 9px;
-  border-bottom: 2px solid #d8d2c8;
-  font-size: 1.45rem;
+function afficherRecettes() {
+  const rechercheTexte = recherche.value
+    .trim()
+    .toLowerCase();
+
+  const categorieChoisie = filtre.value;
+
+  bibliotheque.innerHTML = "";
+
+  let nombreAffiche = 0;
+
+  categories.forEach(categorie => {
+    const recettesCategorie = recettes.filter(recette => {
+      const correspondCategorie = recette.cat === categorieChoisie
+        || categorieChoisie === "";
+
+      const contenu = [
+        recette.nom,
+        recette.cat,
+        recette.note,
+        ...recette.pigments.map(p => p[1])
+      ].join(" ").toLowerCase();
+
+      return correspondCategorie && contenu.includes(rechercheTexte);
+    });
+
+    if (recettesCategorie.length === 0) return;
+
+    const section = document.createElement("section");
+    section.className = "melanges-categorie";
+
+    const titre = document.createElement("h2");
+    titre.textContent = categorie;
+
+    const grille = document.createElement("div");
+    grille.className = "melanges-grille";
+
+    recettesCategorie.forEach(recette => {
+      grille.appendChild(creerRecette(recette));
+      nombreAffiche++;
+    });
+
+    section.append(titre, grille);
+    bibliotheque.appendChild(section);
+  });
+
+  compteur.textContent =
+    nombreAffiche + " mélange" + (nombreAffiche > 1 ? "s" : "") + " affiché" +
+    (nombreAffiche > 1 ? "s" : "");
+
+  messageVide.style.display = nombreAffiche === 0 ? "block" : "none";
 }
 
-.melanges-grille {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
-}
-
-.melange-recette {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  padding: 15px;
-  border: 1px solid #dedbd4;
-  border-radius: 12px;
-  background: #fff;
-}
-
-.melange-recette-entete {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.melange-apercu {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
-  border-radius: 9px;
-  border: 1px solid rgba(0,0,0,.12);
-}
-
-.melange-recette h3 {
-  margin: 0;
-  font-size: 1rem;
-}
-
-.melange-code {
-  color: #777;
-  font-size: .78rem;
-  font-family: monospace;
-}
-
-.melange-pigments {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.melange-pigments li {
-  padding: 5px 8px;
-  border-radius: 6px;
-  background: #f0eee9;
-  font-size: .82rem;
-}
-
-.melange-indication {
-  margin: 0;
-  color: #5f5b55;
-  font-size: .88rem;
-  line-height: 1.45;
-}
-
-@media (max-width: 600px) {
-  .melanges-grille {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-
-<div class="melanges-bibliotheque">
-
-  <!-- 1. NOIRS ET GRIS CHROMATIQUES -->
-  <section class="melanges-categorie">
-    <h2>Noirs et gris chromatiques</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#343944"></div>
-          <div><h3>Gris de Payne</h3><span class="melange-code">#343944</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de bleu outremer (PB29)</li>
-          <li>1 part de noir de carbone (PBk7)</li>
-        </ul>
-        <p class="melange-indication">Gris bleu profond. Idéal pour les nuages d'orage, les ombres froides et les paysages nocturnes.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#55504e"></div>
-          <div><h3>Gris de Jane</h3><span class="melange-code">#55504E</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>1 part de terre de Sienne brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Gris doux et légèrement violacé. Très beau pour les pierres, les ombres et les ciels nuageux.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#292b29"></div>
-          <div><h3>Noir chromatique chaud</h3><span class="melange-code">#292B29</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>1 part d'ombre brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Noir naturel légèrement brun. Plus d'ombre brûlée donne un noir plus chaud ; plus d'outremer le refroidit.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#202a38"></div>
-          <div><h3>Noir chromatique froid</h3><span class="melange-code">#202A38</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de bleu outremer (PB29)</li>
-          <li>1 part de terre d'ombre naturelle (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Noir bleuté et profond, intéressant pour les reflets froids, les fonds sombres et les scènes nocturnes.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#302638"></div>
-          <div><h3>Noir violacé</h3><span class="melange-code">#302638</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de violet de dioxazine (PV23)</li>
-          <li>1 part de vert phtalo (PG7)</li>
-        </ul>
-        <p class="melange-indication">Noir très sombre avec une nuance violette. À doser progressivement pour éviter un vert trop marqué.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#51443a"></div>
-          <div><h3>Brun Van Dyck approché</h3><span class="melange-code">#51443A</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de terre d'ombre naturelle (PBr7)</li>
-          <li>1 part de terre de Sienne brûlée (PBr7)</li>
-          <li>Une pointe de noir de carbone (PBk7)</li>
-        </ul>
-        <p class="melange-indication">Brun sombre et profond. Évoque le brun Van Dyck traditionnel, sans reproduire exactement sa composition historique.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#77766f"></div>
-          <div><h3>Gris neutre par complémentaires</h3><span class="melange-code">#77766F</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>1 part d'orange transparent (PO71)</li>
-        </ul>
-        <p class="melange-indication">Gris modulable selon l'équilibre des complémentaires. Très utile pour éviter un gris terne sorti du tube.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 2. TERRES, BEIGES ET PIERRES -->
-  <section class="melanges-categorie">
-    <h2>Terres, beiges et pierres</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#c9ae87"></div>
-          <div><h3>Beige sable</h3><span class="melange-code">#C9AE87</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de jaune ocre (PY43)</li>
-          <li>1 part de terre de Sienne naturelle (PBr7)</li>
-          <li>1 part de blanc de titane (PW6), si disponible</li>
-        </ul>
-        <p class="melange-indication">Pour les plages, les murs en pierre claire et les paysages secs. En aquarelle, éclaircir surtout avec de l'eau et le blanc du papier.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#bda58b"></div>
-          <div><h3>Grège</h3><span class="melange-code">#BDA58B</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de terre d'ombre naturelle (PBr7)</li>
-          <li>1 part de jaune ocre (PY43)</li>
-          <li>Une pointe de bleu outremer (PB29)</li>
-        </ul>
-        <p class="melange-indication">Beige grisé très doux. Pour les tissus, les façades et les ombres des objets clairs.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#d2b58d"></div>
-          <div><h3>Ocre doré clair</h3><span class="melange-code">#D2B58D</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de jaune ocre (PY43)</li>
-          <li>1 part de jaune de Naples (PBr24)</li>
-        </ul>
-        <p class="melange-indication">Teinte chaude et lumineuse pour les pierres ensoleillées, les vieux papiers et les terres sèches.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#92775f"></div>
-          <div><h3>Terre de taupe</h3><span class="melange-code">#92775F</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de terre d'ombre naturelle (PBr7)</li>
-          <li>1 part de violet de cobalt (PV14)</li>
-        </ul>
-        <p class="melange-indication">Brun gris légèrement mauve. Idéal pour les écorces, les fourrures et les ombres de tons chauds.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#a98d73"></div>
-          <div><h3>Pierre calcaire</h3><span class="melange-code">#A98D73</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de terre de Sienne naturelle (PBr7)</li>
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>1 part de jaune ocre (PY43)</li>
-        </ul>
-        <p class="melange-indication">Brun beige minéral, à diluer pour les pierres calcaires et les murs anciens.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#77736b"></div>
-          <div><h3>Gris ardoise chaude</h3><span class="melange-code">#77736B</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de bleu outremer (PB29)</li>
-          <li>1 part de terre de Sienne brûlée (PBr7)</li>
-          <li>Une pointe de jaune ocre (PY43)</li>
-        </ul>
-        <p class="melange-indication">Gris minéral légèrement brun. Pour les toits, les rochers et les vieilles pierres.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#76513e"></div>
-          <div><h3>Brun terre cuite</h3><span class="melange-code">#76513E</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de terre de Sienne brûlée (PBr7)</li>
-          <li>1 part de rouge oxyde (PR101)</li>
-        </ul>
-        <p class="melange-indication">Brun rouge chaleureux pour les pots, les briques, les tuiles et les sols argileux.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 3. VERTS NATURELS -->
-  <section class="melanges-categorie">
-    <h2>Verts naturels et végétation</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#596b42"></div>
-          <div><h3>Vert olive naturel</h3><span class="melange-code">#596B42</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de jaune ocre (PY43)</li>
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>Une pointe de terre de Sienne brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Vert terreux et doux, parfait pour les feuillages méditerranéens et les herbes sèches.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#466b4d"></div>
-          <div><h3>Vert de Hooker approché</h3><span class="melange-code">#466B4D</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de vert phtalo (PG7)</li>
-          <li>1 part de terre de Sienne brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Vert sombre et naturel. Le vert de Hooker est historiquement un mélange dont la composition varie selon les fabricants.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#8b9b4e"></div>
-          <div><h3>Vert de vessie approché</h3><span class="melange-code">#8B9B4E</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de jaune citron (PY3)</li>
-          <li>1 part de vert phtalo (PG7)</li>
-          <li>Une pointe de rouge oxyde (PR101)</li>
-        </ul>
-        <p class="melange-indication">Vert végétal lumineux et légèrement terreux. Pour les feuilles fraîches et les prairies.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#3e5942"></div>
-          <div><h3>Vert forêt profond</h3><span class="melange-code">#3E5942</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de vert phtalo (PG7)</li>
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>Une pointe de terre d'ombre brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Vert très sombre pour les sous-bois, les conifères et les ombres végétales.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#a2a45b"></div>
-          <div><h3>Vert mousse</h3><span class="melange-code">#A2A45B</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de jaune ocre (PY43)</li>
-          <li>1 part de vert phtalo (PG7)</li>
-          <li>Une pointe de terre d'ombre naturelle (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Vert doux et sourd pour la mousse, les lichens et les feuillages anciens.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#748b70"></div>
-          <div><h3>Vert sauge</h3><span class="melange-code">#748B70</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de vert phtalo (PG7)</li>
-          <li>1 part de rouge oxyde (PR101)</li>
-          <li>2 parts de blanc de titane (PW6), si disponible</li>
-        </ul>
-        <p class="melange-indication">Vert grisé et doux. En aquarelle, remplace le blanc par une dilution généreuse et le blanc du papier.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#89964c"></div>
-          <div><h3>Vert chartreuse naturel</h3><span class="melange-code">#89964C</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de jaune citron (PY3)</li>
-          <li>1 part de bleu phtalo (PB15:3)</li>
-        </ul>
-        <p class="melange-indication">Vert jaune éclatant. À assombrir avec une touche d'ocre pour les jeunes pousses et les feuilles en lumière.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 4. EAUX ET CIELS -->
-  <section class="melanges-categorie">
-    <h2>Eaux, mers et ciels</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#6ca9b0"></div>
-          <div><h3>Turquoise marin</h3><span class="melange-code">#6CA9B0</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de bleu phtalo (PB15:3)</li>
-          <li>1 part de vert phtalo (PG7)</li>
-        </ul>
-        <p class="melange-indication">Turquoise intense pour les eaux tropicales et les reflets lumineux. Diluer pour obtenir une eau claire.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#477f91"></div>
-          <div><h3>Bleu océan profond</h3><span class="melange-code">#477F91</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de bleu outremer (PB29)</li>
-          <li>1 part de bleu phtalo (PB15:3)</li>
-        </ul>
-        <p class="melange-indication">Bleu profond et intense pour les mers, les vagues et les zones d'eau à l'ombre.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#9abdc1"></div>
-          <div><h3>Bleu glacier</h3><span class="melange-code">#9ABDC1</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de bleu céruléum (PB35 ou PB36)</li>
-          <li>Une pointe de vert phtalo (PG7)</li>
-        </ul>
-        <p class="melange-indication">Bleu pâle légèrement turquoise, idéal pour la glace, les eaux froides et les reflets de ciel.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#7897ad"></div>
-          <div><h3>Bleu brume</h3><span class="melange-code">#7897AD</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de bleu outremer (PB29)</li>
-          <li>1 part de terre de Sienne naturelle (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Bleu légèrement grisé pour les montagnes lointaines, les brumes et les ciels voilés.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#648b9c"></div>
-          <div><h3>Bleu canard</h3><span class="melange-code">#648B9C</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de bleu phtalo (PB15:3)</li>
-          <li>1 part de vert phtalo (PG7)</li>
-          <li>Une pointe de terre de Sienne brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Bleu-vert profond et légèrement assourdi. Pour les eaux sombres et les ombres colorées.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 5. ROUGES -->
-  <section class="melanges-categorie">
-    <h2>Rouges, roses et carmins</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#a63d42"></div>
-          <div><h3>Rouge brique</h3><span class="melange-code">#A63D42</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de rouge oxyde (PR101)</li>
-          <li>1 part de terre de Sienne brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Rouge terreux pour les briques, les toits, les murs anciens et les poteries.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#9d3444"></div>
-          <div><h3>Rouge carmin profond</h3><span class="melange-code">#9D3444</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de quinacridone magenta (PR122)</li>
-          <li>1 part de rouge pyrrole (PR254)</li>
-        </ul>
-        <p class="melange-indication">Rouge intense légèrement framboise. Pour les fleurs, les tissus et les accents colorés.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#b64b48"></div>
-          <div><h3>Rouge vermillon approché</h3><span class="melange-code">#B64B48</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de rouge pyrrole (PR254)</li>
-          <li>1 part de jaune transparent (PY150)</li>
-        </ul>
-        <p class="melange-indication">Rouge chaud tirant vers l'orange, pour les coquelicots, les fruits et les détails lumineux.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#c77a79"></div>
-          <div><h3>Rose ancien</h3><span class="melange-code">#C77A79</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de quinacridone rose (PV19)</li>
-          <li>1 part de terre de Sienne naturelle (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Rose poudré et légèrement terreux. Pour les pétales, les tissus anciens et les carnations rosées.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#873e50"></div>
-          <div><h3>Rouge lie-de-vin</h3><span class="melange-code">#873E50</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de quinacridone magenta (PR122)</li>
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>Une pointe de terre d'ombre brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Rouge sombre violacé pour les fruits mûrs, les fleurs profondes et les ombres rouges.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 6. VIOLETS -->
-  <section class="melanges-categorie">
-    <h2>Violets et mauves</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#684b83"></div>
-          <div><h3>Violet royal</h3><span class="melange-code">#684B83</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de quinacridone magenta (PR122)</li>
-          <li>1 part de bleu outremer (PB29)</li>
-        </ul>
-        <p class="melange-indication">Violet riche et lumineux. Pour les fleurs, les ombres colorées et les compositions expressives.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#9278a5"></div>
-          <div><h3>Lilas doux</h3><span class="melange-code">#9278A5</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de quinacridone magenta (PR122)</li>
-          <li>1 part de bleu outremer (PB29)</li>
-        </ul>
-        <p class="melange-indication">À utiliser très dilué pour un lilas léger. Pour les fleurs printanières et les ciels colorés.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#755b70"></div>
-          <div><h3>Mauve grisé</h3><span class="melange-code">#755B70</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de violet (PV23 ou PR122 + PB29)</li>
-          <li>1 part de jaune ocre (PY43)</li>
-        </ul>
-        <p class="melange-indication">Violet assourdi, légèrement terreux. Pour les ombres des fleurs, les pierres et les tissus.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#593b55"></div>
-          <div><h3>Aubergine</h3><span class="melange-code">#593B55</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de violet de dioxazine (PV23)</li>
-          <li>1 part de rouge oxyde (PR101)</li>
-        </ul>
-        <p class="melange-indication">Violet profond et chaud pour les fruits, les fleurs sombres et les ombres violettes.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#8b647f"></div>
-          <div><h3>Prune</h3><span class="melange-code">#8B647F</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de quinacridone magenta (PR122)</li>
-          <li>1 part de violet de cobalt (PV14)</li>
-          <li>Une pointe de terre d'ombre naturelle (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Violet rougeâtre et velouté. Pour les fruits, les pétales et les détails décoratifs.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 7. ORANGES -->
-  <section class="melanges-categorie">
-    <h2>Oranges, ocres chauds et dorés</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#d66b32"></div>
-          <div><h3>Orange brûlé</h3><span class="melange-code">#D66B32</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de rouge pyrrole (PR254)</li>
-          <li>2 parts de jaune transparent (PY150)</li>
-          <li>Une pointe de terre de Sienne brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Orange chaud et profond pour les feuilles d'automne, les poteries et les couchers de soleil.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#e58a3a"></div>
-          <div><h3>Orange lumineux</h3><span class="melange-code">#E58A3A</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de rouge pyrrole (PR254)</li>
-          <li>2 parts de jaune transparent (PY150)</li>
-        </ul>
-        <p class="melange-indication">Orange vif et solaire pour les fleurs, les fruits et les zones de lumière chaude.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#bd7040"></div>
-          <div><h3>Orange terre cuite</h3><span class="melange-code">#BD7040</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de terre de Sienne brûlée (PBr7)</li>
-          <li>1 part de jaune ocre (PY43)</li>
-        </ul>
-        <p class="melange-indication">Orange terreux et mat pour les murs, les sols, les poteries et les feuillages d'automne.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#d6a24e"></div>
-          <div><h3>Ambre doré</h3><span class="melange-code">#D6A24E</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de jaune transparent (PY150)</li>
-          <li>1 part de terre de Sienne naturelle (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Jaune orangé chaleureux pour les lumières de fin de journée, les feuilles dorées et les objets anciens.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 8. TONS TRES CLAIRS ET MUTÉS -->
-  <section class="melanges-categorie">
-    <h2>Tons très clairs et couleurs mutées</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#d8cfc0"></div>
-          <div><h3>Beige rosé poudré</h3><span class="melange-code">#D8CFC0</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>2 parts de terre de Sienne naturelle (PBr7)</li>
-          <li>1 part de quinacridone rose (PV19)</li>
-        </ul>
-        <p class="melange-indication">À employer très dilué. Un beige délicatement rosé pour les carnations, les tissus et les fleurs pâles.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#c9d0c5"></div>
-          <div><h3>Vert céladon</h3><span class="melange-code">#C9D0C5</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de vert phtalo (PG7)</li>
-          <li>1 part de rouge oxyde (PR101)</li>
-        </ul>
-        <p class="melange-indication">Vert grisé très dilué. Pour la céramique, les feuillages pâles et les ombres légères.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#d4c7ce"></div>
-          <div><h3>Mauve poudré</h3><span class="melange-code">#D4C7CE</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de quinacridone rose (PV19)</li>
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>Une pointe de jaune ocre (PY43)</li>
-        </ul>
-        <p class="melange-indication">Violet désaturé et très délicat. À diluer fortement pour les pétales, les brumes et les ombres claires.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#e0d4b8"></div>
-          <div><h3>Ivoire chaud</h3><span class="melange-code">#E0D4B8</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de jaune de Naples (PBr24)</li>
-          <li>Une pointe de terre de Sienne naturelle (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Crème doux pour les tissus, les murs, les fleurs pâles et les objets en ivoire. En aquarelle, très diluer.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#c6c5bd"></div>
-          <div><h3>Gris perle chaud</h3><span class="melange-code">#C6C5BD</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>1 part de terre de Sienne naturelle (PBr7)</li>
-          <li>Beaucoup d'eau</li>
-        </ul>
-        <p class="melange-indication">Gris clair et légèrement chaud. Pour les nuages, les tissus blancs et les reflets discrets.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 9. MELANGES MAGIQUES -->
-  <section class="melanges-categorie">
-    <h2>Mélanges magiques et effets spéciaux</h2>
-    <div class="melanges-grille">
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#6b6d91"></div>
-          <div><h3>Violet granuleux</h3><span class="melange-code">#6B6D91</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>1 part de terre de Sienne brûlée (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Le mélange peut produire une séparation des pigments et une granulation visible, selon les marques et le papier.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#827d67"></div>
-          <div><h3>Vert granuleux minéral</h3><span class="melange-code">#827D67</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de vert oxyde de chrome (PG17)</li>
-          <li>1 part de terre de Sienne naturelle (PBr7)</li>
-        </ul>
-        <p class="melange-indication">Vert minéral doux. La granulation dépend du pigment utilisé, du papier et de la dilution.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#a68a9c"></div>
-          <div><h3>Rose et bleu mystérieux</h3><span class="melange-code">#A68A9C</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de quinacridone rose (PV19)</li>
-          <li>1 part de bleu céruléum (PB35)</li>
-        </ul>
-        <p class="melange-indication">Mélange doux qui donne un mauve parfois légèrement granuleux avec certains bleus céruléum.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#7d947e"></div>
-          <div><h3>Vert de paysage vivant</h3><span class="melange-code">#7D947E</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de vert phtalo (PG7)</li>
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>1 part de jaune ocre (PY43)</li>
-        </ul>
-        <p class="melange-indication">Mélange riche en nuances. Les pigments peuvent se séparer légèrement et créer des variations dans le feuillage.</p>
-      </article>
-
-      <article class="melange-recette">
-        <div class="melange-recette-entete">
-          <div class="melange-apercu" style="background:#a47b5b"></div>
-          <div><h3>Terre changeante</h3><span class="melange-code">#A47B5B</span></div>
-        </div>
-        <ul class="melange-pigments">
-          <li>1 part de bleu outremer (PB29)</li>
-          <li>1 part de jaune ocre (PY43)</li>
-          <li>1 part de rouge oxyde (PR101)</li>
-        </ul>
-        <p class="melange-indication">Mélange tricolore qui peut donner des bruns variés selon la proportion et l'ordre des pigments. Excellent pour les sols et les rochers.</p>
-      </article>
-
-    </div>
-  </section>
-
-</div>
-      
-    </section>
-  </main>
+recherche.addEventListener("input", afficherRecettes);
+filtre.addEventListener("change", afficherRecettes);
+
+afficherRecettes();
+</script>
 
 </body>
 </html>
