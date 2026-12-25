@@ -588,3 +588,25 @@ td:first-child {
         padding-right: 8px;
     }
 }
+
+@media (max-width: 480px) {
+  .melange-card {
+    padding: 15px;
+  }
+
+  .melange-formule {
+    gap: 5px;
+  }
+
+  .melange-rectangle {
+    height: 42px;
+  }
+
+  .melange-couleur span {
+    font-size: 0.7rem;
+  }
+
+  .melange-operateur {
+    font-size: 1rem;
+  }
+}
