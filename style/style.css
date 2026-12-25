@@ -654,11 +654,19 @@ td:first-child {
 .melange-ingredient:not(:last-child)::after {
     content: "+";
     position: absolute;
-    right: -17px;
+    right: -14px;
     top: 14px;
+    transform: translateX(-50%);
     font-size: 20px;
     font-weight: bold;
     color: var(--couleur-texte-secondaire);
+}
+
+@media (max-width: 600px) {
+    .melange-ingredient:not(:last-child)::after {
+        right: -10px;
+        font-size: 16px;
+    }
 }
 
 /* Rectangles de couleurs : taille identique */
