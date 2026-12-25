@@ -830,11 +830,19 @@ function afficherRecettes() {
 
   let nombreAffiche = 0;
 
+  // Parcours des catégories dans leur ordre d'origine
   categories.forEach(categorie => {
-    const recettesCategorie = recettes.filter(recette => {
-      const correspondCategorie =
-        recette.cat === categorieChoisie || categorieChoisie === "";
 
+    // On ne prend que les recettes de cette catégorie
+    const recettesCategorie = recettes.filter(recette => {
+      if (recette.cat !== categorie) return false;
+
+      // Filtre de catégorie
+      if (categorieChoisie && recette.cat !== categorieChoisie) {
+        return false;
+      }
+
+      // Recherche dans le nom, les pigments et l'indication
       const contenu = [
         recette.nom,
         recette.cat,
@@ -842,9 +850,10 @@ function afficherRecettes() {
         ...recette.pigments.map(p => p[1])
       ].join(" ").toLowerCase();
 
-      return correspondCategorie && contenu.includes(rechercheTexte);
+      return contenu.includes(rechercheTexte);
     });
 
+    // Si aucune recette ne correspond, on ne crée pas de section
     if (recettesCategorie.length === 0) return;
 
     const section = document.createElement("section");
@@ -861,7 +870,9 @@ function afficherRecettes() {
       nombreAffiche++;
     });
 
-    section.append(titre, grille);
+    section.appendChild(titre);
+    section.appendChild(grille);
+
     bibliotheque.appendChild(section);
   });
 
