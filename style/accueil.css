@@ -328,11 +328,12 @@ body {
 }
 
 .home-header {
-  margin-top: 0;
-  margin-bottom: 30px;
+  width: 100vw;
+  margin: 0 calc(50% - 50vw) 30px;
+  padding: 18px 20px;
+  text-align: center;
+  background: #292824;
   border-bottom: none;
-  padding-top: 34px;
-  padding-bottom: 27px;
 }
 
 .home-header::after {
