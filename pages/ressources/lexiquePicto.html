@@ -1,113 +1,82 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Glossaire des symboles et pictogrammes - BAO</title>
+  <title>BAO - Glossaire des symboles et pictogrammes</title>
 
-  <link rel="stylesheet" href="../../style/style.css">
+  <link rel="stylesheet" href="../../style/style.css?v=1">
+  <link rel="icon" href="../../ressources/logo-palette.png">
 
   <style>
-    /* ===== STRUCTURE GÉNÉRALE ===== */
+    /* Présentation propre au glossaire */
 
-    .lexique-picto {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .intro-picto {
-      margin: 20px 0 30px;
+    .picto-intro {
+      margin-bottom: 20px;
+      color: var(--couleur-texte-secondaire);
       line-height: 1.6;
-      text-align: left;
-    }
-
-    /* ===== SECTIONS ===== */
-
-    .picto-section {
-      margin: 35px 0;
     }
 
     .picto-section h2 {
-      margin: 0 0 12px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #bd897d;
-      text-align: left;
+      margin-bottom: 8px;
     }
 
-    /* ===== LISTE VERTICALE ===== */
+    .picto-section > p {
+      margin-bottom: 15px;
+    }
 
     .picto-entry {
       display: grid;
-      grid-template-columns: 90px minmax(0, 1fr);
+      grid-template-columns: 76px minmax(0, 1fr);
       align-items: center;
-      gap: 20px;
-      padding: 18px 12px;
-      border-bottom: 1px solid #dedbd6;
-      text-align: left;
-      min-width: 0;
-    }
-
-    .picto-entry > div:last-child {
-      min-width: 0;
-      overflow-wrap: anywhere;
+      gap: 18px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--couleur-bordure);
       text-align: left;
     }
 
-    .picto-entry h3 {
-      margin: 0 0 7px;
-      font-size: 1.05rem;
-      text-align: left;
+    .picto-entry:last-child {
+      border-bottom: 0;
     }
-
-    .picto-entry p {
-      margin: 5px 0;
-      line-height: 1.6;
-      text-align: left;
-    }
-
-    /* ===== ZONE DES PICTOGRAMMES ===== */
 
     .picto-symbol {
-      width: 76px;
-      height: 76px;
+      width: 68px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: auto;
-      overflow: hidden;
-      box-sizing: border-box;
-      font-size: 30px;
-      line-height: 1;
       flex-shrink: 0;
+      color: var(--couleur-texte);
+      font-family: "Avenir Next", Avenir, sans-serif;
+      font-size: 25px;
+      font-weight: 600;
+      text-align: center;
     }
 
-    .picto-symbol > * {
-      max-width: 100%;
-      max-height: 100%;
-      box-sizing: border-box;
+    .picto-entry h3 {
+      margin: 0 0 5px;
+      font-size: 17px;
     }
 
-    .picto-symbol svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .picto-entry p {
+      margin: 4px 0;
+      color: var(--couleur-texte-secondaire);
+      font-size: 14px;
+      line-height: 1.55;
     }
 
-    /* ===== OPACITÉ ===== */
+    /* Symboles d'opacité */
 
     .opacity-square {
-      width: 43px;
-      height: 43px;
-      border: 1px solid #333;
-      box-sizing: border-box;
-      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #77736b;
     }
 
     .opacity-black {
-      background: #111;
+      background: #292824;
     }
 
     .opacity-white {
@@ -115,122 +84,90 @@
     }
 
     .opacity-half {
-      background: linear-gradient(135deg, #111 50%, #fff 50%);
+      background: linear-gradient(135deg, #292824 50%, #fff 50%);
     }
 
-    /* ===== ÉTOILES ===== */
+    /* Autres symboles */
 
     .stars {
-      color: #333;
-      font-size: 27px;
-      letter-spacing: 2px;
+      font-size: 25px;
+      letter-spacing: 1px;
       white-space: nowrap;
     }
-
-    /* ===== CODES PIGMENTAIRES ===== */
 
     .pigment-code {
-      display: inline-block;
       padding: 8px 10px;
-      border: 1px solid #aaa;
-      border-radius: 4px;
-      background: white;
-      font-size: 15px;
-      font-weight: bold;
+      border: 1px solid var(--couleur-bordure);
+      background: var(--couleur-champ);
+      font-size: 16px;
       white-space: nowrap;
     }
 
-    /* ===== PICTOGRAMMES CLP ===== */
+    .symbol-text {
+      font-size: 25px;
+      font-weight: 600;
+    }
 
-    .clp-diamond {
-      width: 47px;
-      height: 47px;
-      border: 3px solid #d71920;
-      background: white;
-      transform: rotate(45deg);
+    .symbol-small {
+      font-size: 18px;
+    }
+
+    .label-ap,
+    .label-cl {
+      width: 52px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-sizing: border-box;
-      flex-shrink: 0;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .label-ap {
+      border: 2px solid #47795a;
+      color: #47795a;
+    }
+
+    .label-cl {
+      border: 2px solid #a34a32;
+      color: #a34a32;
+    }
+
+    .recycle {
+      font-size: 38px;
+    }
+
+    /* Losange de danger : représentation schématique */
+
+    .clp-diamond {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #b43b37;
+      background: white;
+      transform: rotate(45deg);
+      color: #292824;
+      font-size: 19px;
     }
 
     .clp-diamond span {
       transform: rotate(-45deg);
-      font-size: 23px;
-      color: #111;
-      line-height: 1;
     }
-
-    /* ===== LABELS ===== */
-
-    .label-ap,
-    .label-cl {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-sizing: border-box;
-      font-size: 19px;
-      font-weight: bold;
-    }
-
-    .label-ap {
-      border: 3px solid #277447;
-      color: #277447;
-    }
-
-    .label-cl {
-      border: 3px solid #a34a32;
-      color: #a34a32;
-    }
-
-    /* ===== AUTRES SYMBOLES ===== */
-
-    .symbol-text {
-      font-size: 27px;
-      font-weight: bold;
-    }
-
-    .symbol-recycle {
-      font-size: 43px;
-      color: #39845c;
-    }
-
-    .symbol-fsc {
-      font-size: 21px;
-      font-weight: bold;
-      color: #286c45;
-    }
-
-    /* ===== BOUTONS DE NAVIGATION ===== */
-
-    .navigation-picto {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 35px 0 15px;
-    }
-
-    /* ===== MOBILE ===== */
 
     @media (max-width: 600px) {
-      .lexique-picto {
-        padding: 12px;
-      }
-
       .picto-entry {
-        grid-template-columns: 62px minmax(0, 1fr);
+        grid-template-columns: 55px minmax(0, 1fr);
         gap: 12px;
-        padding: 15px 4px;
+        padding: 13px 0;
       }
 
       .picto-symbol {
-        width: 56px;
-        height: 56px;
-        font-size: 24px;
+        width: 52px;
+        height: 52px;
+        font-size: 21px;
       }
 
       .opacity-square {
@@ -238,21 +175,25 @@
         height: 35px;
       }
 
-      .clp-diamond {
-        width: 37px;
-        height: 37px;
-      }
-
-      .clp-diamond span {
-        font-size: 19px;
-      }
-
       .picto-entry h3 {
-        font-size: 1rem;
+        font-size: 15px;
       }
 
-      .picto-section h2 {
-        font-size: 1.2rem;
+      .picto-entry p {
+        font-size: 13px;
+      }
+
+      .clp-diamond {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+      }
+
+      .label-ap,
+      .label-cl {
+        width: 43px;
+        height: 43px;
+        font-size: 15px;
       }
     }
   </style>
@@ -260,17 +201,29 @@
 
 <body>
 
-  <header class="header">
-    <h1>GLOSSAIRE DES SYMBOLES ET PICTOGRAMMES</h1>
+  <header>
+    <div>
+      <h1>GLOSSAIRE DES SYMBOLES ET PICTOGRAMMES</h1>
+      <p>Comprendre les indications présentes sur les produits beaux-arts</p>
+    </div>
+
+    <div class="header-actions">
+      <a class="btn secondary" href="../ressources.html">Ressources</a>
+      <a class="btn secondary" href="../../index.html">BAO</a>
+    </div>
   </header>
 
-  <main class="lexique-picto">
+  <main class="home">
 
-    <!-- ====================================== -->
-    <!-- 1. OPACITÉ ET TRANSPARENCE -->
-    <!-- ====================================== -->
+    <p class="picto-intro">
+      Les emballages et fiches techniques des produits beaux-arts comportent
+      de nombreux symboles. Ce glossaire aide à comprendre les indications
+      les plus courantes sur les peintures, papiers, outils et matériaux.
+    </p>
 
-    <section class="picto-section">
+    <!-- 1. OPACITÉ -->
+
+    <section class="card picto-section">
       <h2>1. Opacité et transparence des peintures</h2>
 
       <div class="picto-entry">
@@ -279,10 +232,7 @@
         </div>
         <div>
           <h3>Opaque</h3>
-          <p>
-            La peinture masque le support et les couches situées en dessous.
-            Elle couvre efficacement une couleur ou un dessin préexistant.
-          </p>
+          <p>La peinture masque le support et les couches situées en dessous. Elle couvre efficacement une couleur ou un dessin préexistant.</p>
         </div>
       </div>
 
@@ -292,11 +242,7 @@
         </div>
         <div>
           <h3>Semi-opaque ou semi-transparent</h3>
-          <p>
-            La peinture laisse partiellement apparaître ce qui se trouve
-            dessous. Le résultat dépend de l'épaisseur de la couche et
-            du support utilisé.
-          </p>
+          <p>La peinture laisse partiellement apparaître ce qui se trouve dessous. Le résultat dépend aussi de l'épaisseur de la couche.</p>
         </div>
       </div>
 
@@ -306,11 +252,7 @@
         </div>
         <div>
           <h3>Transparent</h3>
-          <p>
-            La peinture laisse passer la lumière et permet de voir les couches
-            inférieures. Cette propriété est particulièrement recherchée
-            pour les glacis et les superpositions.
-          </p>
+          <p>La peinture laisse voir les couches inférieures. Cette propriété est particulièrement recherchée pour les glacis et les superpositions.</p>
         </div>
       </div>
 
@@ -320,86 +262,51 @@
         </div>
         <div>
           <h3>Transparence et dilution</h3>
-          <p>
-            Une peinture transparente n'est pas simplement une peinture
-            diluée. La transparence est une caractéristique du pigment
-            et de sa formulation.
-          </p>
+          <p>Une peinture transparente n'est pas simplement une peinture diluée. La transparence dépend notamment du pigment et de sa formulation.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 2. RÉSISTANCE À LA LUMIÈRE -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>2. Résistance à la lumière et permanence</h2>
 
       <div class="picto-entry">
         <div class="picto-symbol">
-          <div class="stars">★★★★</div>
+          <span class="stars">★★★★</span>
         </div>
         <div>
           <h3>Étoiles ou signes de résistance à la lumière</h3>
-          <p>
-            Certaines marques utilisent des étoiles ou des signes similaires
-            pour indiquer la résistance d'une couleur à la lumière.
-            Plus le niveau indiqué est élevé, meilleure est généralement
-            la tenue de la couleur.
-          </p>
-          <p>
-            <strong>Attention :</strong> le nombre d'étoiles et leur
-            signification varient selon les fabricants. Il faut consulter
-            la légende de la marque.
-          </p>
+          <p>Certaines marques utilisent des étoiles ou des signes similaires pour indiquer la résistance d'une couleur à la lumière.</p>
+          <p><strong>Attention :</strong> leur signification varie selon les fabricants. Il faut consulter la légende de la marque.</p>
         </div>
       </div>
 
       <div class="picto-entry">
         <div class="picto-symbol">
-          <div class="symbol-text">I–V</div>
+          <span class="symbol-text">I–V</span>
         </div>
         <div>
           <h3>Échelle ASTM</h3>
-          <p>
-            L'échelle ASTM de permanence à la lumière est utilisée pour
-            certaines peintures et couleurs d'artistes. Les classes
-            permettent de distinguer différents niveaux de résistance
-            à la lumière.
-          </p>
-          <p>
-            ASTM I correspond au niveau le plus élevé de cette échelle,
-            tandis que les classes suivantes indiquent une permanence
-            décroissante.
-          </p>
+          <p>L'échelle ASTM de permanence à la lumière distingue différents niveaux de résistance. ASTM I correspond au niveau le plus élevé ; les classes suivantes indiquent une permanence décroissante.</p>
         </div>
       </div>
 
       <div class="picto-entry">
         <div class="picto-symbol">
-          <div class="symbol-text">UV</div>
+          <span class="symbol-text">UV</span>
         </div>
         <div>
           <h3>Protection contre les UV</h3>
-          <p>
-            Les rayons ultraviolets peuvent contribuer à la dégradation
-            des couleurs et des matériaux. Une protection UV peut être
-            proposée par certains vernis, vitrages ou produits de finition.
-          </p>
-          <p>
-            Elle ne signifie pas automatiquement que la peinture elle-même
-            possède une excellente résistance à la lumière.
-          </p>
+          <p>Une protection contre les rayons ultraviolets peut être proposée par certains vernis, vitrages ou produits de finition. Elle ne signifie pas automatiquement que la peinture elle-même possède une excellente résistance à la lumière.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 3. PIGMENTS -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>3. Pigments et composition des couleurs</h2>
 
       <div class="picto-entry">
@@ -408,14 +315,8 @@
         </div>
         <div>
           <h3>Colour Index (CI)</h3>
-          <p>
-            Le Colour Index est une nomenclature internationale permettant
-            d'identifier les pigments et colorants utilisés dans les peintures.
-          </p>
-          <p>
-            Exemple : PB29 désigne le bleu outremer, PR101 un pigment rouge
-            à base d'oxyde de fer et PY3 un pigment jaune.
-          </p>
+          <p>Le Colour Index est une nomenclature permettant d'identifier les pigments et colorants utilisés dans les peintures.</p>
+          <p>Exemples : PB29 désigne le bleu outremer, PR101 un pigment rouge à base d'oxyde de fer et PY3 un pigment jaune.</p>
         </div>
       </div>
 
@@ -425,19 +326,7 @@
         </div>
         <div>
           <h3>Préfixes des pigments</h3>
-          <p>
-            Les lettres indiquent généralement la famille de couleur :
-          </p>
-          <p>
-            PY : Pigment Yellow (jaune).<br>
-            PR : Pigment Red (rouge).<br>
-            PB : Pigment Blue (bleu).<br>
-            PG : Pigment Green (vert).<br>
-            PV : Pigment Violet (violet).<br>
-            PBr : Pigment Brown (brun).<br>
-            PBk : Pigment Black (noir).<br>
-            PW : Pigment White (blanc).
-          </p>
+          <p>PY : jaune ; PR : rouge ; PB : bleu ; PG : vert ; PV : violet ; PBr : brun ; PBk : noir ; PW : blanc.</p>
         </div>
       </div>
 
@@ -447,11 +336,7 @@
         </div>
         <div>
           <h3>Numéro de pigment</h3>
-          <p>
-            Le numéro qui suit les lettres identifie un pigment précis.
-            Deux couleurs portant le même nom commercial peuvent ainsi
-            avoir des compositions différentes.
-          </p>
+          <p>Le numéro qui suit les lettres identifie un pigment précis. Deux couleurs portant le même nom commercial peuvent avoir des compositions différentes.</p>
         </div>
       </div>
 
@@ -461,40 +346,23 @@
         </div>
         <div>
           <h3>Séries de prix</h3>
-          <p>
-            Les séries (S1, S2, S3, etc.) correspondent généralement
-            à des catégories de prix déterminées par le fabricant.
-            Elles peuvent dépendre du coût et de la rareté des pigments.
-          </p>
-          <p>
-            Elles ne représentent pas une échelle de qualité artistique.
-          </p>
+          <p>Les séries (S1, S2, S3, etc.) correspondent généralement à des catégories de prix déterminées par le fabricant. Elles ne représentent pas une échelle de qualité artistique.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 4. PAPIERS -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>4. Papiers et supports</h2>
 
       <div class="picto-entry">
         <div class="picto-symbol">
-          <span class="symbol-text">g/m²</span>
+          <span class="symbol-text symbol-small">g/m²</span>
         </div>
         <div>
           <h3>Grammage du papier</h3>
-          <p>
-            Le grammage indique le poids du papier pour une surface d'un
-            mètre carré. Il est exprimé en grammes par mètre carré (g/m²).
-          </p>
-          <p>
-            Un papier de 300 g/m² est plus lourd qu'un papier de 90 g/m²,
-            mais le grammage ne suffit pas à déterminer la qualité
-            ou la résistance d'un papier.
-          </p>
+          <p>Le grammage indique le poids du papier pour une surface d'un mètre carré. Il est exprimé en grammes par mètre carré. Un papier de 300 g/m² est plus lourd qu'un papier de 90 g/m², mais le grammage ne suffit pas à déterminer sa qualité.</p>
         </div>
       </div>
 
@@ -504,15 +372,7 @@
         </div>
         <div>
           <h3>Composition en fibres</h3>
-          <p>
-            Les indications 100 % coton, cellulose ou mélange de fibres
-            renseignent sur la composition du papier.
-          </p>
-          <p>
-            Le coton est apprécié pour sa résistance et son comportement
-            à l'eau, notamment en aquarelle. La cellulose convient
-            à de nombreux usages courants.
-          </p>
+          <p>Les indications 100 % coton, cellulose ou mélange de fibres renseignent sur la composition du papier. Le coton est apprécié pour sa résistance et son comportement à l'eau, notamment en aquarelle.</p>
         </div>
       </div>
 
@@ -522,10 +382,7 @@
         </div>
         <div>
           <h3>Hot Pressed (grain satiné)</h3>
-          <p>
-            Papier fabriqué avec une surface lisse, adapté notamment
-            aux détails, aux dessins précis et aux lavis réguliers.
-          </p>
+          <p>Surface lisse, adaptée notamment aux détails, aux dessins précis et aux lavis réguliers.</p>
         </div>
       </div>
 
@@ -535,10 +392,7 @@
         </div>
         <div>
           <h3>Cold Pressed (grain fin)</h3>
-          <p>
-            Papier présentant une texture modérée. C'est un grain
-            polyvalent, très utilisé en aquarelle.
-          </p>
+          <p>Texture modérée. C'est un grain polyvalent, très utilisé en aquarelle.</p>
         </div>
       </div>
 
@@ -548,572 +402,348 @@
         </div>
         <div>
           <h3>Rough (grain torchon)</h3>
-          <p>
-            Papier à texture prononcée, qui accroche les pigments
-            et permet des effets de matière.
-          </p>
+          <p>Texture prononcée qui accroche les pigments et permet des effets de matière.</p>
         </div>
       </div>
 
       <div class="picto-entry">
         <div class="picto-symbol">
-          <span class="symbol-recycle">♻</span>
+          <span class="recycle">♻</span>
         </div>
         <div>
           <h3>Papier recyclé</h3>
-          <p>
-            Indique que le papier contient des fibres issues du recyclage.
-            La proportion exacte peut varier selon le produit.
-          </p>
+          <p>Indique que le papier contient des fibres issues du recyclage. La proportion exacte peut varier selon le produit.</p>
         </div>
       </div>
 
       <div class="picto-entry">
         <div class="picto-symbol">
-          <span class="symbol-fsc">FSC</span>
+          <span class="symbol-text">FSC</span>
         </div>
         <div>
           <h3>Certification FSC</h3>
-          <p>
-            Le label FSC concerne la gestion responsable des forêts
-            et la traçabilité de certaines matières premières forestières.
-            Il existe différentes mentions FSC selon le produit.
-          </p>
+          <p>Le label FSC concerne la gestion responsable des forêts et la traçabilité de certaines matières premières forestières.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 5. DESSIN -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>5. Dessin, crayons et feutres</h2>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">H</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">H</span></div>
         <div>
           <h3>Crayon H : Hard</h3>
-          <p>
-            Mine dure, qui produit généralement un trait clair et fin.
-            Plus le chiffre précédant H est élevé, plus la mine est dure.
-          </p>
-          <p>Exemples : 2H, 4H, 6H.</p>
+          <p>Mine dure, qui produit généralement un trait clair et fin. Plus le chiffre précédant H est élevé, plus la mine est dure. Exemples : 2H, 4H, 6H.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">B</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">B</span></div>
         <div>
           <h3>Crayon B : Black</h3>
-          <p>
-            Mine tendre, qui produit un trait plus sombre et plus gras.
-            Plus le chiffre précédant B est élevé, plus la mine est tendre.
-          </p>
-          <p>Exemples : 2B, 4B, 6B, 8B.</p>
+          <p>Mine tendre, qui produit un trait plus sombre et plus gras. Plus le chiffre précédant B est élevé, plus la mine est tendre. Exemples : 2B, 4B, 6B, 8B.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">HB</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">HB</span></div>
         <div>
           <h3>Crayon HB</h3>
-          <p>
-            Dureté intermédiaire entre les mines H et B. Il est couramment
-            utilisé pour l'écriture et le dessin général.
-          </p>
+          <p>Dureté intermédiaire entre les mines H et B. Il est couramment utilisé pour l'écriture et le dessin général.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">EAU</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text symbol-small">EAU</span></div>
         <div>
           <h3>Feutre à base d'eau</h3>
-          <p>
-            Encre généralement diluable à l'eau. Le comportement dépend
-            de la formulation : certaines encres sont lavables,
-            d'autres peuvent devenir permanentes après séchage.
-          </p>
+          <p>Encre généralement diluable à l'eau. Le comportement dépend de la formulation : certaines encres sont lavables, d'autres peuvent devenir permanentes après séchage.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">PERM</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text symbol-small">PERM</span></div>
         <div>
           <h3>Permanent</h3>
-          <p>
-            Indique une encre conçue pour résister au nettoyage courant
-            ou à l'eau après séchage. Le niveau de résistance varie
-            selon le fabricant et le support.
-          </p>
+          <p>Indique une encre conçue pour résister au nettoyage courant ou à l'eau après séchage. Le niveau de résistance varie selon le fabricant et le support.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 6. PINCEAUX -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>6. Pinceaux et accessoires</h2>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">R</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">R</span></div>
         <div>
           <h3>Pinceau rond</h3>
-          <p>
-            Forme polyvalente, utilisée pour les traits, les détails,
-            les lignes et les lavis selon la taille et la nature de la pointe.
-          </p>
+          <p>Forme polyvalente, utilisée pour les traits, les détails, les lignes et les lavis selon la taille et la nature de la pointe.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">F</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">F</span></div>
         <div>
           <h3>Pinceau plat</h3>
-          <p>
-            Permet de réaliser des aplats, des lignes larges, des bords
-            nets ou des effets de matière.
-          </p>
+          <p>Permet de réaliser des aplats, des lignes larges, des bords nets ou des effets de matière.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">L</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">L</span></div>
         <div>
           <h3>Pinceau langue de chat</h3>
-          <p>
-            Forme plate aux extrémités arrondies. Il permet de travailler
-            les contours doux et les formes arrondies.
-          </p>
+          <p>Forme plate aux extrémités arrondies. Il permet de travailler les contours doux et les formes arrondies.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">Ø</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">Ø</span></div>
         <div>
           <h3>Diamètre et taille</h3>
-          <p>
-            Le numéro de taille d'un pinceau n'est pas toujours identique
-            d'une marque à l'autre. Il est préférable de comparer
-            les dimensions réelles de la touffe lorsque c'est nécessaire.
-          </p>
+          <p>Le numéro de taille d'un pinceau n'est pas toujours identique d'une marque à l'autre. Il est préférable de comparer les dimensions réelles de la touffe lorsque c'est nécessaire.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 7. SÉCURITÉ CLP -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>7. Pictogrammes de danger (CLP)</h2>
 
-      <p class="intro-picto">
+      <p class="picto-intro">
         Les pictogrammes CLP signalent les dangers associés à certaines
-        substances ou mélanges. Ils sont représentés par un losange
-        à bord rouge avec un symbole noir sur fond blanc.
-        Les illustrations ci-dessous sont schématiques : elles ne
-        remplacent jamais les pictogrammes réglementaires figurant
-        sur les emballages.
+        substances ou mélanges. Ils sont représentés par un losange à bord
+        rouge, avec un symbole noir sur fond blanc.
+        Les symboles ci-dessous sont des repères schématiques et ne
+        remplacent pas les pictogrammes réglementaires des emballages.
       </p>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>☠</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>☠</span></div></div>
         <div>
           <h3>Toxicité aiguë</h3>
-          <p>
-            Peut provoquer des effets graves, voire mortels,
-            après ingestion, inhalation ou contact avec la peau.
-          </p>
+          <p>Peut provoquer des effets graves, voire mortels, après ingestion, inhalation ou contact avec la peau.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>!</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>!</span></div></div>
         <div>
           <h3>Nocif ou irritant</h3>
-          <p>
-            Peut provoquer des irritations de la peau, des yeux,
-            des voies respiratoires ou d'autres effets nocifs.
-          </p>
+          <p>Peut provoquer des irritations de la peau, des yeux, des voies respiratoires ou d'autres effets nocifs.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>🔥</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>F</span></div></div>
         <div>
           <h3>Inflammable</h3>
-          <p>
-            Produit susceptible de s'enflammer facilement au contact
-            d'une flamme, d'une étincelle ou d'une source de chaleur.
-          </p>
+          <p>Produit susceptible de s'enflammer facilement au contact d'une flamme, d'une étincelle ou d'une source de chaleur.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>🔥</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>O</span></div></div>
         <div>
           <h3>Comburant</h3>
-          <p>
-            Peut provoquer ou aggraver un incendie. Ce danger concerne
-            les produits qui favorisent la combustion.
-          </p>
+          <p>Peut provoquer ou aggraver un incendie. Ce danger concerne les produits qui favorisent la combustion.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>⚗</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>C</span></div></div>
         <div>
           <h3>Corrosif</h3>
-          <p>
-            Peut provoquer de graves brûlures de la peau et des lésions
-            oculaires. Peut également attaquer certains métaux.
-          </p>
+          <p>Peut provoquer de graves brûlures de la peau et des lésions oculaires. Peut également attaquer certains métaux.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>✹</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>E</span></div></div>
         <div>
           <h3>Explosif</h3>
-          <p>
-            Produit pouvant exploser sous certaines conditions,
-            notamment sous l'effet de la chaleur, d'un choc ou d'une flamme.
-          </p>
+          <p>Produit pouvant exploser sous certaines conditions, notamment sous l'effet de la chaleur, d'un choc ou d'une flamme.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>♟</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>✦</span></div></div>
         <div>
           <h3>Danger grave pour la santé</h3>
-          <p>
-            Peut signaler des dangers à long terme : cancérogénicité,
-            mutagénicité, toxicité pour la reproduction ou sensibilisation
-            respiratoire, entre autres.
-          </p>
+          <p>Peut signaler des dangers à long terme : cancérogénicité, mutagénicité, toxicité pour la reproduction ou sensibilisation respiratoire, entre autres.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>🐟</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>♟</span></div></div>
         <div>
           <h3>Dangereux pour l'environnement aquatique</h3>
-          <p>
-            Signale un danger pour les organismes aquatiques,
-            avec des effets possibles à court ou à long terme.
-          </p>
+          <p>Signale un danger pour les organismes aquatiques, avec des effets possibles à court ou à long terme.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="clp-diamond"><span>▣</span></div>
-        </div>
+        <div class="picto-symbol"><div class="clp-diamond"><span>G</span></div></div>
         <div>
           <h3>Gaz sous pression</h3>
-          <p>
-            Contient un gaz sous pression. Le récipient peut éclater
-            sous l'effet de la chaleur ; un gaz réfrigéré peut provoquer
-            des brûlures ou blessures cryogéniques.
-          </p>
+          <p>Contient un gaz sous pression. Le récipient peut éclater sous l'effet de la chaleur ; un gaz réfrigéré peut provoquer des brûlures ou blessures cryogéniques.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 8. LABELS ET NORMES -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>8. Labels, normes et certifications</h2>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="label-ap">AP</div>
-        </div>
+        <div class="picto-symbol"><div class="label-ap">AP</div></div>
         <div>
           <h3>ACMI - AP Approved Product</h3>
-          <p>
-            Label attribué par l'ACMI à des produits artistiques évalués
-            comme non toxiques dans les conditions d'utilisation prévues.
-          </p>
-          <p>
-            Il ne signifie pas que le produit est comestible ou qu'il peut
-            être utilisé sans respecter les précautions habituelles.
-          </p>
+          <p>Label attribué par l'ACMI à des produits artistiques évalués comme non toxiques dans les conditions d'utilisation prévues. Il ne signifie pas que le produit est comestible ou utilisable sans précaution.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <div class="label-cl">CL</div>
-        </div>
+        <div class="picto-symbol"><div class="label-cl">CL</div></div>
         <div>
           <h3>ACMI - Cautionary Label</h3>
-          <p>
-            Indique qu'un produit nécessite des précautions particulières
-            d'utilisation et comporte un avertissement sanitaire.
-            Il faut lire les indications présentes sur l'emballage.
-          </p>
+          <p>Indique qu'un produit nécessite des précautions particulières d'utilisation et comporte un avertissement sanitaire. Il faut lire les indications présentes sur l'emballage.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">CE</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">CE</span></div>
         <div>
           <h3>Marquage CE</h3>
-          <p>
-            Le marquage CE indique que le fabricant déclare le produit
-            conforme aux exigences européennes applicables.
-          </p>
-          <p>
-            Ce n'est pas un label général de qualité artistique.
-          </p>
+          <p>Indique que le fabricant déclare le produit conforme aux exigences européennes applicables. Ce n'est pas un label général de qualité artistique.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">EN71</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text symbol-small">EN71</span></div>
         <div>
           <h3>Norme EN 71</h3>
-          <p>
-            Famille de normes européennes relatives à la sécurité des jouets.
-            Certaines parties concernent notamment la migration de certains
-            éléments chimiques dans les matériaux.
-          </p>
+          <p>Famille de normes européennes relatives à la sécurité des jouets. Certaines parties concernent notamment la migration de certains éléments chimiques dans les matériaux.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">D4236</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text symbol-small">D4236</span></div>
         <div>
           <h3>ASTM D-4236</h3>
-          <p>
-            Référence américaine concernant l'évaluation et l'étiquetage
-            des risques chroniques associés aux matériaux artistiques.
-          </p>
-          <p>
-            Elle ne constitue pas une échelle de résistance à la lumière.
-          </p>
+          <p>Référence américaine concernant l'évaluation et l'étiquetage des risques chroniques associés aux matériaux artistiques. Elle ne constitue pas une échelle de résistance à la lumière.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 9. RÉSINES ET MODELAGE -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>9. Résines, silicone et modelage</h2>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">A+B</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">A+B</span></div>
         <div>
           <h3>Résine bicomposante</h3>
-          <p>
-            Produit constitué de deux composants qui doivent être mélangés
-            dans des proportions précises pour déclencher la réaction
-            de durcissement.
-          </p>
+          <p>Produit constitué de deux composants qui doivent être mélangés dans des proportions précises pour déclencher la réaction de durcissement.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">1:1</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">1:1</span></div>
         <div>
           <h3>Rapport de mélange</h3>
-          <p>
-            Indique la proportion à respecter entre les composants.
-            Un rapport 1:1 signifie des quantités égales, selon les
-            indications du fabricant (en volume ou en poids).
-          </p>
+          <p>Indique la proportion à respecter entre les composants. Un rapport 1:1 signifie des quantités égales, selon les indications du fabricant, en volume ou en poids.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">h</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">h</span></div>
         <div>
           <h3>Temps de prise et de durcissement</h3>
-          <p>
-            Le temps de prise correspond au début du durcissement.
-            Le temps de durcissement complet correspond au moment où
-            le matériau atteint ses propriétés finales.
-          </p>
+          <p>Le temps de prise correspond au début du durcissement. Le durcissement complet correspond au moment où le matériau atteint ses propriétés finales.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">°C</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">°C</span></div>
         <div>
           <h3>Température d'utilisation</h3>
-          <p>
-            Certains produits nécessitent une température minimale
-            ou maximale pour être appliqués, mélangés ou durcir correctement.
-          </p>
+          <p>Certains produits nécessitent une température minimale ou maximale pour être appliqués, mélangés ou durcir correctement.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">M</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">M</span></div>
         <div>
           <h3>Silicone de moulage</h3>
-          <p>
-            Certains silicones sont destinés à la fabrication de moules.
-            Leur dureté, leur temps de prise et leur rapport de mélange
-            dépendent de la formulation.
-          </p>
+          <p>Certains silicones sont destinés à la fabrication de moules. Leur dureté, leur temps de prise et leur rapport de mélange dépendent de la formulation.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">S</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">S</span></div>
         <div>
           <h3>Argile et pâte autodurcissante</h3>
-          <p>
-            Les indications de séchage, de cuisson ou de température
-            permettent de distinguer les matériaux qui durcissent à l'air
-            de ceux qui nécessitent une cuisson spécifique.
-          </p>
+          <p>Les indications de séchage, de cuisson ou de température permettent de distinguer les matériaux qui durcissent à l'air de ceux qui nécessitent une cuisson spécifique.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
     <!-- 10. VERNIS ET FINITIONS -->
-    <!-- ====================================== -->
 
-    <section class="picto-section">
+    <section class="card picto-section">
       <h2>10. Vernis et finitions</h2>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">MAT</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text symbol-small">MAT</span></div>
         <div>
           <h3>Mat</h3>
-          <p>
-            Finition qui limite les reflets et donne un aspect peu brillant
-            à la surface.
-          </p>
+          <p>Finition qui limite les reflets et donne un aspect peu brillant à la surface.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">SAT</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text symbol-small">SAT</span></div>
         <div>
           <h3>Satiné</h3>
-          <p>
-            Finition intermédiaire entre le mat et le brillant,
-            avec un reflet doux.
-          </p>
+          <p>Finition intermédiaire entre le mat et le brillant, avec un reflet doux.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">BR</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text symbol-small">BR</span></div>
         <div>
           <h3>Brillant</h3>
-          <p>
-            Finition qui réfléchit davantage la lumière et donne
-            un aspect lustré à la surface.
-          </p>
+          <p>Finition qui réfléchit davantage la lumière et donne un aspect lustré à la surface.</p>
         </div>
       </div>
 
       <div class="picto-entry">
-        <div class="picto-symbol">
-          <span class="symbol-text">UV</span>
-        </div>
+        <div class="picto-symbol"><span class="symbol-text">UV</span></div>
         <div>
           <h3>Vernis avec protection UV</h3>
-          <p>
-            Certains vernis contiennent des agents destinés à limiter
-            les effets des rayonnements ultraviolets sur l'œuvre.
-            Le niveau de protection varie selon le produit.
-          </p>
+          <p>Certains vernis contiennent des agents destinés à limiter les effets des rayonnements ultraviolets sur l'œuvre. Le niveau de protection varie selon le produit.</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================================== -->
-    <!-- CONCLUSION -->
-    <!-- ====================================== -->
-
-    <p class="intro-picto">
-      <strong>À retenir :</strong> les symboles et conventions peuvent varier
-      selon les fabricants, les gammes et les pays. Pour toute question
-      de sécurité ou de composition, l'étiquette officielle et la fiche
-      de données de sécurité du produit restent les références à consulter.
-    </p>
-
-    <div class="navigation-picto">
-      <a class="btn tierce" href="../ressources.html">
-        Retour aux ressources
-      </a>
-
-      <a class="btn tierce" href="../../index.html">
-        Accueil BAO
-      </a>
-    </div>
+    <section class="card">
+      <h2>À retenir</h2>
+      <p>
+        Les symboles et conventions peuvent varier selon les fabricants,
+        les gammes et les pays. Pour toute question de sécurité ou de
+        composition, l'étiquette officielle et la fiche de données de
+        sécurité du produit restent les références à consulter.
+      </p>
+    </section>
 
   </main>
 
