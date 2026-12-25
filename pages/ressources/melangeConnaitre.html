@@ -1,278 +1,78 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mélanges de couleurs à connaître | BAO</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BAO GDBA — Mélanges de couleurs</title>
+  <link rel="stylesheet" href="../../style/style.css?v=9">
+  <link rel="icon" href="../../ressources/logo-palette.png">
   <style>
-    :root {
-      --fond: #f5f3ee;
-      --carte: #fffefa;
-      --texte: #37352f;
-      --secondaire: #77736b;
-      --bordure: #e2ded5;
-      --accent: #84745d;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 25px 16px 50px;
-      background: var(--fond);
-      color: var(--texte);
-      font-family: Arial, sans-serif;
-    }
-
-    .page-melanges {
-      max-width: 1150px;
-      margin: 0 auto;
-    }
-
-    .page-intro {
-      margin-bottom: 30px;
-    }
-
-    .page-intro h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.7rem, 4vw, 2.4rem);
-    }
-
-    .page-intro p {
-      max-width: 780px;
-      color: var(--secondaire);
-      line-height: 1.65;
-    }
-
-    .melanges-outils {
-      display: flex;
-      gap: 10px;
-      margin: 24px 0 30px;
-      flex-wrap: wrap;
-    }
-
-    .melanges-outils input,
-    .melanges-outils select {
-      min-width: 0;
-      padding: 12px 14px;
-      border: 1px solid var(--bordure);
-      border-radius: 9px;
-      background: white;
-      color: var(--texte);
-      font-size: .95rem;
-    }
-
-    .melanges-outils input {
-      flex: 1 1 240px;
-    }
-
-    .melanges-outils select {
-      flex: 0 1 240px;
-    }
-
-    .melanges-compteur {
-      margin: 0 0 20px;
-      color: var(--secondaire);
-      font-size: .85rem;
-    }
-
-    .melanges-categorie {
-      margin-bottom: 36px;
-    }
-
-    .melanges-categorie h2 {
-      margin: 0 0 15px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #d8d2c8;
-      font-size: 1.35rem;
-    }
-
-    .melanges-grille {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .melange-recette {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      min-width: 0;
-      padding: 16px;
-      border: 1px solid var(--bordure);
-      border-radius: 12px;
-      background: var(--carte);
-    }
-
-    .melange-recette-entete {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .melange-apercu {
-      flex: 0 0 52px;
-      width: 52px;
-      height: 52px;
-      border: 1px solid rgba(0,0,0,.12);
-      border-radius: 9px;
-    }
-
-    .melange-recette h3 {
-      margin: 0 0 4px;
-      font-size: 1rem;
-      line-height: 1.3;
-    }
-
-    .melange-code {
-      color: var(--secondaire);
-      font-family: monospace;
-      font-size: .78rem;
-    }
-
-    .melange-pigments {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .melange-pigments li {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      max-width: 100%;
-      padding: 6px 8px;
-      border-radius: 6px;
-      background: #f0eee9;
-      font-size: .79rem;
-      line-height: 1.4;
-    }
-
-    .pigment-carre {
-      display: inline-block;
-      flex: 0 0 13px;
-      width: 13px;
-      height: 13px;
-      border: 1px solid rgba(0,0,0,.15);
-      border-radius: 3px;
-    }
-
-    .melange-indication {
-      margin: 0;
-      color: #625e57;
-      font-size: .87rem;
-      line-height: 1.5;
-    }
-
-    .melange-recette[hidden],
-    .melanges-categorie[hidden] {
-      display: none;
-    }
-
-    .melanges-note {
-      margin-top: 30px;
-      padding: 17px;
-      border-left: 3px solid #a99a80;
-      border-radius: 5px;
-      background: #ece8df;
-      color: #625e57;
-      font-size: .88rem;
-      line-height: 1.6;
-    }
-
-    .melanges-vide {
-      display: none;
-      padding: 25px;
-      color: var(--secondaire);
-      text-align: center;
-    }
-
-    @media (max-width: 680px) {
-      body {
-        padding: 18px 12px 35px;
-      }
-
-      .melanges-grille {
-        grid-template-columns: 1fr;
-      }
-
-      .melanges-outils {
-        flex-direction: column;
-      }
-
-      .melanges-outils input,
-      .melanges-outils select {
-        width: 100%;
-        flex: auto;
-      }
-
-      .melange-recette {
-        padding: 14px;
-      }
+    .melanges-section { margin-top: 8px; }
+    .melanges-outils { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 10px; }
+    .melanges-outils input { flex: 1 1 260px; }
+    .melanges-outils select { flex: 0 1 240px; }
+    .melanges-compteur { margin: 0 0 22px; color:var(--couleur-texte-secondaire); font-size:13px; }
+    .melanges-bibliotheque { display:flex; flex-direction:column; gap:30px; }
+    .melanges-categorie { margin:0; }
+    .melanges-categorie h2 { margin:0 0 14px; padding-bottom:9px; border-bottom:1px solid var(--couleur-bordure); font-size:20px; }
+    .melanges-grille { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .melange-recette { display:flex; flex-direction:column; gap:9px; min-width:0; padding:15px; border:1px solid var(--couleur-bordure); border-radius:var(--rayon-carte); background:var(--couleur-champ); }
+    .melange-recette-entete { display:flex; align-items:center; gap:12px; }
+    .melange-apercu { flex:0 0 48px; width:48px; height:48px; border-radius:var(--rayon-champ); border:1px solid rgba(0,0,0,.12); }
+    .melange-recette h3 { margin:0; font-size:16px; }
+    .melange-code { color:var(--couleur-texte-secondaire); font-size:12px; font-family:monospace; }
+    .melange-pigments { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
+    .melange-pigments li { display:inline-flex; align-items:center; gap:7px; max-width:100%; padding:5px 8px; border-radius:4px; background:#e8e5de; font-size:12px; line-height:1.4; }
+    .pigment-carre { display:inline-block; flex:0 0 13px; width:13px; height:13px; border:1px solid rgba(0,0,0,.16); border-radius:3px; }
+    .melange-indication { margin:0; color:var(--couleur-texte-secondaire); font-size:13px; line-height:1.5; }
+    .melanges-note { margin-top:24px; padding:14px 16px; border-left:3px solid #a99a80; background:#e8e5de; color:var(--couleur-texte-secondaire); font-size:13px; line-height:1.6; }
+    .melanges-vide { display:none; padding:20px; text-align:center; color:var(--couleur-texte-secondaire); }
+    @media(max-width:600px) {
+      .melanges-grille { grid-template-columns:1fr; }
+      .melanges-outils { flex-direction:column; }
+      .melanges-outils input,.melanges-outils select { width:100%; flex:auto; }
     }
   </style>
 </head>
-
 <body>
-
-<main class="page-melanges">
-
-  <header class="page-intro">
-    <h1>Mélanges de couleurs à connaître</h1>
-    <p>
-      Une bibliothèque de recettes de couleurs pour l'aquarelle et les
-      beaux-arts. Découvre les associations de pigments, leurs proportions
-      et les nuances que tu peux obtenir en les mélangeant.
-    </p>
+  <header>
+    <div>
+      <h1>RESSOURCES</h1>
+      <p>Compilation de toutes les ressources utiles sur le matériel et la pratique de l'art</p>
+    </div>
+    <a class="btn secondary" href="../ressources.html">Ressources</a>
+    <a class="btn secondary" href="../../index.html">BAO</a>
   </header>
 
-  <div class="melanges-outils">
-    <input
-      type="search"
-      id="rechercheMelange"
-      placeholder="Rechercher un mélange ou un pigment..."
-      aria-label="Rechercher un mélange ou un pigment"
-    >
+  <main class="home">
+    <section class="card">
+      <h2>Mélanges de couleurs à connaître</h2>
+      <p class="small">Une bibliothèque de recettes pour explorer les associations de pigments, leurs proportions et les nuances obtenues en aquarelle.</p>
 
-    <select id="filtreCategorie" aria-label="Filtrer par catégorie">
-      <option value="">Toutes les catégories</option>
-    </select>
-  </div>
+      <section class="melanges-section">
+        <div class="melanges-outils">
+          <input type="search" id="rechercheMelange" placeholder="Rechercher un mélange ou un pigment..." aria-label="Rechercher un mélange ou un pigment">
+          <select id="filtreCategorie" aria-label="Filtrer par catégorie">
+            <option value="">Toutes les catégories</option>
+          </select>
+        </div>
 
-  <p class="melanges-compteur" id="compteurMelanges"></p>
+        <p class="melanges-compteur" id="compteurMelanges"></p>
+        <div class="melanges-bibliotheque" id="bibliothequeMelanges"></div>
+        <p class="melanges-vide" id="aucunMelange">Aucun mélange ne correspond à ta recherche.</p>
 
-  <div id="bibliothequeMelanges"></div>
-
-  <p class="melanges-vide" id="aucunMelange">
-    Aucun mélange ne correspond à ta recherche.
-  </p>
-
-  <div class="melanges-note">
-    <strong>À savoir :</strong> les proportions indiquées sont des parts
-    de pigments et constituent des points de départ. Les résultats
-    varient selon les marques, les concentrations et le pouvoir colorant
-    des pigments. Les codes hexadécimaux sont des approximations
-    destinées à l'affichage à l'écran.
-
-    En aquarelle, pour obtenir des couleurs claires, privilégie la
-    dilution et le blanc du papier plutôt que l'ajout de blanc opaque.
-  </div>
-
-</main>
+        <div class="melanges-note">
+          <strong>À savoir :</strong> les proportions indiquées sont des points de départ. Le résultat varie selon les marques, les concentrations, le pouvoir colorant et la dilution. Les carrés de couleur et codes hexadécimaux sont des approximations d'affichage, pas une référence colorimétrique exacte. En aquarelle, pour obtenir des couleurs claires, privilégie la dilution et le blanc du papier plutôt que l'ajout de blanc opaque. Les noms commerciaux ou historiques (Payne, Hooker, Van Dyck…) peuvent désigner des compositions différentes selon les fabricants ; les effets de granulation dépendent aussi des pigments, du papier et de la dilution.
+        </div>
+      </section>
+    </section>
+  </main>
 
 <script>
 const recettes = [
 
-/* ==================================================
-   1. NOIRS ET GRIS CHROMATIQUES
-================================================== */
+/* 1. NOIRS ET GRIS CHROMATIQUES */
 
 {
   cat:"Noirs et gris chromatiques",
@@ -346,9 +146,7 @@ const recettes = [
   note:"Gris modulable selon l'équilibre des complémentaires. Ajuster progressivement pour neutraliser la couleur."
 },
 
-/* ==================================================
-   2. TERRES, BEIGES ET PIERRES
-================================================== */
+/* 2. TERRES, BEIGES ET PIERRES */
 
 {
   cat:"Terres, beiges et pierres",
@@ -424,9 +222,7 @@ const recettes = [
   note:"Brun rouge chaleureux pour les pots, les briques, les tuiles et les sols argileux."
 },
 
-/* ==================================================
-   3. VERTS NATURELS
-================================================== */
+/* 3. VERTS NATURELS */
 
 {
   cat:"Verts naturels et végétation",
@@ -503,9 +299,7 @@ const recettes = [
   note:"Vert jaune éclatant à assombrir avec une touche d'ocre pour les jeunes pousses."
 },
 
-/* ==================================================
-   4. EAUX ET CIELS
-================================================== */
+/* 4. EAUX, MERS ET CIELS */
 
 {
   cat:"Eaux, mers et ciels",
@@ -559,9 +353,7 @@ const recettes = [
   note:"Bleu-vert profond et légèrement assourdi pour les eaux sombres et les ombres colorées."
 },
 
-/* ==================================================
-   5. ROUGES ET ROSES
-================================================== */
+/* 5. ROUGES, ROSES ET CARMIN */
 
 {
   cat:"Rouges, roses et carmins",
@@ -615,9 +407,7 @@ const recettes = [
   note:"Rouge sombre violacé pour les fruits mûrs, les fleurs profondes et les ombres rouges."
 },
 
-/* ==================================================
-   6. VIOLETS
-================================================== */
+/* 6. VIOLETS ET MAUVES */
 
 {
   cat:"Violets et mauves",
@@ -671,9 +461,7 @@ const recettes = [
   note:"Violet rougeâtre et velouté pour les fruits, les pétales et les détails décoratifs."
 },
 
-/* ==================================================
-   7. ORANGES
-================================================== */
+/* 7. ORANGES ET DORÉS */
 
 {
   cat:"Oranges et dorés",
@@ -717,9 +505,7 @@ const recettes = [
   note:"Jaune orangé chaleureux pour les lumières de fin de journée et les feuilles dorées."
 },
 
-/* ==================================================
-   8. TONS CLAIRS ET MUTÉS
-================================================== */
+/* 8. TONS CLAIRS ET COULEURS MUTÉES */
 
 {
   cat:"Tons clairs et couleurs mutées",
@@ -773,9 +559,7 @@ const recettes = [
   note:"Gris clair et légèrement chaud à obtenir par une dilution généreuse."
 },
 
-/* ==================================================
-   9. MÉLANGES MAGIQUES
-================================================== */
+/* 9. MÉLANGES MAGIQUES ET GRANULEUX */
 
 {
   cat:"Mélanges magiques et granuleux",
@@ -830,9 +614,7 @@ const recettes = [
   note:"Mélange tricolore qui peut donner des bruns variés selon les proportions. Excellent pour les sols et les rochers."
 },
 
-/* ==================================================
-   10. NOUVEAUX BEIGES ET CARNATIONS
-================================================== */
+/* 10. BEIGES CLAIRS ET CARNATIONS */
 
 {
   cat:"Beiges clairs et carnations",
@@ -899,9 +681,7 @@ const recettes = [
   note:"Teinte chaude et dorée pour les carnations ensoleillées et les ombres chaudes du visage."
 },
 
-/* ==================================================
-   11. VERTS OLIVE ET VÉGÉTATION DORÉE
-================================================== */
+/* 11. VERTS OLIVE ET VÉGÉTATION DORÉE */
 
 {
   cat:"Verts olive et végétation dorée",
@@ -937,9 +717,7 @@ const recettes = [
   note:"Vert olive profond, terreux et naturel pour les feuillages épais et les ombres végétales."
 },
 
-/* ==================================================
-   12. BEIGES NATURELS ET TONS POUDRÉS
-================================================== */
+/* 12. BEIGES NATURELS ET TONS POUDRÉS */
 
 {
   cat:"Beiges naturels et tons poudrés",
@@ -978,9 +756,7 @@ const recettes = [
 ];
 
 
-/* ==================================================
-   AFFICHAGE AUTOMATIQUE DES RECETTES
-================================================== */
+/* AFFICHAGE AUTOMATIQUE DES RECETTES */
 
 const bibliotheque = document.getElementById("bibliothequeMelanges");
 const recherche = document.getElementById("rechercheMelange");
@@ -1047,10 +823,7 @@ function creerRecette(recette) {
 }
 
 function afficherRecettes() {
-  const rechercheTexte = recherche.value
-    .trim()
-    .toLowerCase();
-
+  const rechercheTexte = recherche.value.trim().toLowerCase();
   const categorieChoisie = filtre.value;
 
   bibliotheque.innerHTML = "";
@@ -1059,8 +832,8 @@ function afficherRecettes() {
 
   categories.forEach(categorie => {
     const recettesCategorie = recettes.filter(recette => {
-      const correspondCategorie = recette.cat === categorieChoisie
-        || categorieChoisie === "";
+      const correspondCategorie =
+        recette.cat === categorieChoisie || categorieChoisie === "";
 
       const contenu = [
         recette.nom,
@@ -1093,8 +866,8 @@ function afficherRecettes() {
   });
 
   compteur.textContent =
-    nombreAffiche + " mélange" + (nombreAffiche > 1 ? "s" : "") + " affiché" +
-    (nombreAffiche > 1 ? "s" : "");
+    nombreAffiche + " mélange" + (nombreAffiche > 1 ? "s" : "") +
+    " affiché" + (nombreAffiche > 1 ? "s" : "");
 
   messageVide.style.display = nombreAffiche === 0 ? "block" : "none";
 }
@@ -1104,6 +877,5 @@ filtre.addEventListener("change", afficherRecettes);
 
 afficherRecettes();
 </script>
-
 </body>
 </html>
