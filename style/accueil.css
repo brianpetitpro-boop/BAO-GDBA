@@ -194,12 +194,10 @@ body {
 
 /* Le Géant : rubrique principale */
 .tile-geant {
-  --accent: #f0dfe0;
   grid-column: 1 / -1;
   min-height: 120px;
   padding: 30px 34px;
-  color: #fffaf5;
-  background: linear-gradient(112deg, var(--wine-dark), var(--wine) 62%, #824655);
+  background: var(--wine-dark);
   border-color: rgba(68, 28, 39, .35);
 }
 
