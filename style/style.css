@@ -598,22 +598,26 @@ td:first-child {
     gap: 5px;
   }
 
+.melange-couleur {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
 .melange-rectangle {
-    display: block !important;
+    display: block;
     width: 100%;
-    min-width: 50px;
     height: 55px;
     min-height: 55px;
     border-radius: 7px;
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    border: 1px solid #cccccc;
     margin-bottom: 8px;
-    opacity: 1;
-    visibility: visible;
+    box-sizing: border-box;
+    flex-shrink: 0;
 }
-
-  .melange-couleur span {
-    font-size: 0.7rem;
-  }
 
   .melange-operateur {
     font-size: 1rem;
