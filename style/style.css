@@ -627,28 +627,28 @@ td:first-child {
     width: 100%;
 }
 
-/* Groupe des pigments */
+
 .melange-ingredients {
     display: flex;
     flex: 1;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: 18px;
     min-width: 0;
 }
 
-/* Chaque pigment */
 .melange-ingredient {
     position: relative;
     display: flex;
-    flex: 0 1 120px;
+    flex: 1 1 0;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    min-width: 90px;
-    max-width: 130px;
+    min-width: 0;
+    max-width: 120px;
 }
+
 
 /* Signe + */
 .melange-ingredient:not(:last-child)::after {
@@ -758,5 +758,26 @@ td:first-child {
 
     .melange-resultat .melange-rectangle {
         height: 60px;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .melange-ingredients {
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .melange-ingredient {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .melange-ingredient span:not(.melange-rectangle) {
+        font-size: 0.7rem;
+    }
+
+    .melange-ingredient strong {
+        font-size: 0.7rem;
     }
 }
