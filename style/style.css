@@ -529,6 +529,7 @@ button:active { transform: scale(.985); }
 
 table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     min-width: 520px;
 }
@@ -538,6 +539,19 @@ th {
     color: black;
     text-align: left;
     padding: 13px;
+}
+
+th:first-child,
+td:first-child {
+    width: 45%;
+    text-align: left;
+}
+
+th:last-child,
+td:last-child {
+    width: 55%;
+    text-align: right;
+    padding-right: 20px;
 }
 
 td {
