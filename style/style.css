@@ -526,3 +526,34 @@ button:active { transform: scale(.985); }
   overflow: hidden;
   margin-bottom: 5px;
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    text-align: left;
+    padding: 13px;
+}
+
+td {
+    padding: 12px 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+    background: #f7f9fb;
+}
+
+tbody tr:hover {
+    background: #fff3e1;
+}
+
+td:first-child {
+    font-weight: bold;
+    color: var(--primary);
+}
