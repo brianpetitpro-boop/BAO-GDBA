@@ -535,7 +535,7 @@ table {
 
 th {
     background: var(--primary);
-    color: white;
+    color: black;
     text-align: left;
     padding: 13px;
 }
@@ -546,11 +546,11 @@ td {
 }
 
 tbody tr:nth-child(even) {
-    background: #f7f9fb;
+    background: #d4d4d4;
 }
 
 tbody tr:hover {
-    background: #fff3e1;
+    background: #ffe2de;
 }
 
 td:first-child {
