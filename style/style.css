@@ -590,6 +590,7 @@ td:first-child {
 }
 
 
+
 /* MÉLANGES DE COULEURS */
 
 /* Grille des cartes */
@@ -613,25 +614,46 @@ td:first-child {
     font-size: 18px;
 }
 
-/* Formule */
+/* Formule générale */
 .melange-formule {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 12px;
 }
 
-/* Couleurs */
-.melange-couleur {
+/* Groupe des pigments */
+.melange-ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Chaque pigment */
+.melange-ingredient {
     display: flex;
     flex-direction: column;
     align-items: center;
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 65px;
+    min-width: 60px;
+    max-width: 110px;
     text-align: center;
+    position: relative;
 }
 
-/* RECTANGLES DE COULEURS */
+/* Signe + entre les pigments */
+.melange-ingredient:not(:last-child)::after {
+    content: "+";
+    position: absolute;
+    right: -10px;
+    top: 15px;
+    font-weight: bold;
+    color: var(--couleur-texte-secondaire);
+}
+
+/* Rectangles de couleurs */
 .melange-rectangle {
     display: block;
     width: 100%;
@@ -644,32 +666,68 @@ td:first-child {
     flex-shrink: 0;
 }
 
-/* Noms des couleurs */
-.melange-couleur span:not(.melange-rectangle) {
+/* Nom du pigment */
+.melange-ingredient span:not(.melange-rectangle),
+.melange-resultat span:not(.melange-rectangle) {
     font-size: 0.8rem;
     line-height: 1.3;
 }
 
-.melange-resultat {
+/* Proportions */
+.melange-ingredient strong {
+    margin-top: 5px;
+    font-size: 0.75rem;
+    color: var(--couleur-texte-secondaire);
     font-weight: 600;
 }
 
-/* Opérateurs */
+/* Résultat */
+.melange-resultat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 85px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Flèche */
 .melange-operateur {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-weight: bold;
-    color: #777;
+    color: var(--couleur-texte-secondaire);
     flex-shrink: 0;
+}
+
+/* Description */
+.melange-description {
+    margin: 18px 0 0;
+    font-size: 0.9rem;
+    color: var(--couleur-texte-secondaire);
+    line-height: 1.5;
 }
 
 /* MOBILE */
 @media (max-width: 480px) {
+
     .melange-card {
         padding: 15px;
     }
 
     .melange-formule {
-        gap: 5px;
+        gap: 8px;
+    }
+
+    .melange-ingredients {
+        gap: 10px;
+    }
+
+    .melange-ingredient {
+        min-width: 55px;
+    }
+
+    .melange-resultat {
+        flex-basis: 70px;
     }
 
     .melange-rectangle {
@@ -677,7 +735,12 @@ td:first-child {
         min-height: 42px;
     }
 
-    .melange-couleur span:not(.melange-rectangle) {
+    .melange-ingredient span:not(.melange-rectangle),
+    .melange-resultat span:not(.melange-rectangle) {
+        font-size: 0.7rem;
+    }
+
+    .melange-ingredient strong {
         font-size: 0.7rem;
     }
 
