@@ -48,7 +48,6 @@
   <main class="home">
     <section class="card">
       <h2>Mélanges de couleurs à connaître</h2>
-
       <section class="melanges-section">
         <div class="melanges-outils">
           <input type="search" id="rechercheMelange" placeholder="Rechercher un mélange ou un pigment..." aria-label="Rechercher un mélange ou un pigment">
@@ -56,11 +55,9 @@
             <option value="">Toutes les catégories</option>
           </select>
         </div>
-
         <p class="melanges-compteur" id="compteurMelanges"></p>
         <div class="melanges-bibliotheque" id="bibliothequeMelanges"></div>
         <p class="melanges-vide" id="aucunMelange">Aucun mélange ne correspond à ta recherche.</p>
-
         <div class="melanges-note">
           <strong>À savoir :</strong> les proportions indiquées sont des points de départ. Le résultat varie selon les marques, les concentrations, le pouvoir colorant et la dilution. Les carrés de couleur et codes hexadécimaux sont des approximations d'affichage, pas une référence colorimétrique exacte. En aquarelle, pour obtenir des couleurs claires, privilégie la dilution et le blanc du papier plutôt que l'ajout de blanc opaque. Les noms commerciaux ou historiques (Payne, Hooker, Van Dyck…) peuvent désigner des compositions différentes selon les fabricants ; les effets de granulation dépendent aussi des pigments, du papier et de la dilution.
         </div>
@@ -70,692 +67,91 @@
 
 <script>
 const recettes = [
+{"cat":"Noirs, gris et neutres","nom":"Gris de Payne","hex":"#343944","pigments":[["#36558B","2 parts de bleu outremer (PB29)"],["#292929","1 part de noir de carbone (PBk7)"]],"note":"Gris bleu profond pour les nuages d'orage, les ombres froides et les paysages nocturnes."},
+{"cat":"Noirs, gris et neutres","nom":"Gris de Jane","hex":"#55504E","pigments":[["#36558B","1 part de bleu outremer (PB29)"],["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]],"note":"Gris doux, légèrement violacé, intéressant pour les pierres, les ombres et les ciels nuageux."},
+{"cat":"Noirs, gris et neutres","nom":"Noir chromatique chaud","hex":"#292B29","pigments":[["#36558B","1 part de bleu outremer (PB29)"],["#60402F","1 part de terre d'ombre brûlée (PBr7)"]],"note":"Noir naturel légèrement brun. Plus d'ombre brûlée le réchauffe ; plus d'outremer le refroidit."},
+{"cat":"Noirs, gris et neutres","nom":"Noir chromatique froid","hex":"#202A38","pigments":[["#36558B","2 parts de bleu outremer (PB29)"],["#806044","1 part de terre d'ombre naturelle (PBr7)"]],"note":"Noir bleuté et profond, idéal pour les reflets froids et les scènes nocturnes."},
+{"cat":"Noirs, gris et neutres","nom":"Noir violacé","hex":"#302638","pigments":[["#542477","2 parts de violet de dioxazine (PV23)"],["#087C55","1 part de vert phtalo (PG7)"]],"note":"Noir très sombre avec une nuance violette. Ajouter le vert progressivement."},
+{"cat":"Noirs, gris et neutres","nom":"Brun Van Dyck approché","hex":"#51443A","pigments":[["#806044","2 parts de terre d'ombre naturelle (PBr7)"],["#A65E32","1 part de terre de Sienne brûlée (PBr7)"],["#292929","Une pointe de noir de carbone (PBk7)"]],"note":"Brun sombre et profond. Évoque le brun Van Dyck traditionnel sans reproduire exactement sa composition historique."},
+{"cat":"Noirs, gris et neutres","nom":"Gris neutre par complémentaires","hex":"#77766F","pigments":[["#36558B","1 part de bleu outremer (PB29)"],["#E87925","1 part d'orange transparent (PO71)"]],"note":"Gris modulable selon l'équilibre des complémentaires. Ajuster progressivement pour neutraliser la couleur."},
+{"cat":"Beiges et carnations","nom":"Beige sable","hex":"#C9AE87","pigments":[["#C69A45","2 parts de jaune ocre (PY43)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]],"note":"Pour les plages, les murs en pierre claire et les paysages secs."},
+{"cat":"Beiges et carnations","nom":"Grège","hex":"#BDA58B","pigments":[["#806044","2 parts de terre d'ombre naturelle (PBr7)"],["#C69A45","1 part de jaune ocre (PY43)"],["#36558B","Une pointe de bleu outremer (PB29)"]],"note":"Beige grisé très doux pour les tissus, les façades et les ombres des objets clairs."},
+{"cat":"Jaunes, oranges et dorés","nom":"Ocre doré clair","hex":"#D2B58D","pigments":[["#C69A45","2 parts de jaune ocre (PY43)"],["#D9B66B","1 part de jaune de Naples (PBr24)"]],"note":"Teinte chaude et lumineuse pour les pierres ensoleillées, les vieux papiers et les terres sèches."},
+{"cat":"Terres, ocres et bruns","nom":"Terre de taupe","hex":"#92775F","pigments":[["#806044","2 parts de terre d'ombre naturelle (PBr7)"],["#8060A0","1 part de violet de cobalt (PV14)"]],"note":"Brun gris légèrement mauve, pour les écorces, les fourrures et les ombres chaudes."},
+{"cat":"Terres, ocres et bruns","nom":"Pierre calcaire","hex":"#A98D73","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#36558B","1 part de bleu outremer (PB29)"],["#C69A45","1 part de jaune ocre (PY43)"]],"note":"Brun beige minéral pour les pierres calcaires et les murs anciens."},
+{"cat":"Noirs, gris et neutres","nom":"Gris ardoise chaude","hex":"#77736B","pigments":[["#36558B","2 parts de bleu outremer (PB29)"],["#A65E32","1 part de terre de Sienne brûlée (PBr7)"],["#C69A45","Une pointe de jaune ocre (PY43)"]],"note":"Gris minéral légèrement brun pour les toits, les rochers et les vieilles pierres."},
+{"cat":"Terres, ocres et bruns","nom":"Brun terre cuite","hex":"#76513E","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#A84B32","1 part de rouge oxyde (PR101)"]],"note":"Brun rouge chaleureux pour les pots, les briques, les tuiles et les sols argileux."},
+{"cat":"Verts","nom":"Vert olive naturel","hex":"#596B42","pigments":[["#C69A45","2 parts de jaune ocre (PY43)"],["#36558B","1 part de bleu outremer (PB29)"],["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]],"note":"Vert terreux et doux pour les feuillages méditerranéens et les herbes sèches."},
+{"cat":"Verts","nom":"Vert de Hooker approché","hex":"#466B4D","pigments":[["#087C55","2 parts de vert phtalo (PG7)"],["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]],"note":"Vert sombre et naturel. Le vert de Hooker est historiquement un mélange dont la composition varie selon les fabricants."},
+{"cat":"Verts","nom":"Vert de vessie approché","hex":"#8B9B4E","pigments":[["#D9D33D","2 parts de jaune citron (PY3)"],["#087C55","1 part de vert phtalo (PG7)"],["#A84B32","Une pointe de rouge oxyde (PR101)"]],"note":"Vert végétal lumineux et légèrement terreux pour les feuilles fraîches et les prairies."},
+{"cat":"Verts","nom":"Vert forêt profond","hex":"#3E5942","pigments":[["#087C55","2 parts de vert phtalo (PG7)"],["#36558B","1 part de bleu outremer (PB29)"],["#60402F","Une pointe de terre d'ombre brûlée (PBr7)"]],"note":"Vert très sombre pour les sous-bois, les conifères et les ombres végétales."},
+{"cat":"Verts","nom":"Vert mousse","hex":"#A2A45B","pigments":[["#C69A45","2 parts de jaune ocre (PY43)"],["#087C55","1 part de vert phtalo (PG7)"],["#806044","Une pointe de terre d'ombre naturelle (PBr7)"]],"note":"Vert doux et sourd pour la mousse, les lichens et les feuillages anciens."},
+{"cat":"Verts","nom":"Vert sauge","hex":"#748B70","pigments":[["#087C55","2 parts de vert phtalo (PG7)"],["#A84B32","1 part de rouge oxyde (PR101)"]],"note":"Vert grisé et doux. En aquarelle, obtenir la clarté par dilution et blanc du papier."},
+{"cat":"Verts","nom":"Vert chartreuse naturel","hex":"#89964C","pigments":[["#D9D33D","2 parts de jaune citron (PY3)"],["#087C55","1 part de bleu phtalo (PB15:3)"]],"note":"Vert jaune éclatant à assombrir avec une touche d'ocre pour les jeunes pousses."},
+{"cat":"Bleus et turquoises","nom":"Turquoise marin","hex":"#6CA9B0","pigments":[["#087C9A","2 parts de bleu phtalo (PB15:3)"],["#087C55","1 part de vert phtalo (PG7)"]],"note":"Turquoise intense pour les eaux tropicales et les reflets lumineux."},
+{"cat":"Bleus et turquoises","nom":"Bleu océan profond","hex":"#477F91","pigments":[["#36558B","2 parts de bleu outremer (PB29)"],["#087C9A","1 part de bleu phtalo (PB15:3)"]],"note":"Bleu profond et intense pour les mers, les vagues et les zones d'eau à l'ombre."},
+{"cat":"Bleus et turquoises","nom":"Bleu glacier","hex":"#9ABDC1","pigments":[["#659CB5","1 part de bleu céruléum (PB35 ou PB36)"],["#087C55","Une pointe de vert phtalo (PG7)"]],"note":"Bleu pâle légèrement turquoise pour la glace, les eaux froides et les reflets de ciel."},
+{"cat":"Bleus et turquoises","nom":"Bleu brume","hex":"#7897AD","pigments":[["#36558B","2 parts de bleu outremer (PB29)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]],"note":"Bleu légèrement grisé pour les montagnes lointaines, les brumes et les ciels voilés."},
+{"cat":"Bleus et turquoises","nom":"Bleu canard","hex":"#648B9C","pigments":[["#087C9A","2 parts de bleu phtalo (PB15:3)"],["#087C55","1 part de vert phtalo (PG7)"],["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]],"note":"Bleu-vert profond et légèrement assourdi pour les eaux sombres et les ombres colorées."},
+{"cat":"Rouges et roses","nom":"Rouge brique","hex":"#A63D42","pigments":[["#A84B32","2 parts de rouge oxyde (PR101)"],["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]],"note":"Rouge terreux pour les briques, les toits, les murs anciens et les poteries."},
+{"cat":"Rouges et roses","nom":"Rouge carmin profond","hex":"#9D3444","pigments":[["#C52D70","2 parts de quinacridone magenta (PR122)"],["#D83E36","1 part de rouge pyrrole (PR254)"]],"note":"Rouge intense légèrement framboise pour les fleurs, les tissus et les accents colorés."},
+{"cat":"Rouges et roses","nom":"Rouge vermillon approché","hex":"#B64B48","pigments":[["#D83E36","2 parts de rouge pyrrole (PR254)"],["#D9B66B","1 part de jaune transparent (PY150)"]],"note":"Rouge chaud tirant vers l'orange pour les coquelicots, les fruits et les détails lumineux."},
+{"cat":"Rouges et roses","nom":"Rose ancien","hex":"#C77A79","pigments":[["#D65B79","2 parts de quinacridone rose (PV19)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]],"note":"Rose poudré et légèrement terreux pour les pétales, les tissus anciens et les carnations."},
+{"cat":"Rouges et roses","nom":"Rouge lie-de-vin","hex":"#873E50","pigments":[["#C52D70","2 parts de quinacridone magenta (PR122)"],["#36558B","1 part de bleu outremer (PB29)"],["#60402F","Une pointe de terre d'ombre brûlée (PBr7)"]],"note":"Rouge sombre violacé pour les fruits mûrs, les fleurs profondes et les ombres rouges."},
+{"cat":"Violets et mauves","nom":"Violet royal","hex":"#684B83","pigments":[["#C52D70","2 parts de quinacridone magenta (PR122)"],["#36558B","1 part de bleu outremer (PB29)"]],"note":"Violet riche et lumineux pour les fleurs, les ombres colorées et les compositions expressives."},
+{"cat":"Violets et mauves","nom":"Lilas doux","hex":"#9278A5","pigments":[["#C52D70","1 part de quinacridone magenta (PR122)"],["#36558B","1 part de bleu outremer (PB29)"]],"note":"À utiliser très dilué pour un lilas léger, les fleurs printanières et les ciels colorés."},
+{"cat":"Violets et mauves","nom":"Mauve grisé","hex":"#755B70","pigments":[["#684B83","2 parts de violet (PV23 ou PR122 + PB29)"],["#C69A45","1 part de jaune ocre (PY43)"]],"note":"Violet assourdi et légèrement terreux pour les ombres des fleurs, les pierres et les tissus."},
+{"cat":"Violets et mauves","nom":"Aubergine","hex":"#593B55","pigments":[["#542477","2 parts de violet de dioxazine (PV23)"],["#A84B32","1 part de rouge oxyde (PR101)"]],"note":"Violet profond et chaud pour les fruits, les fleurs sombres et les ombres violettes."},
+{"cat":"Violets et mauves","nom":"Prune","hex":"#8B647F","pigments":[["#C52D70","2 parts de quinacridone magenta (PR122)"],["#8060A0","1 part de violet de cobalt (PV14)"],["#806044","Une pointe de terre d'ombre naturelle (PBr7)"]],"note":"Violet rougeâtre et velouté pour les fruits, les pétales et les détails décoratifs."},
+{"cat":"Jaunes, oranges et dorés","nom":"Orange brûlé","hex":"#D66B32","pigments":[["#D83E36","2 parts de rouge pyrrole (PR254)"],["#D9B66B","2 parts de jaune transparent (PY150)"],["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]],"note":"Orange chaud et profond pour les feuilles d'automne, les poteries et les couchers de soleil."},
+{"cat":"Jaunes, oranges et dorés","nom":"Orange lumineux","hex":"#E58A3A","pigments":[["#D83E36","1 part de rouge pyrrole (PR254)"],["#D9B66B","2 parts de jaune transparent (PY150)"]],"note":"Orange vif et solaire pour les fleurs, les fruits et les zones de lumière chaude."},
+{"cat":"Jaunes, oranges et dorés","nom":"Orange terre cuite","hex":"#BD7040","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#C69A45","1 part de jaune ocre (PY43)"]],"note":"Orange terreux et mat pour les murs, les sols, les poteries et les feuillages d'automne."},
+{"cat":"Jaunes, oranges et dorés","nom":"Ambre doré","hex":"#D6A24E","pigments":[["#D9B66B","2 parts de jaune transparent (PY150)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]],"note":"Jaune orangé chaleureux pour les lumières de fin de journée et les feuilles dorées."},
+{"cat":"Beiges et carnations","nom":"Beige rosé poudré","hex":"#D8CFC0","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#D65B79","1 part de quinacridone rose (PV19)"]],"note":"À employer très dilué pour les carnations, les tissus et les fleurs pâles."},
+{"cat":"Verts","nom":"Vert céladon","hex":"#C9D0C5","pigments":[["#087C55","1 part de vert phtalo (PG7)"],["#A84B32","1 part de rouge oxyde (PR101)"]],"note":"Vert grisé très dilué pour la céramique, les feuillages pâles et les ombres légères."},
+{"cat":"Violets et mauves","nom":"Mauve poudré","hex":"#D4C7CE","pigments":[["#D65B79","1 part de quinacridone rose (PV19)"],["#36558B","1 part de bleu outremer (PB29)"],["#C69A45","Une pointe de jaune ocre (PY43)"]],"note":"Violet désaturé et délicat pour les pétales, les brumes et les ombres claires."},
+{"cat":"Beiges et carnations","nom":"Ivoire chaud","hex":"#E0D4B8","pigments":[["#D9B66B","1 part de jaune de Naples (PBr24)"],["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]],"note":"Crème doux pour les tissus, les murs, les fleurs pâles et les objets en ivoire."},
+{"cat":"Noirs, gris et neutres","nom":"Gris perle chaud","hex":"#C6C5BD","pigments":[["#36558B","1 part de bleu outremer (PB29)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]],"note":"Gris clair et légèrement chaud à obtenir par une dilution généreuse."},
+{"cat":"Violets et mauves","nom":"Violet granuleux","hex":"#6B6D91","pigments":[["#36558B","1 part de bleu outremer (PB29)"],["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]],"note":"Peut produire une séparation des pigments et une granulation visible selon les marques et le papier."},
+{"cat":"Verts","nom":"Vert granuleux minéral","hex":"#827D67","pigments":[["#536F45","1 part de vert oxyde de chrome (PG17)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]],"note":"Vert minéral doux. La granulation dépend du pigment utilisé, du papier et de la dilution."},
+{"cat":"Violets et mauves","nom":"Rose et bleu mystérieux","hex":"#A68A9C","pigments":[["#D65B79","1 part de quinacridone rose (PV19)"],["#659CB5","1 part de bleu céruléum (PB35)"]],"note":"Mauve doux pouvant présenter une granulation avec certains bleus céruléum."},
+{"cat":"Verts","nom":"Vert de paysage vivant","hex":"#7D947E","pigments":[["#087C55","1 part de vert phtalo (PG7)"],["#36558B","1 part de bleu outremer (PB29)"],["#C69A45","1 part de jaune ocre (PY43)"]],"note":"Mélange riche en nuances. Les pigments peuvent se séparer légèrement et créer des variations dans le feuillage."},
+{"cat":"Terres, ocres et bruns","nom":"Terre changeante","hex":"#A47B5B","pigments":[["#36558B","1 part de bleu outremer (PB29)"],["#C69A45","1 part de jaune ocre (PY43)"],["#A84B32","1 part de rouge oxyde (PR101)"]],"note":"Mélange tricolore qui peut donner des bruns variés selon les proportions. Excellent pour les sols et les rochers."},
+{"cat":"Beiges et carnations","nom":"Beige coquille d'œuf","hex":"#E5D7BD","pigments":[["#D9B66B","2 parts de jaune de Naples (PBr24)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]],"note":"Beige très doux et légèrement chaud pour les coquillages, les tissus clairs et les lumières sur les pierres."},
+{"cat":"Beiges et carnations","nom":"Beige crème très clair","hex":"#EEE1C9","pigments":[["#D9B66B","1 part de jaune de Naples (PBr24)"],["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]],"note":"À utiliser très dilué pour les papiers anciens, les tissus et les carnations claires."},
+{"cat":"Beiges et carnations","nom":"Beige rosé clair","hex":"#D9C4A9","pigments":[["#D9A08C","2 parts de terre de Sienne naturelle (PBr7)"],["#D65B79","1 part de quinacridone rose (PV19)"],["#36558B","Une pointe de bleu outremer (PB29)"]],"note":"Beige délicatement rosé et neutralisé pour les joues, les visages, les mains et les ombres de peau."},
+{"cat":"Beiges et carnations","nom":"Rose de peau juvénile","hex":"#EFC6AE","pigments":[["#D65B79","2 parts de quinacridone rose (PV19)"],["#D9B66B","2 parts de jaune de Naples (PBr24)"],["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]],"note":"Rose pêche délicat, frais et lumineux pour les joues, les lèvres discrètes et les carnations jeunes."},
+{"cat":"Beiges et carnations","nom":"Carnation pêche","hex":"#DBA58C","pigments":[["#D65B79","1 part de quinacridone rose (PV19)"],["#D9B66B","2 parts de jaune de Naples (PBr24)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]],"note":"Pêche chaud et naturel pour les portraits, les épaules et les zones de peau éclairées."},
+{"cat":"Beiges et carnations","nom":"Carnation dorée","hex":"#C78D76","pigments":[["#D9B66B","2 parts de jaune de Naples (PBr24)"],["#D65B79","1 part de quinacridone rose (PV19)"],["#A66A43","1 part de terre de Sienne brûlée (PBr7)"]],"note":"Teinte chaude et dorée pour les carnations ensoleillées et les ombres chaudes du visage."},
+{"cat":"Verts","nom":"Vert olive doré","hex":"#9B9349","pigments":[["#E2C34D","2 parts de jaune de cadmium moyen (PY35)"],["#36558B","1 part de bleu outremer (PB29)"],["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]],"note":"Vert olive chaud, lumineux et légèrement doré. Parfait pour les oliviers et les feuillages méditerranéens."},
+{"cat":"Verts","nom":"Olive clair lumineux","hex":"#B3A65D","pigments":[["#E2C34D","3 parts de jaune de cadmium moyen (PY35)"],["#36558B","1 part de bleu outremer (PB29)"],["#A66A43","Une pointe de terre de Sienne brûlée (PBr7)"]],"note":"Vert jaune doux pour les feuilles d'olivier éclairées et les végétaux légèrement secs."},
+{"cat":"Verts","nom":"Olive sombre","hex":"#73733D","pigments":[["#36558B","2 parts de bleu outremer (PB29)"],["#C69A45","2 parts de jaune ocre (PY43)"],["#60402F","1 part de terre d'ombre brûlée (PBr7)"]],"note":"Vert olive profond, terreux et naturel pour les feuillages épais et les ombres végétales."},
+{"cat":"Beiges et carnations","nom":"Beige lin naturel","hex":"#D8C6A5","pigments":[["#D9B66B","2 parts de jaune de Naples (PBr24)"],["#A66A43","1 part de terre de Sienne naturelle (PBr7)"],["#36558B","Une pointe de bleu outremer (PB29)"]],"note":"Beige naturel légèrement grisé pour les tissus en lin, les toiles, les paniers et les décors champêtres."},
+{"cat":"Beiges et carnations","nom":"Beige champignon","hex":"#CDBB9E","pigments":[["#A66A43","2 parts de terre d'ombre naturelle (PBr7)"],["#36558B","1 part de bleu outremer (PB29)"],["#D9B66B","Une pointe de jaune de Naples (PBr24)"]],"note":"Beige grisé et légèrement taupe pour les champignons, les pierres claires et les matières naturelles."},
+{"cat":"Beiges et carnations","nom":"Rose beige poudré","hex":"#E3C9B9","pigments":[["#D65B79","1 part de quinacridone rose (PV19)"],["#D9B66B","2 parts de jaune de Naples (PBr24)"],["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]],"note":"Rose très doux et désaturé pour les fleurs anciennes, les joues pâles et les tissus poudrés."},
 
-/* 1. NOIRS ET GRIS CHROMATIQUES */
-
-{
-  cat:"Noirs et gris chromatiques",
-  nom:"Gris de Payne",
-  hex:"#343944",
-  pigments:[
-    ["#36558B","2 parts de bleu outremer (PB29)"],
-    ["#292929","1 part de noir de carbone (PBk7)"]
-  ],
-  note:"Gris bleu profond pour les nuages d'orage, les ombres froides et les paysages nocturnes."
-},
-{
-  cat:"Noirs et gris chromatiques",
-  nom:"Gris de Jane",
-  hex:"#55504E",
-  pigments:[
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Gris doux, légèrement violacé, intéressant pour les pierres, les ombres et les ciels nuageux."
-},
-{
-  cat:"Noirs et gris chromatiques",
-  nom:"Noir chromatique chaud",
-  hex:"#292B29",
-  pigments:[
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#60402F","1 part de terre d'ombre brûlée (PBr7)"]
-  ],
-  note:"Noir naturel légèrement brun. Plus d'ombre brûlée le réchauffe ; plus d'outremer le refroidit."
-},
-{
-  cat:"Noirs et gris chromatiques",
-  nom:"Noir chromatique froid",
-  hex:"#202A38",
-  pigments:[
-    ["#36558B","2 parts de bleu outremer (PB29)"],
-    ["#806044","1 part de terre d'ombre naturelle (PBr7)"]
-  ],
-  note:"Noir bleuté et profond, idéal pour les reflets froids et les scènes nocturnes."
-},
-{
-  cat:"Noirs et gris chromatiques",
-  nom:"Noir violacé",
-  hex:"#302638",
-  pigments:[
-    ["#542477","2 parts de violet de dioxazine (PV23)"],
-    ["#087C55","1 part de vert phtalo (PG7)"]
-  ],
-  note:"Noir très sombre avec une nuance violette. Ajouter le vert progressivement."
-},
-{
-  cat:"Noirs et gris chromatiques",
-  nom:"Brun Van Dyck approché",
-  hex:"#51443A",
-  pigments:[
-    ["#806044","2 parts de terre d'ombre naturelle (PBr7)"],
-    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"],
-    ["#292929","Une pointe de noir de carbone (PBk7)"]
-  ],
-  note:"Brun sombre et profond. Évoque le brun Van Dyck traditionnel sans reproduire exactement sa composition historique."
-},
-{
-  cat:"Noirs et gris chromatiques",
-  nom:"Gris neutre par complémentaires",
-  hex:"#77766F",
-  pigments:[
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#E87925","1 part d'orange transparent (PO71)"]
-  ],
-  note:"Gris modulable selon l'équilibre des complémentaires. Ajuster progressivement pour neutraliser la couleur."
-},
-
-/* 2. TERRES, BEIGES ET PIERRES */
-
-{
-  cat:"Terres, beiges et pierres",
-  nom:"Beige sable",
-  hex:"#C9AE87",
-  pigments:[
-    ["#C69A45","2 parts de jaune ocre (PY43)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Pour les plages, les murs en pierre claire et les paysages secs."
-},
-{
-  cat:"Terres, beiges et pierres",
-  nom:"Grège",
-  hex:"#BDA58B",
-  pigments:[
-    ["#806044","2 parts de terre d'ombre naturelle (PBr7)"],
-    ["#C69A45","1 part de jaune ocre (PY43)"],
-    ["#36558B","Une pointe de bleu outremer (PB29)"]
-  ],
-  note:"Beige grisé très doux pour les tissus, les façades et les ombres des objets clairs."
-},
-{
-  cat:"Terres, beiges et pierres",
-  nom:"Ocre doré clair",
-  hex:"#D2B58D",
-  pigments:[
-    ["#C69A45","2 parts de jaune ocre (PY43)"],
-    ["#D9B66B","1 part de jaune de Naples (PBr24)"]
-  ],
-  note:"Teinte chaude et lumineuse pour les pierres ensoleillées, les vieux papiers et les terres sèches."
-},
-{
-  cat:"Terres, beiges et pierres",
-  nom:"Terre de taupe",
-  hex:"#92775F",
-  pigments:[
-    ["#806044","2 parts de terre d'ombre naturelle (PBr7)"],
-    ["#8060A0","1 part de violet de cobalt (PV14)"]
-  ],
-  note:"Brun gris légèrement mauve, pour les écorces, les fourrures et les ombres chaudes."
-},
-{
-  cat:"Terres, beiges et pierres",
-  nom:"Pierre calcaire",
-  hex:"#A98D73",
-  pigments:[
-    ["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#C69A45","1 part de jaune ocre (PY43)"]
-  ],
-  note:"Brun beige minéral pour les pierres calcaires et les murs anciens."
-},
-{
-  cat:"Terres, beiges et pierres",
-  nom:"Gris ardoise chaude",
-  hex:"#77736B",
-  pigments:[
-    ["#36558B","2 parts de bleu outremer (PB29)"],
-    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"],
-    ["#C69A45","Une pointe de jaune ocre (PY43)"]
-  ],
-  note:"Gris minéral légèrement brun pour les toits, les rochers et les vieilles pierres."
-},
-{
-  cat:"Terres, beiges et pierres",
-  nom:"Brun terre cuite",
-  hex:"#76513E",
-  pigments:[
-    ["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],
-    ["#A84B32","1 part de rouge oxyde (PR101)"]
-  ],
-  note:"Brun rouge chaleureux pour les pots, les briques, les tuiles et les sols argileux."
-},
-
-/* 3. VERTS NATURELS */
-
-{
-  cat:"Verts naturels et végétation",
-  nom:"Vert olive naturel",
-  hex:"#596B42",
-  pigments:[
-    ["#C69A45","2 parts de jaune ocre (PY43)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Vert terreux et doux pour les feuillages méditerranéens et les herbes sèches."
-},
-{
-  cat:"Verts naturels et végétation",
-  nom:"Vert de Hooker approché",
-  hex:"#466B4D",
-  pigments:[
-    ["#087C55","2 parts de vert phtalo (PG7)"],
-    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Vert sombre et naturel. Le vert de Hooker est historiquement un mélange dont la composition varie selon les fabricants."
-},
-{
-  cat:"Verts naturels et végétation",
-  nom:"Vert de vessie approché",
-  hex:"#8B9B4E",
-  pigments:[
-    ["#D9D33D","2 parts de jaune citron (PY3)"],
-    ["#087C55","1 part de vert phtalo (PG7)"],
-    ["#A84B32","Une pointe de rouge oxyde (PR101)"]
-  ],
-  note:"Vert végétal lumineux et légèrement terreux pour les feuilles fraîches et les prairies."
-},
-{
-  cat:"Verts naturels et végétation",
-  nom:"Vert forêt profond",
-  hex:"#3E5942",
-  pigments:[
-    ["#087C55","2 parts de vert phtalo (PG7)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#60402F","Une pointe de terre d'ombre brûlée (PBr7)"]
-  ],
-  note:"Vert très sombre pour les sous-bois, les conifères et les ombres végétales."
-},
-{
-  cat:"Verts naturels et végétation",
-  nom:"Vert mousse",
-  hex:"#A2A45B",
-  pigments:[
-    ["#C69A45","2 parts de jaune ocre (PY43)"],
-    ["#087C55","1 part de vert phtalo (PG7)"],
-    ["#806044","Une pointe de terre d'ombre naturelle (PBr7)"]
-  ],
-  note:"Vert doux et sourd pour la mousse, les lichens et les feuillages anciens."
-},
-{
-  cat:"Verts naturels et végétation",
-  nom:"Vert sauge",
-  hex:"#748B70",
-  pigments:[
-    ["#087C55","2 parts de vert phtalo (PG7)"],
-    ["#A84B32","1 part de rouge oxyde (PR101)"]
-  ],
-  note:"Vert grisé et doux. En aquarelle, obtenir la clarté par dilution et blanc du papier."
-},
-{
-  cat:"Verts naturels et végétation",
-  nom:"Vert chartreuse naturel",
-  hex:"#89964C",
-  pigments:[
-    ["#D9D33D","2 parts de jaune citron (PY3)"],
-    ["#087C55","1 part de bleu phtalo (PB15:3)"]
-  ],
-  note:"Vert jaune éclatant à assombrir avec une touche d'ocre pour les jeunes pousses."
-},
-
-/* 4. EAUX, MERS ET CIELS */
-
-{
-  cat:"Eaux, mers et ciels",
-  nom:"Turquoise marin",
-  hex:"#6CA9B0",
-  pigments:[
-    ["#087C9A","2 parts de bleu phtalo (PB15:3)"],
-    ["#087C55","1 part de vert phtalo (PG7)"]
-  ],
-  note:"Turquoise intense pour les eaux tropicales et les reflets lumineux."
-},
-{
-  cat:"Eaux, mers et ciels",
-  nom:"Bleu océan profond",
-  hex:"#477F91",
-  pigments:[
-    ["#36558B","2 parts de bleu outremer (PB29)"],
-    ["#087C9A","1 part de bleu phtalo (PB15:3)"]
-  ],
-  note:"Bleu profond et intense pour les mers, les vagues et les zones d'eau à l'ombre."
-},
-{
-  cat:"Eaux, mers et ciels",
-  nom:"Bleu glacier",
-  hex:"#9ABDC1",
-  pigments:[
-    ["#659CB5","1 part de bleu céruléum (PB35 ou PB36)"],
-    ["#087C55","Une pointe de vert phtalo (PG7)"]
-  ],
-  note:"Bleu pâle légèrement turquoise pour la glace, les eaux froides et les reflets de ciel."
-},
-{
-  cat:"Eaux, mers et ciels",
-  nom:"Bleu brume",
-  hex:"#7897AD",
-  pigments:[
-    ["#36558B","2 parts de bleu outremer (PB29)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Bleu légèrement grisé pour les montagnes lointaines, les brumes et les ciels voilés."
-},
-{
-  cat:"Eaux, mers et ciels",
-  nom:"Bleu canard",
-  hex:"#648B9C",
-  pigments:[
-    ["#087C9A","2 parts de bleu phtalo (PB15:3)"],
-    ["#087C55","1 part de vert phtalo (PG7)"],
-    ["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Bleu-vert profond et légèrement assourdi pour les eaux sombres et les ombres colorées."
-},
-
-/* 5. ROUGES, ROSES ET CARMIN */
-
-{
-  cat:"Rouges, roses et carmins",
-  nom:"Rouge brique",
-  hex:"#A63D42",
-  pigments:[
-    ["#A84B32","2 parts de rouge oxyde (PR101)"],
-    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Rouge terreux pour les briques, les toits, les murs anciens et les poteries."
-},
-{
-  cat:"Rouges, roses et carmins",
-  nom:"Rouge carmin profond",
-  hex:"#9D3444",
-  pigments:[
-    ["#C52D70","2 parts de quinacridone magenta (PR122)"],
-    ["#D83E36","1 part de rouge pyrrole (PR254)"]
-  ],
-  note:"Rouge intense légèrement framboise pour les fleurs, les tissus et les accents colorés."
-},
-{
-  cat:"Rouges, roses et carmins",
-  nom:"Rouge vermillon approché",
-  hex:"#B64B48",
-  pigments:[
-    ["#D83E36","2 parts de rouge pyrrole (PR254)"],
-    ["#D9B66B","1 part de jaune transparent (PY150)"]
-  ],
-  note:"Rouge chaud tirant vers l'orange pour les coquelicots, les fruits et les détails lumineux."
-},
-{
-  cat:"Rouges, roses et carmins",
-  nom:"Rose ancien",
-  hex:"#C77A79",
-  pigments:[
-    ["#D65B79","2 parts de quinacridone rose (PV19)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Rose poudré et légèrement terreux pour les pétales, les tissus anciens et les carnations."
-},
-{
-  cat:"Rouges, roses et carmins",
-  nom:"Rouge lie-de-vin",
-  hex:"#873E50",
-  pigments:[
-    ["#C52D70","2 parts de quinacridone magenta (PR122)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#60402F","Une pointe de terre d'ombre brûlée (PBr7)"]
-  ],
-  note:"Rouge sombre violacé pour les fruits mûrs, les fleurs profondes et les ombres rouges."
-},
-
-/* 6. VIOLETS ET MAUVES */
-
-{
-  cat:"Violets et mauves",
-  nom:"Violet royal",
-  hex:"#684B83",
-  pigments:[
-    ["#C52D70","2 parts de quinacridone magenta (PR122)"],
-    ["#36558B","1 part de bleu outremer (PB29)"]
-  ],
-  note:"Violet riche et lumineux pour les fleurs, les ombres colorées et les compositions expressives."
-},
-{
-  cat:"Violets et mauves",
-  nom:"Lilas doux",
-  hex:"#9278A5",
-  pigments:[
-    ["#C52D70","1 part de quinacridone magenta (PR122)"],
-    ["#36558B","1 part de bleu outremer (PB29)"]
-  ],
-  note:"À utiliser très dilué pour un lilas léger, les fleurs printanières et les ciels colorés."
-},
-{
-  cat:"Violets et mauves",
-  nom:"Mauve grisé",
-  hex:"#755B70",
-  pigments:[
-    ["#684B83","2 parts de violet (PV23 ou PR122 + PB29)"],
-    ["#C69A45","1 part de jaune ocre (PY43)"]
-  ],
-  note:"Violet assourdi et légèrement terreux pour les ombres des fleurs, les pierres et les tissus."
-},
-{
-  cat:"Violets et mauves",
-  nom:"Aubergine",
-  hex:"#593B55",
-  pigments:[
-    ["#542477","2 parts de violet de dioxazine (PV23)"],
-    ["#A84B32","1 part de rouge oxyde (PR101)"]
-  ],
-  note:"Violet profond et chaud pour les fruits, les fleurs sombres et les ombres violettes."
-},
-{
-  cat:"Violets et mauves",
-  nom:"Prune",
-  hex:"#8B647F",
-  pigments:[
-    ["#C52D70","2 parts de quinacridone magenta (PR122)"],
-    ["#8060A0","1 part de violet de cobalt (PV14)"],
-    ["#806044","Une pointe de terre d'ombre naturelle (PBr7)"]
-  ],
-  note:"Violet rougeâtre et velouté pour les fruits, les pétales et les détails décoratifs."
-},
-
-/* 7. ORANGES ET DORÉS */
-
-{
-  cat:"Oranges et dorés",
-  nom:"Orange brûlé",
-  hex:"#D66B32",
-  pigments:[
-    ["#D83E36","2 parts de rouge pyrrole (PR254)"],
-    ["#D9B66B","2 parts de jaune transparent (PY150)"],
-    ["#A65E32","Une pointe de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Orange chaud et profond pour les feuilles d'automne, les poteries et les couchers de soleil."
-},
-{
-  cat:"Oranges et dorés",
-  nom:"Orange lumineux",
-  hex:"#E58A3A",
-  pigments:[
-    ["#D83E36","1 part de rouge pyrrole (PR254)"],
-    ["#D9B66B","2 parts de jaune transparent (PY150)"]
-  ],
-  note:"Orange vif et solaire pour les fleurs, les fruits et les zones de lumière chaude."
-},
-{
-  cat:"Oranges et dorés",
-  nom:"Orange terre cuite",
-  hex:"#BD7040",
-  pigments:[
-    ["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],
-    ["#C69A45","1 part de jaune ocre (PY43)"]
-  ],
-  note:"Orange terreux et mat pour les murs, les sols, les poteries et les feuillages d'automne."
-},
-{
-  cat:"Oranges et dorés",
-  nom:"Ambre doré",
-  hex:"#D6A24E",
-  pigments:[
-    ["#D9B66B","2 parts de jaune transparent (PY150)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Jaune orangé chaleureux pour les lumières de fin de journée et les feuilles dorées."
-},
-
-/* 8. TONS CLAIRS ET COULEURS MUTÉES */
-
-{
-  cat:"Tons clairs et couleurs mutées",
-  nom:"Beige rosé poudré",
-  hex:"#D8CFC0",
-  pigments:[
-    ["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],
-    ["#D65B79","1 part de quinacridone rose (PV19)"]
-  ],
-  note:"À employer très dilué pour les carnations, les tissus et les fleurs pâles."
-},
-{
-  cat:"Tons clairs et couleurs mutées",
-  nom:"Vert céladon",
-  hex:"#C9D0C5",
-  pigments:[
-    ["#087C55","1 part de vert phtalo (PG7)"],
-    ["#A84B32","1 part de rouge oxyde (PR101)"]
-  ],
-  note:"Vert grisé très dilué pour la céramique, les feuillages pâles et les ombres légères."
-},
-{
-  cat:"Tons clairs et couleurs mutées",
-  nom:"Mauve poudré",
-  hex:"#D4C7CE",
-  pigments:[
-    ["#D65B79","1 part de quinacridone rose (PV19)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#C69A45","Une pointe de jaune ocre (PY43)"]
-  ],
-  note:"Violet désaturé et délicat pour les pétales, les brumes et les ombres claires."
-},
-{
-  cat:"Tons clairs et couleurs mutées",
-  nom:"Ivoire chaud",
-  hex:"#E0D4B8",
-  pigments:[
-    ["#D9B66B","1 part de jaune de Naples (PBr24)"],
-    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Crème doux pour les tissus, les murs, les fleurs pâles et les objets en ivoire."
-},
-{
-  cat:"Tons clairs et couleurs mutées",
-  nom:"Gris perle chaud",
-  hex:"#C6C5BD",
-  pigments:[
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Gris clair et légèrement chaud à obtenir par une dilution généreuse."
-},
-
-/* 9. MÉLANGES MAGIQUES ET GRANULEUX */
-
-{
-  cat:"Mélanges magiques et granuleux",
-  nom:"Violet granuleux",
-  hex:"#6B6D91",
-  pigments:[
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Peut produire une séparation des pigments et une granulation visible selon les marques et le papier."
-},
-{
-  cat:"Mélanges magiques et granuleux",
-  nom:"Vert granuleux minéral",
-  hex:"#827D67",
-  pigments:[
-    ["#536F45","1 part de vert oxyde de chrome (PG17)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Vert minéral doux. La granulation dépend du pigment utilisé, du papier et de la dilution."
-},
-{
-  cat:"Mélanges magiques et granuleux",
-  nom:"Rose et bleu mystérieux",
-  hex:"#A68A9C",
-  pigments:[
-    ["#D65B79","1 part de quinacridone rose (PV19)"],
-    ["#659CB5","1 part de bleu céruléum (PB35)"]
-  ],
-  note:"Mauve doux pouvant présenter une granulation avec certains bleus céruléum."
-},
-{
-  cat:"Mélanges magiques et granuleux",
-  nom:"Vert de paysage vivant",
-  hex:"#7D947E",
-  pigments:[
-    ["#087C55","1 part de vert phtalo (PG7)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#C69A45","1 part de jaune ocre (PY43)"]
-  ],
-  note:"Mélange riche en nuances. Les pigments peuvent se séparer légèrement et créer des variations dans le feuillage."
-},
-{
-  cat:"Mélanges magiques et granuleux",
-  nom:"Terre changeante",
-  hex:"#A47B5B",
-  pigments:[
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#C69A45","1 part de jaune ocre (PY43)"],
-    ["#A84B32","1 part de rouge oxyde (PR101)"]
-  ],
-  note:"Mélange tricolore qui peut donner des bruns variés selon les proportions. Excellent pour les sols et les rochers."
-},
-
-/* 10. BEIGES CLAIRS ET CARNATIONS */
-
-{
-  cat:"Beiges clairs et carnations",
-  nom:"Beige coquille d'œuf",
-  hex:"#E5D7BD",
-  pigments:[
-    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Beige très doux et légèrement chaud pour les coquillages, les tissus clairs et les lumières sur les pierres."
-},
-{
-  cat:"Beiges clairs et carnations",
-  nom:"Beige crème très clair",
-  hex:"#EEE1C9",
-  pigments:[
-    ["#D9B66B","1 part de jaune de Naples (PBr24)"],
-    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"À utiliser très dilué pour les papiers anciens, les tissus et les carnations claires."
-},
-{
-  cat:"Beiges clairs et carnations",
-  nom:"Beige rosé clair",
-  hex:"#D9C4A9",
-  pigments:[
-    ["#D9A08C","2 parts de terre de Sienne naturelle (PBr7)"],
-    ["#D65B79","1 part de quinacridone rose (PV19)"],
-    ["#36558B","Une pointe de bleu outremer (PB29)"]
-  ],
-  note:"Beige délicatement rosé et neutralisé pour les joues, les visages, les mains et les ombres de peau."
-},
-{
-  cat:"Beiges clairs et carnations",
-  nom:"Rose de peau juvénile",
-  hex:"#EFC6AE",
-  pigments:[
-    ["#D65B79","2 parts de quinacridone rose (PV19)"],
-    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
-    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Rose pêche délicat, frais et lumineux pour les joues, les lèvres discrètes et les carnations jeunes."
-},
-{
-  cat:"Beiges clairs et carnations",
-  nom:"Carnation pêche",
-  hex:"#DBA58C",
-  pigments:[
-    ["#D65B79","1 part de quinacridone rose (PV19)"],
-    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Pêche chaud et naturel pour les portraits, les épaules et les zones de peau éclairées."
-},
-{
-  cat:"Beiges clairs et carnations",
-  nom:"Carnation dorée",
-  hex:"#C78D76",
-  pigments:[
-    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
-    ["#D65B79","1 part de quinacridone rose (PV19)"],
-    ["#A66A43","1 part de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Teinte chaude et dorée pour les carnations ensoleillées et les ombres chaudes du visage."
-},
-
-/* 11. VERTS OLIVE ET VÉGÉTATION DORÉE */
-
-{
-  cat:"Verts olive et végétation dorée",
-  nom:"Vert olive doré",
-  hex:"#9B9349",
-  pigments:[
-    ["#E2C34D","2 parts de jaune de cadmium moyen (PY35)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Vert olive chaud, lumineux et légèrement doré. Parfait pour les oliviers et les feuillages méditerranéens."
-},
-{
-  cat:"Verts olive et végétation dorée",
-  nom:"Olive clair lumineux",
-  hex:"#B3A65D",
-  pigments:[
-    ["#E2C34D","3 parts de jaune de cadmium moyen (PY35)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#A66A43","Une pointe de terre de Sienne brûlée (PBr7)"]
-  ],
-  note:"Vert jaune doux pour les feuilles d'olivier éclairées et les végétaux légèrement secs."
-},
-{
-  cat:"Verts olive et végétation dorée",
-  nom:"Olive sombre",
-  hex:"#73733D",
-  pigments:[
-    ["#36558B","2 parts de bleu outremer (PB29)"],
-    ["#C69A45","2 parts de jaune ocre (PY43)"],
-    ["#60402F","1 part de terre d'ombre brûlée (PBr7)"]
-  ],
-  note:"Vert olive profond, terreux et naturel pour les feuillages épais et les ombres végétales."
-},
-
-/* 12. BEIGES NATURELS ET TONS POUDRÉS */
-
-{
-  cat:"Beiges naturels et tons poudrés",
-  nom:"Beige lin naturel",
-  hex:"#D8C6A5",
-  pigments:[
-    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
-    ["#A66A43","1 part de terre de Sienne naturelle (PBr7)"],
-    ["#36558B","Une pointe de bleu outremer (PB29)"]
-  ],
-  note:"Beige naturel légèrement grisé pour les tissus en lin, les toiles, les paniers et les décors champêtres."
-},
-{
-  cat:"Beiges naturels et tons poudrés",
-  nom:"Beige champignon",
-  hex:"#CDBB9E",
-  pigments:[
-    ["#A66A43","2 parts de terre d'ombre naturelle (PBr7)"],
-    ["#36558B","1 part de bleu outremer (PB29)"],
-    ["#D9B66B","Une pointe de jaune de Naples (PBr24)"]
-  ],
-  note:"Beige grisé et légèrement taupe pour les champignons, les pierres claires et les matières naturelles."
-},
-{
-  cat:"Beiges naturels et tons poudrés",
-  nom:"Rose beige poudré",
-  hex:"#E3C9B9",
-  pigments:[
-    ["#D65B79","1 part de quinacridone rose (PV19)"],
-    ["#D9B66B","2 parts de jaune de Naples (PBr24)"],
-    ["#A66A43","Une pointe de terre de Sienne naturelle (PBr7)"]
-  ],
-  note:"Rose très doux et désaturé pour les fleurs anciennes, les joues pâles et les tissus poudrés."
-}
-
+/* Nouveaux mélanges autour des deux terres de Sienne */
+{"cat":"Noirs, gris et neutres","nom":"Sienne naturelle + bleu outremer","hex":"#82766A","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#36558B","1 part de bleu outremer (PB29)"]],"note":"Gris chaud ou brun neutre pour les ombres de paysage. Ajuster le bleu pour refroidir."},
+{"cat":"Noirs, gris et neutres","nom":"Sienne brûlée + bleu outremer","hex":"#554A45","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#36558B","2 parts de bleu outremer (PB29)"]],"note":"Classique pour les gris profonds et les noirs chromatiques. Ajuster les proportions selon la dominante."},
+{"cat":"Noirs, gris et neutres","nom":"Sienne naturelle + bleu céruléum","hex":"#A18F7D","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#659CB5","1 part de bleu céruléum (PB35/PB36)"]],"note":"Gris beige doux pour les pierres claires, les ombres lumineuses et les ciels voilés."},
+{"cat":"Noirs, gris et neutres","nom":"Sienne brûlée + bleu phtalo","hex":"#51433B","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#087C9A","1 petite part de bleu phtalo (PB15:3)"]],"note":"Brun très sombre et froid. Le bleu phtalo étant puissant, l'ajouter progressivement."},
+{"cat":"Beiges et carnations","nom":"Sienne naturelle + jaune de Naples","hex":"#D4B58B","pigments":[["#A66A43","1 part de terre de Sienne naturelle (PBr7)"],["#D9B66B","2 parts de jaune de Naples (PBr24)"]],"note":"Beige doré pour les lumières chaudes, les façades et les carnations."},
+{"cat":"Terres, ocres et bruns","nom":"Sienne brûlée + rouge oxyde","hex":"#A34F38","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#A84B32","1 part de rouge oxyde (PR101)"]],"note":"Terre cuite riche pour les briques, les tuiles, les poteries et les sols argileux."},
+{"cat":"Jaunes, oranges et dorés","nom":"Sienne naturelle + ocre jaune","hex":"#C18B4D","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#C69A45","1 part de jaune ocre (PY43)"]],"note":"Ocre chaud et doré pour les champs secs, les murs ensoleillés et les feuillages d'automne."},
+{"cat":"Terres, ocres et bruns","nom":"Sienne brûlée + terre d'ombre naturelle","hex":"#79513B","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#806044","1 part de terre d'ombre naturelle (PBr7)"]],"note":"Brun profond pour les troncs, les écorces, les meubles et les ombres chaudes."},
+{"cat":"Violets et mauves","nom":"Sienne naturelle + violet de dioxazine","hex":"#86617B","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#542477","1 petite part de violet de dioxazine (PV23)"]],"note":"Brun violacé et sourd pour les ombres colorées, les rochers et les paysages au crépuscule."},
+{"cat":"Violets et mauves","nom":"Sienne brûlée + violet","hex":"#70465B","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#684B83","1 part de violet (PV23 ou PR122 + PB29)"]],"note":"Brun prune profond pour les ombres des fleurs, les tissus et les sujets aux tons chauds."},
+{"cat":"Verts","nom":"Sienne naturelle + vert de vessie","hex":"#78804A","pigments":[["#A66A43","1 part de terre de Sienne naturelle (PBr7)"],["#8B9B4E","2 parts de vert de vessie"]],"note":"Vert végétal chaud pour les herbes sèches, les oliviers et les paysages méditerranéens."},
+{"cat":"Verts","nom":"Sienne brûlée + vert émeraude","hex":"#52634C","pigments":[["#A65E32","1 part de terre de Sienne brûlée (PBr7)"],["#087C55","2 parts de vert phtalo (PG7)"]],"note":"Vert assourdi et profond pour les feuillages denses et les ombres végétales."},
+{"cat":"Noirs, gris et neutres","nom":"Sienne naturelle + bleu de cobalt","hex":"#9A8C80","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#527DA8","1 part de bleu de cobalt (PB28)"]],"note":"Gris chaud et minéral, adapté aux pierres et aux ombres douces."},
+{"cat":"Rouges et roses","nom":"Sienne brûlée + rose quinacridone","hex":"#B46B68","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#D65B79","1 part de quinacridone rose (PV19)"]],"note":"Rose terreux pour les pétales fanés, les tissus anciens et certaines carnations."},
+{"cat":"Verts","nom":"Sienne naturelle + vert phtalo","hex":"#8A8750","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#087C55","1 part de vert phtalo (PG7)"]],"note":"Vert olive plus franc, à réchauffer ou assourdir selon la quantité de Sienne."},
+{"cat":"Jaunes, oranges et dorés","nom":"Sienne brûlée + jaune transparent","hex":"#C47B36","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#D9B66B","1 part de jaune transparent (PY150)"]],"note":"Orange ambré pour les feuilles d'automne, les lumières de fin de journée et les terres rousses."},
+{"cat":"Rouges et roses","nom":"Sienne naturelle + magenta","hex":"#A45E62","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#C52D70","1 petite part de quinacridone magenta (PR122)"]],"note":"Rouge brun subtil, utile pour les fleurs fanées, les lèvres et les ombres des carnations."},
+{"cat":"Noirs, gris et neutres","nom":"Sienne brûlée + bleu indanthrène","hex":"#4D4145","pigments":[["#A65E32","2 parts de terre de Sienne brûlée (PBr7)"],["#344A70","1 part de bleu indanthrène (PB60)"]],"note":"Gris brun presque noir, profond et légèrement violacé, pour les ombres intenses."},
+{"cat":"Terres, ocres et bruns","nom":"Sienne naturelle + terre d'ombre brûlée","hex":"#98704F","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#60402F","1 part de terre d'ombre brûlée (PBr7)"]],"note":"Brun moyen et chaud, polyvalent pour les écorces, les cheveux et les terres."},
+{"cat":"Terres, ocres et bruns","nom":"Sienne naturelle + Sienne brûlée","hex":"#B16F45","pigments":[["#A66A43","2 parts de terre de Sienne naturelle (PBr7)"],["#A65E32","1 part de terre de Sienne brûlée (PBr7)"]],"note":"Mélange de famille pour moduler la chaleur et la profondeur des terres."}
 ];
-
-
-/* AFFICHAGE AUTOMATIQUE DES RECETTES */
 
 const bibliotheque = document.getElementById("bibliothequeMelanges");
 const recherche = document.getElementById("rechercheMelange");
@@ -763,7 +159,16 @@ const filtre = document.getElementById("filtreCategorie");
 const compteur = document.getElementById("compteurMelanges");
 const messageVide = document.getElementById("aucunMelange");
 
-const categories = [...new Set(recettes.map(r => r.cat))];
+const categories = [
+  "Noirs, gris et neutres",
+  "Terres, ocres et bruns",
+  "Beiges et carnations",
+  "Verts",
+  "Bleus et turquoises",
+  "Rouges et roses",
+  "Jaunes, oranges et dorés",
+  "Violets et mauves"
+];
 
 categories.forEach(categorie => {
   const option = document.createElement("option");
@@ -784,7 +189,6 @@ function creerRecette(recette) {
   apercu.style.backgroundColor = recette.hex;
 
   const titreBloc = document.createElement("div");
-
   const titre = document.createElement("h3");
   titre.textContent = recette.nom;
 
@@ -817,43 +221,33 @@ function creerRecette(recette) {
   indication.textContent = recette.note;
 
   article.append(entete, liste, indication);
-
   return article;
 }
 
 function afficherRecettes() {
-  const rechercheTexte = recherche.value.trim().toLowerCase();
+  const rechercheTexte = recherche.value.trim().toLocaleLowerCase("fr");
   const categorieChoisie = filtre.value;
 
-  bibliotheque.innerHTML = "";
-
+  bibliotheque.replaceChildren();
   let nombreAffiche = 0;
 
-  // Parcours des catégories dans leur ordre d'origine
   categories.forEach(categorie => {
+    if (categorieChoisie && categorie !== categorieChoisie) return;
 
-    // On ne prend que les recettes de cette catégorie
-    const recettesCategorie = recettes.filter(recette => {
+    const liste = recettes.filter(recette => {
       if (recette.cat !== categorie) return false;
 
-      // Filtre de catégorie
-      if (categorieChoisie && recette.cat !== categorieChoisie) {
-        return false;
-      }
-
-      // Recherche dans le nom, les pigments et l'indication
       const contenu = [
         recette.nom,
         recette.cat,
         recette.note,
         ...recette.pigments.map(p => p[1])
-      ].join(" ").toLowerCase();
+      ].join(" ").toLocaleLowerCase("fr");
 
       return contenu.includes(rechercheTexte);
     });
 
-    // Si aucune recette ne correspond, on ne crée pas de section
-    if (recettesCategorie.length === 0) return;
+    if (!liste.length) return;
 
     const section = document.createElement("section");
     section.className = "melanges-categorie";
@@ -864,14 +258,12 @@ function afficherRecettes() {
     const grille = document.createElement("div");
     grille.className = "melanges-grille";
 
-    recettesCategorie.forEach(recette => {
+    liste.forEach(recette => {
       grille.appendChild(creerRecette(recette));
       nombreAffiche++;
     });
 
-    section.appendChild(titre);
-    section.appendChild(grille);
-
+    section.append(titre, grille);
     bibliotheque.appendChild(section);
   });
 
@@ -884,7 +276,6 @@ function afficherRecettes() {
 
 recherche.addEventListener("input", afficherRecettes);
 filtre.addEventListener("change", afficherRecettes);
-
 afficherRecettes();
 </script>
 </body>
