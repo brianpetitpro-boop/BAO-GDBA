@@ -571,3 +571,20 @@ td:first-child {
     font-weight: bold;
     color: var(--primary);
 }
+
+@media (max-width: 520px) {
+    table {
+        min-width: 0;
+        width: 100%;
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 8px 6px;
+    }
+
+    th:last-child,
+    td:last-child {
+        padding-right: 8px;
+    }
+}
