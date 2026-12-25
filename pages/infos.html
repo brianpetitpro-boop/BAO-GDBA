@@ -7,7 +7,7 @@
   <title>BAO GDBA — Informations & réunions</title>
   <link rel="stylesheet" href="../style/style.css?v=4">
   <link rel="icon" href="../ressources/logo-palette.png">
-  <link rel="stylesheet" href="../style/infos.css?v=1">
+  <link rel="stylesheet" href="../style/infos.css?v=2">
 </head>
 <body>
   <header>
@@ -40,17 +40,30 @@
             <textarea id="infoContent" required maxlength="5000" placeholder="Rédigez le message à partager avec l'équipe…"></textarea>
             <div class="grid">
               <div><label for="infoCategory">Catégorie</label>
-                <select id="infoCategory"><option value="Général">Général</option><option value="Organisation">Organisation</option><option value="Important">Important</option><option value="Procédure">Procédure</option><option value="Événement">Événement</option></select>
+                <select id="infoCategory">
+                  <option value="Général">Général</option>
+                  <option value="Organisation">Organisation</option>
+                  <option value="Procédure">Procédure</option>
+                  <option value="Événement">Événement</option>
+                  <option value="Client">Client</option>
+                  <option value="Mission">Mission</option>
+                  <option value="GLS">GLS</option>
+                  <option value="Autre">Autre</option>
+                </select>
               </div>
               <div><label for="infoPriority">Mise en avant</label>
-                <select id="infoPriority"><option value="normal">Normale</option><option value="important">Importante</option><option value="urgent">Prioritaire</option></select>
+                <select id="infoPriority">
+                  <option value="normal">Normale</option>
+                  <option value="important">Importante</option>
+                  <option value="urgent">Prioritaire</option>
+                </select>
               </div>
             </div>
             <div class="grid">
               <div><label for="infoStart">Date de début (facultative)</label><input id="infoStart" type="date"></div>
               <div><label for="infoEnd">Date de fin (facultative)</label><input id="infoEnd" type="date"></div>
             </div>
-            <p class="small">Sans date de début, l'information est considérée comme disponible immédiatement. Sans date de fin, elle reste en cours jusqu'à sa modification ou suppression.</p>
+            <p class="small">--> Sans date de début, l'information est considérée comme disponible immédiatement. <br>--> Sans date de fin, elle reste en cours jusqu'à sa modification ou suppression.</p>
             <div class="actions"><button class="primary" type="submit">Enregistrer</button><button class="secondary" id="cancelInfoBtn" type="button">Annuler</button></div>
             <p class="small" id="infoFormMessage" role="status"></p>
           </form>
@@ -59,18 +72,18 @@
         <div id="activeInfos"></div>
         <div id="upcomingInfos"></div>
         <details class="archive-section" id="archiveSection">
-          <summary>Informations terminées <span id="archiveCount"></span></summary>
+          <summary>Informations terminées<span id="archiveCount"></span></summary>
           <div id="archivedInfos"></div>
         </details>
       </section>
 
       <section id="reunionsPanel" class="tab-panel hidden">
         <div class="section-heading">
-          <div><h2>Réunions</h2><p class="small">Ordres du jour, décisions et suivi pour les collègues absents.</p></div>
+          <div><h2>Réunions</h2><p class="small">Ordres du jour, décisions et suivi.</p></div>
           <button class="primary" id="newMeetingBtn" type="button">+ Nouvelle réunion</button>
         </div>
         <div id="meetingFormCard" class="card hidden">
-          <h2 id="meetingFormTitle">Préparer une réunion</h2>
+          <h2 id="meetingFormTitle">Contenue de la réunion</h2>
           <form id="meetingForm">
             <input id="meetingId" type="hidden">
             <label for="meetingTitle">Titre de la réunion</label><input id="meetingTitle" required maxlength="160" placeholder="Ex. Réunion d'équipe">
@@ -79,9 +92,12 @@
               <div><label for="meetingTime">Heure (facultative)</label><input id="meetingTime" type="time"></div>
             </div>
             <label for="meetingAgenda">Ordre du jour</label><textarea id="meetingAgenda" required placeholder="Un sujet par ligne, dans l'ordre souhaité…"></textarea>
-            <label for="meetingNotes">Compte rendu / décisions</label><textarea id="meetingNotes" placeholder="À compléter après la réunion : décisions, informations à retenir…"></textarea>
-            <label for="meetingActions">Actions à suivre</label><textarea id="meetingActions" placeholder="Action — personne responsable — échéance"></textarea>
-            <div class="actions"><button class="primary" type="submit">Enregistrer la réunion</button><button class="secondary" id="cancelMeetingBtn" type="button">Annuler</button></div>
+            <label for="meetingNotes">Compte rendu / décisions</label><textarea id="meetingNotes" placeholder="Décisions, informations à retenir…"></textarea>
+            <label for="meetingActions">A suivre</label><textarea id="meetingActions" placeholder="A faire, échéance, ..."></textarea>
+            <div class="actions">
+              <button class="primary" type="submit">Enregistrer la réunion</button>
+              <button class="secondary" id="cancelMeetingBtn" type="button">Annuler</button>
+            </div>
             <p class="small" id="meetingFormMessage" role="status"></p>
           </form>
         </div>
