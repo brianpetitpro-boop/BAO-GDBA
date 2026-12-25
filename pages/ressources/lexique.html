@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eae7e0">
+  <title>BAO GDBA — Lexique des termes artistiques</title>
+  <link rel="stylesheet" href="../../style/style.css?v=1">
+  <link rel="icon" href="../../ressources/logo-palette.png">
+
+  <style>
+    .lexique-intro {
+      color: var(--couleur-texte-secondaire);
+    }
+
+    .lexique-search {
+      position: sticky;
+      top: 76px;
+      z-index: 5;
+      padding: 12px;
+      background: var(--couleur-carte);
+      border: 1px solid var(--couleur-bordure);
+      border-radius: 5px;
+    }
+
+    .lexique-search label {
+      margin-top: 0;
+    }
+
+    .lexique-search input {
+      background: #fffdf8;
+    }
+
+    .lexique-count {
+      margin: 8px 0 0;
+      color: var(--couleur-texte-secondaire);
+      font-size: 12px;
+    }
+
+    .lexique-section {
+      margin: 16px 0;
+    }
+
+    .lexique-section h2 {
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--couleur-bordure);
+    }
+
+    .lexique-list {
+      margin: 0;
+    }
+
+    .lexique-entry {
+      display: grid;
+      grid-template-columns: minmax(125px, .28fr) 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #dedad2;
+    }
+
+    .lexique-entry:last-child {
+      border-bottom: 0;
+    }
+
+    .lexique-entry dt {
+      font-weight: 700;
+    }
+
+    .lexique-entry dd {
+      margin: 0;
+      color: #514d46;
+    }
+
+    .lexique-empty {
+      display: none;
+      padding: 18px;
+      text-align: center;
+      color: var(--couleur-texte-secondaire);
+    }
+
+    .lexique-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lexique-top a {
+      color: inherit;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .lexique-search {
+        top: 62px;
+      }
+
+      .lexique-entry {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 11px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <h1>RESSOURCES</h1>
+      <p>Compilation de toutes les ressources utiles sur le matériel et la pratique de l'art</p>
+    </div>
+
+    <div class="header-actions">
+      <a class="btn secondary" href="../ressources.html">Ressources</a>
+      <a class="btn secondary" href="../../index.html">BAO</a>
+    </div>
+  </header>
+
+  <main class="home">
+
+    <section class="card">
+      <div class="lexique-top">
+        <h2>Lexique des termes artistiques</h2>
+        <a href="#debut">Retour en haut ↑</a>
+      </div>
+
+      <p class="lexique-intro">
+        Un petit dictionnaire pour comprendre les mots rencontrés en dessin,
+        peinture, couleur, papier, gravure et autres pratiques des beaux-arts.
+        Les définitions sont courtes et orientées vers le conseil en magasin.
+      </p>
+
+      <div class="lexique-search" id="debut">
+        <label for="lexiqueSearch">Rechercher un mot ou une définition</label>
+        <input
+          id="lexiqueSearch"
+          type="search"
+          placeholder="Ex. grain, liant, lavis, châssis…"
+          autocomplete="off"
+        >
+        <p class="lexique-count" id="lexiqueCount" aria-live="polite"></p>
+      </div>
+
+      <p class="lexique-empty" id="lexiqueEmpty">
+        Aucun terme ne correspond à cette recherche.
+      </p>
+    </section>
+
+    <!-- COULEUR -->
+
+    <section class="card lexique-section">
+      <h2>Couleur et vocabulaire général</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Aplat</dt>
+          <dd>Zone de couleur posée de façon uniforme, sans variation importante de ton.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Camaïeu</dt>
+          <dd>Ensemble de couleurs composé de différentes nuances d'une même couleur, ou de couleurs très proches.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Chromatique</dt>
+          <dd>Qui concerne les couleurs. Le cercle chromatique organise les couleurs et leurs relations.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Couleur complémentaire</dt>
+          <dd>Couleur opposée à une autre sur le cercle chromatique. Leur juxtaposition crée un contraste marqué.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Couleur primaire</dt>
+          <dd>Couleur de base d'un système de mélange. En peinture, les primaires dépendent du modèle et des pigments utilisés.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Couleur secondaire</dt>
+          <dd>Couleur obtenue par le mélange de deux couleurs primaires dans un système donné.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Couleur tertiaire</dt>
+          <dd>Couleur obtenue en mélangeant une couleur primaire avec une couleur secondaire voisine.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Contraste</dt>
+          <dd>Différence perceptible entre deux éléments : clair et foncé, chaud et froid, couleurs complémentaires, etc.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Dégradé</dt>
+          <dd>Passage progressif d'une couleur à une autre, ou d'une valeur claire à une valeur foncée.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Dominante</dt>
+          <dd>Couleur ou tonalité qui influence l'impression générale d'une œuvre.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Monochrome</dt>
+          <dd>Qui utilise une seule couleur, avec éventuellement plusieurs valeurs et nuances.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Nuance</dt>
+          <dd>Variation subtile d'une couleur, obtenue par mélange ou par modification de sa proportion.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Pigment</dt>
+          <dd>Fine matière colorante, généralement en poudre, qui donne sa couleur à une peinture ou à une encre.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Saturation</dt>
+          <dd>Intensité ou pureté d'une couleur. Une couleur peu saturée paraît plus grisée ou terne.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Teinte</dt>
+          <dd>Nom ou famille d'une couleur : rouge, bleu, vert, jaune, etc.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Ton</dt>
+          <dd>Caractère d'une couleur ou degré de clarté/foncé selon le contexte. Le terme peut aussi désigner une ambiance colorée.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Valeur</dt>
+          <dd>Degré de clarté ou d'obscurité d'une couleur, indépendamment de sa teinte.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- PEINTURE -->
+
+    <section class="card lexique-section">
+      <h2>Peinture, médiums et produits</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Acrylique</dt>
+          <dd>Peinture à base de résine acrylique, généralement diluable à l'eau avant séchage et devenant résistante une fois sèche.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Alla prima</dt>
+          <dd>Façon de peindre directement, généralement en une séance, sans attendre le séchage de couches précédentes.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Apprêt</dt>
+          <dd>Préparation appliquée sur un support pour le rendre adapté à la peinture et améliorer l'accroche.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Charge</dt>
+          <dd>Poudre ajoutée à une peinture ou à une préparation pour modifier son volume, sa texture, son aspect ou certaines propriétés.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Diluant</dt>
+          <dd>Liquide qui diminue la viscosité d'un produit. Il ne joue pas nécessairement le même rôle que le liant ou le médium.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Détrempe</dt>
+          <dd>Peinture dont le liant est diluable à l'eau, comme certaines peintures à la colle ou à la tempera.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Empâtement</dt>
+          <dd>Couche de peinture épaisse, déposée en relief et laissant voir la matière ou le geste.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Gesso</dt>
+          <dd>Préparation de surface, souvent blanche, utilisée pour apprêter notamment les toiles, panneaux et autres supports.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Gouache</dt>
+          <dd>Peinture à l'eau généralement opaque et mate, qui permet de travailler en aplats et en couches couvrantes.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Huile</dt>
+          <dd>Peinture dont le liant est une huile siccative. Elle sèche lentement et permet de travailler longtemps les mélanges.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Liant</dt>
+          <dd>Substance qui rassemble les pigments et les fixe au support après séchage. Il caractérise en partie le type de peinture.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Médium</dt>
+          <dd>Produit ajouté à une peinture pour modifier sa fluidité, sa transparence, son brillant, son temps de séchage ou sa texture.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Peinture extra-fine</dt>
+          <dd>Gamme destinée notamment aux artistes, avec une sélection de pigments et une concentration généralement plus élevée.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Peinture fine</dt>
+          <dd>Gamme adaptée à la pratique régulière et à l'apprentissage, avec un équilibre entre prix et qualité.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Pouvoir couvrant</dt>
+          <dd>Capacité d'une peinture à masquer la couleur ou le dessin situé en dessous.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Siccatif</dt>
+          <dd>Produit qui accélère le séchage oxydatif de certaines peintures à l'huile. À utiliser selon les indications du fabricant.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Texture</dt>
+          <dd>Aspect de la matière : lisse, granuleux, épais, fluide, sableux, etc.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Vernis</dt>
+          <dd>Couche de finition destinée notamment à protéger une œuvre et/ou à modifier son aspect (mat, satiné, brillant).</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- AQUARELLE -->
+
+    <section class="card lexique-section">
+      <h2>Aquarelle et techniques à l'eau</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Aquarelle</dt>
+          <dd>Peinture à l'eau caractérisée par sa transparence : le blanc du papier participe généralement aux lumières.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Granulation</dt>
+          <dd>Effet où certains pigments se déposent dans les creux du papier et créent un aspect légèrement granuleux.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Humide sur humide</dt>
+          <dd>Technique qui consiste à appliquer une couleur sur un papier ou une couche encore humide, pour obtenir des fusions et des contours diffus.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Humide sur sec</dt>
+          <dd>Application d'une couleur humide sur un support sec, qui donne des contours plus nets.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Lavis</dt>
+          <dd>Couche très diluée d'encre ou de peinture à l'eau, souvent transparente et étendue sur le support.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Masquage</dt>
+          <dd>Protection temporaire d'une zone pour qu'elle ne reçoive pas la couleur, par exemple avec un liquide de masquage.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Réserve</dt>
+          <dd>Partie du papier ou du support laissée vierge pour conserver sa luminosité ou sa couleur d'origine.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Rehaut</dt>
+          <dd>Petite touche claire ou lumineuse ajoutée sur une zone déjà peinte ou dessinée.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Superposition</dt>
+          <dd>Application d'une nouvelle couche sur une couche sèche pour enrichir la couleur ou préciser les formes.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- DESSIN -->
+
+    <section class="card lexique-section">
+      <h2>Dessin, encres et outils graphiques</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Conté</dt>
+          <dd>Bâtonnet ou crayon de dessin composé de pigments et de liants, disponible en différentes duretés et couleurs.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Crayon aquarellable</dt>
+          <dd>Crayon de couleur dont les pigments peuvent être activés et diffusés avec un pinceau humide.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Crayon graphite</dt>
+          <dd>Crayon à mine de graphite. Les grades H sont plus durs et plus clairs ; les grades B sont plus tendres et plus foncés.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Encre de Chine</dt>
+          <dd>Encre noire très pigmentée, utilisée au pinceau, à la plume ou au tire-ligne ; certaines formulations résistent à l'eau après séchage.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Estompe</dt>
+          <dd>Outil en papier roulé ou feutre servant à adoucir les traits et fondre les matières sèches.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Fixatif</dt>
+          <dd>Produit pulvérisé pour limiter le transfert ou l'effacement des matières sèches comme le fusain, le pastel ou certains crayons.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Fusain</dt>
+          <dd>Bâtonnet de bois carbonisé, tendre et poudreux, utilisé pour dessiner et réaliser des valeurs.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Gomme mie de pain</dt>
+          <dd>Gomme souple qui se malaxe et retire le graphite ou le fusain par tamponnement, sans frotter fortement.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Graphite</dt>
+          <dd>Minéral utilisé dans les mines de crayons, permettant des tracés du gris clair au noir.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Hachure</dt>
+          <dd>Ensemble de traits rapprochés servant à représenter les ombres, les volumes ou les textures.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Lavis</dt>
+          <dd>Technique qui consiste à étendre une encre ou une peinture très diluée pour obtenir des valeurs transparentes.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Mine</dt>
+          <dd>Partie colorante ou traçante d'un crayon, composée de graphite, de pigments ou d'autres matières.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Plume</dt>
+          <dd>Instrument métallique ou naturel permettant de tracer avec de l'encre, avec une variation possible de l'épaisseur du trait.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Sanguine</dt>
+          <dd>Matériau de dessin rouge-brun, traditionnellement à base d'oxyde de fer, utilisé en bâton ou en crayon.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Sépia</dt>
+          <dd>Teinte brun foncé et matériau de dessin associé à cette couleur.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- SUPPORTS -->
+
+    <section class="card lexique-section">
+      <h2>Papiers, toiles et supports</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Acidité / pH</dt>
+          <dd>Le niveau d'acidité d'un papier influence sa conservation. Un papier dit sans acide est conçu pour mieux résister au jaunissement et à la fragilisation.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Châssis</dt>
+          <dd>Structure en bois sur laquelle une toile est tendue. Il peut être fixe ou réglable selon les modèles.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Collé en plein</dt>
+          <dd>Feuille fixée sur toute sa surface à un support, plutôt que seulement par les bords.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Grain</dt>
+          <dd>Relief ou texture de la surface d'un papier. Il peut être lisse, fin, moyen ou marqué.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Grammage</dt>
+          <dd>Masse du papier exprimée en grammes par mètre carré (g/m²). Il donne une indication de son poids, mais pas à lui seul de sa qualité ou de son épaisseur.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Grain torchon</dt>
+          <dd>Texture très marquée d'un papier, appréciée notamment pour certains effets à l'aquarelle.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Lin</dt>
+          <dd>Fibre textile utilisée pour fabriquer des toiles de peinture, appréciée pour sa résistance et sa stabilité.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Papier coton</dt>
+          <dd>Papier fabriqué en tout ou partie à partir de fibres de coton, souvent apprécié pour sa résistance et son comportement à l'eau.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Papier vergé</dt>
+          <dd>Papier présentant de fines lignes parallèles visibles par transparence, liées à son procédé de fabrication.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Support</dt>
+          <dd>Surface sur laquelle on réalise une œuvre : papier, toile, bois, carton, métal, tissu, mur, etc.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Tension</dt>
+          <dd>État d'une toile tendue sur son châssis. Une tension régulière évite les zones molles ou déformées.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Toile universelle</dt>
+          <dd>Toile préparée pour recevoir plusieurs familles de peinture, selon les indications du fabricant.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- PINCEAUX -->
+
+    <section class="card lexique-section">
+      <h2>Pinceaux et matériel d'atelier</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Brosse</dt>
+          <dd>Pinceau généralement large ou à poils plus fermes, utilisé pour couvrir de grandes surfaces ou travailler la matière.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Éventail</dt>
+          <dd>Forme de pinceau dont les poils sont étalés en éventail, utile pour fondre, texturer ou réaliser certains effets.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Férule / virole</dt>
+          <dd>Pièce métallique qui maintient les poils ou fibres du pinceau et les relie au manche.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Manche court / long</dt>
+          <dd>Le manche court convient souvent au travail de près et à plat ; le manche long facilite le travail à distance du support, notamment sur chevalet.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Petit-gris</dt>
+          <dd>Poil naturel très souple et absorbant, utilisé notamment pour les pinceaux d'aquarelle.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Queue-de-morue</dt>
+          <dd>Pinceau large et plat, souvent utilisé pour les fonds, les aplats et les grandes surfaces.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Soie de porc</dt>
+          <dd>Fibre naturelle ferme utilisée dans les pinceaux destinés notamment aux peintures épaisses comme l'huile ou certaines acryliques.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Fibre synthétique</dt>
+          <dd>Fibre fabriquée pour imiter ou compléter les propriétés des poils naturels ; ses caractéristiques varient selon les gammes.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Couteau à peindre</dt>
+          <dd>Outil à lame souple servant à mélanger la peinture ou à la déposer sur le support.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Palette</dt>
+          <dd>Surface sur laquelle l'artiste prépare et mélange ses couleurs avant de les appliquer.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- PASTEL -->
+
+    <section class="card lexique-section">
+      <h2>Pastel et techniques sèches</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Pastel sec</dt>
+          <dd>Bâtonnet poudreux, tendre ou plus dur, qui dépose directement les pigments sur un papier adapté.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Pastel à l'huile</dt>
+          <dd>Bâtonnet contenant des pigments et un liant gras ou cireux ; il ne se comporte pas comme un pastel sec.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Pastel tendre</dt>
+          <dd>Pastel sec riche en pigments et peu lié, qui dépose facilement la couleur et se fond aisément.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Pastel dur</dt>
+          <dd>Pastel sec plus compact, adapté aux traits, détails et esquisses.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Estomper</dt>
+          <dd>Adoucir ou fondre une matière sèche en la frottant légèrement avec un outil adapté.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Fixation</dt>
+          <dd>Action de stabiliser une œuvre ou une matière poudreuse à l'aide d'un fixatif adapté.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- GRAVURE -->
+
+    <section class="card lexique-section">
+      <h2>Gravure, impression et loisirs créatifs</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Aquatinte</dt>
+          <dd>Technique de gravure en creux qui permet d'obtenir des surfaces de tons, plutôt que seulement des lignes.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Burin</dt>
+          <dd>Outil à pointe métallique utilisé pour inciser une plaque dans certaines techniques de gravure en creux.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Cyanotype</dt>
+          <dd>Procédé photographique ancien qui produit une image bleu de Prusse grâce à un support photosensible exposé aux UV puis rincé.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Eau-forte</dt>
+          <dd>Technique de gravure où une plaque métallique est mordue par un acide à travers un vernis protecteur préalablement dessiné.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Estampe</dt>
+          <dd>Image imprimée à partir d'une matrice gravée, dessinée ou préparée. Chaque tirage est une épreuve.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Linogravure</dt>
+          <dd>Technique d'impression en relief : les parties non creusées du linoléum sont encrées puis imprimées sur papier.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Matrice</dt>
+          <dd>Support préparé qui porte l'image à imprimer : plaque, bloc de bois, linoléum, écran, etc.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Monotype</dt>
+          <dd>Procédé d'impression produisant généralement une image unique à partir d'une surface encrée ou peinte.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>SolarFast</dt>
+          <dd>Gamme de colorants photosensibles utilisés pour créer des images par exposition à la lumière du soleil ou aux UV, selon les consignes du fabricant.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Sérigraphie</dt>
+          <dd>Technique d'impression utilisant un écran à travers lequel l'encre passe dans les zones non bloquées.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Taille-douce</dt>
+          <dd>Famille de procédés d'impression où l'encre est retenue dans les creux d'une matrice, notamment en métal.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Tirage</dt>
+          <dd>Exemplaire obtenu lors de l'impression d'une matrice. Le nombre de tirages peut être limité ou non.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- MODELAGE -->
+
+    <section class="card lexique-section">
+      <h2>Volume, modelage et moulage</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Barbotine</dt>
+          <dd>Mélange fluide d'argile et d'eau utilisé notamment pour assembler des pièces en céramique ou pour couler dans un moule.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Ébauchoir</dt>
+          <dd>Outil de modelage servant à façonner, lisser, creuser ou détailler une matière comme l'argile.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Engobe</dt>
+          <dd>Couche d'argile liquide colorée ou non, appliquée sur une pièce céramique pour modifier sa surface.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Modelage</dt>
+          <dd>Action de donner une forme à une matière malléable, en ajoutant ou retirant de la matière.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Moulage</dt>
+          <dd>Procédé consistant à reproduire une forme en coulant ou pressant une matière dans un moule.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Patine</dt>
+          <dd>Traitement de surface qui modifie l'aspect ou la couleur d'un objet, pour le vieillir, le nuancer ou le protéger selon le produit.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Terre chamottée</dt>
+          <dd>Argile contenant des grains d'argile cuite broyée, qui lui donnent une texture et limitent certains retraits au séchage.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- FINITION -->
+
+    <section class="card lexique-section">
+      <h2>Collage, finition et présentation</h2>
+
+      <dl class="lexique-list">
+        <div class="lexique-entry">
+          <dt>Adhésif neutre</dt>
+          <dd>Adhésif formulé pour limiter les risques d'altération liés à l'acidité, notamment dans les travaux de conservation et d'encadrement.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Carton plume</dt>
+          <dd>Panneau léger composé d'une âme en mousse prise entre deux feuilles de carton, utilisé pour le montage et la présentation.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Colle vinylique</dt>
+          <dd>Colle à base de polymère vinylique, couramment utilisée pour le papier, le carton, le bois et certains travaux créatifs.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Marouflage</dt>
+          <dd>Action de coller une feuille, une toile ou un papier sur un support rigide ou un autre support.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Passe-partout</dt>
+          <dd>Carton découpé avec une fenêtre, placé autour d'une œuvre dans un cadre pour la mettre en valeur et l'éloigner du vitrage.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>pH neutre</dt>
+          <dd>Se dit d'un matériau dont le pH est proche de 7. Pour la conservation, on recherche souvent des matériaux sans acide ou à réserve alcaline selon l'œuvre.</dd>
+        </div>
+
+        <div class="lexique-entry">
+          <dt>Vitrage acrylique</dt>
+          <dd>Plaque transparente en matière plastique, plus légère et moins cassante que le verre, utilisée pour protéger un encadrement.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <p class="small">
+        Ce lexique est un aide-mémoire pratique : les propriétés exactes d'un produit
+        peuvent varier selon sa marque et sa formulation. Pour un conseil précis,
+        toujours vérifier l'étiquette et la fiche du fabricant. Il pourra être complété
+        au fil des questions rencontrées en magasin.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    const searchInput = document.getElementById("lexiqueSearch");
+    const sections = [...document.querySelectorAll(".lexique-section")];
+    const entries = [...document.querySelectorAll(".lexique-entry")];
+    const count = document.getElementById("lexiqueCount");
+    const empty = document.getElementById("lexiqueEmpty");
+
+    function normalize(value) {
+      return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function filterLexique() {
+      const query = normalize(searchInput.value);
+      let visible = 0;
+
+      entries.forEach(entry => {
+        const match = normalize(entry.textContent).includes(query);
+        entry.hidden = !match;
+
+        if (match) visible++;
+      });
+
+      sections.forEach(section => {
+        section.hidden = !section.querySelector(".lexique-entry:not([hidden])");
+      });
+
+      count.textContent = query
+        ? visible + " terme(s) trouvé(s)"
+        : entries.length + " termes répertoriés";
+
+      empty.style.display = visible ? "none" : "block";
+    }
+
+    searchInput.addEventListener("input", filterLexique);
+    filterLexique();
+  </script>
+
+</body>
+</html>
