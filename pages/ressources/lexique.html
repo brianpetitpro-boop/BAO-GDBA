@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -9,26 +10,23 @@
   <link rel="icon" href="../../ressources/logo-palette.png">
 
   <style>
-    .lexique-intro {
-      color: var(--couleur-texte-secondaire);
-    }
+    .lexique-intro { color: var(--couleur-texte-secondaire); }
 
     .lexique-search {
       position: sticky;
       top: 76px;
       z-index: 5;
       padding: 12px;
-      background: var(--couleur-carte);
-      border: 1px solid var(--couleur-bordure);
+      background: var(--couleur-carte, #f8f6f1);
+      border: 1px solid var(--couleur-bordure, #dedad2);
       border-radius: 5px;
     }
 
-    .lexique-search label {
-      margin-top: 0;
-    }
+    .lexique-search label { margin-top: 0; }
 
     .lexique-search input {
       background: #fffdf8;
+      width: 100%;
     }
 
     .lexique-count {
@@ -37,39 +35,33 @@
       font-size: 12px;
     }
 
-    .lexique-section {
-      margin: 16px 0;
-    }
+    .lexique-section { margin: 16px 0; }
 
     .lexique-section h2 {
       margin-bottom: 10px;
       padding-bottom: 7px;
-      border-bottom: 1px solid var(--couleur-bordure);
-    }
-
-    .lexique-list {
-      margin: 0;
+      border-bottom: 1px solid var(--couleur-bordure, #dedad2);
     }
 
     .lexique-entry {
       display: grid;
-      grid-template-columns: minmax(125px, .28fr) 1fr;
-      gap: 12px;
-      padding: 10px 0;
+      grid-template-columns: minmax(150px, .30fr) 1fr;
+      gap: 14px;
+      padding: 11px 0;
       border-bottom: 1px solid #dedad2;
     }
 
-    .lexique-entry:last-child {
-      border-bottom: 0;
-    }
+    .lexique-entry:last-child { border-bottom: 0; }
 
     .lexique-entry dt {
       font-weight: 700;
+      color: var(--couleur-texte, #333);
     }
 
     .lexique-entry dd {
       margin: 0;
       color: #514d46;
+      line-height: 1.55;
     }
 
     .lexique-empty {
@@ -92,14 +84,23 @@
       font-size: 12px;
     }
 
+    .lexique-results-title {
+      margin: 12px 0 4px;
+      font-size: 13px;
+      color: var(--couleur-texte-secondaire);
+    }
+
+    /* Le masquage doit primer sur les règles d'affichage des cartes. */
+    [hidden] {
+      display: none !important;
+    }
+
     @media (max-width: 600px) {
-      .lexique-search {
-        top: 62px;
-      }
+      .lexique-search { top: 62px; }
 
       .lexique-entry {
         grid-template-columns: 1fr;
-        gap: 2px;
+        gap: 3px;
         padding: 11px 0;
       }
     }
@@ -108,744 +109,1067 @@
 
 <body>
 
-  <header>
-    <div>
-      <h1>RESSOURCES</h1>
-      <p>Compilation de toutes les ressources utiles sur le matériel et la pratique de l'art</p>
+<header>
+  <div>
+    <h1>RESSOURCES</h1>
+    <p>Compilation de toutes les ressources utiles sur le matériel et la pratique de l'art</p>
+  </div>
+
+  <div class="header-actions">
+    <a class="btn secondary" href="../ressources.html">Ressources</a>
+    <a class="btn secondary" href="../../index.html">BAO</a>
+  </div>
+</header>
+
+<main class="home">
+
+  <section class="card">
+    <div class="lexique-top">
+      <h2>Lexique des termes artistiques</h2>
+      <a href="#debut">Retour en haut ↑</a>
     </div>
 
-    <div class="header-actions">
-      <a class="btn secondary" href="../ressources.html">Ressources</a>
-      <a class="btn secondary" href="../../index.html">BAO</a>
+    <p class="lexique-intro">
+      Un dictionnaire pratique du matériel, des techniques et du vocabulaire
+      des beaux-arts. Il permet de comprendre les termes employés par les
+      fabricants, les artistes et les vendeurs, et d'expliquer les différences
+      entre les produits pour mieux conseiller les clients.
+    </p>
+
+    <div class="lexique-search" id="debut">
+      <label for="lexiqueSearch">Rechercher un terme ou une définition</label>
+      <input
+        id="lexiqueSearch"
+        type="search"
+        placeholder="Ex. grain, liant, châssis, résine, pointe..."
+        autocomplete="off"
+      >
+      <p class="lexique-count" id="lexiqueCount" aria-live="polite"></p>
     </div>
-  </header>
-
-  <main class="home">
-
-    <section class="card">
-      <div class="lexique-top">
-        <h2>Lexique des termes artistiques</h2>
-        <a href="#debut">Retour en haut ↑</a>
-      </div>
-
-      <p class="lexique-intro">
-        Un petit dictionnaire pour comprendre les mots rencontrés en dessin,
-        peinture, couleur, papier, gravure et autres pratiques des beaux-arts.
-        Les définitions sont courtes et orientées vers le conseil en magasin.
-      </p>
-
-      <div class="lexique-search" id="debut">
-        <label for="lexiqueSearch">Rechercher un mot ou une définition</label>
-        <input
-          id="lexiqueSearch"
-          type="search"
-          placeholder="Ex. grain, liant, lavis, châssis…"
-          autocomplete="off"
-        >
-        <p class="lexique-count" id="lexiqueCount" aria-live="polite"></p>
-      </div>
-
-      <p class="lexique-empty" id="lexiqueEmpty">
-        Aucun terme ne correspond à cette recherche.
-      </p>
-    </section>
-
-    <!-- COULEUR -->
-
-    <section class="card lexique-section">
-      <h2>Couleur et vocabulaire général</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Aplat</dt>
-          <dd>Zone de couleur posée de façon uniforme, sans variation importante de ton.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Camaïeu</dt>
-          <dd>Ensemble de couleurs composé de différentes nuances d'une même couleur, ou de couleurs très proches.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Chromatique</dt>
-          <dd>Qui concerne les couleurs. Le cercle chromatique organise les couleurs et leurs relations.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Couleur complémentaire</dt>
-          <dd>Couleur opposée à une autre sur le cercle chromatique. Leur juxtaposition crée un contraste marqué.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Couleur primaire</dt>
-          <dd>Couleur de base d'un système de mélange. En peinture, les primaires dépendent du modèle et des pigments utilisés.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Couleur secondaire</dt>
-          <dd>Couleur obtenue par le mélange de deux couleurs primaires dans un système donné.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Couleur tertiaire</dt>
-          <dd>Couleur obtenue en mélangeant une couleur primaire avec une couleur secondaire voisine.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Contraste</dt>
-          <dd>Différence perceptible entre deux éléments : clair et foncé, chaud et froid, couleurs complémentaires, etc.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Dégradé</dt>
-          <dd>Passage progressif d'une couleur à une autre, ou d'une valeur claire à une valeur foncée.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Dominante</dt>
-          <dd>Couleur ou tonalité qui influence l'impression générale d'une œuvre.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Monochrome</dt>
-          <dd>Qui utilise une seule couleur, avec éventuellement plusieurs valeurs et nuances.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Nuance</dt>
-          <dd>Variation subtile d'une couleur, obtenue par mélange ou par modification de sa proportion.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Pigment</dt>
-          <dd>Fine matière colorante, généralement en poudre, qui donne sa couleur à une peinture ou à une encre.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Saturation</dt>
-          <dd>Intensité ou pureté d'une couleur. Une couleur peu saturée paraît plus grisée ou terne.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Teinte</dt>
-          <dd>Nom ou famille d'une couleur : rouge, bleu, vert, jaune, etc.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Ton</dt>
-          <dd>Caractère d'une couleur ou degré de clarté/foncé selon le contexte. Le terme peut aussi désigner une ambiance colorée.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Valeur</dt>
-          <dd>Degré de clarté ou d'obscurité d'une couleur, indépendamment de sa teinte.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- PEINTURE -->
-
-    <section class="card lexique-section">
-      <h2>Peinture, médiums et produits</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Acrylique</dt>
-          <dd>Peinture à base de résine acrylique, généralement diluable à l'eau avant séchage et devenant résistante une fois sèche.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Alla prima</dt>
-          <dd>Façon de peindre directement, généralement en une séance, sans attendre le séchage de couches précédentes.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Apprêt</dt>
-          <dd>Préparation appliquée sur un support pour le rendre adapté à la peinture et améliorer l'accroche.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Charge</dt>
-          <dd>Poudre ajoutée à une peinture ou à une préparation pour modifier son volume, sa texture, son aspect ou certaines propriétés.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Diluant</dt>
-          <dd>Liquide qui diminue la viscosité d'un produit. Il ne joue pas nécessairement le même rôle que le liant ou le médium.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Détrempe</dt>
-          <dd>Peinture dont le liant est diluable à l'eau, comme certaines peintures à la colle ou à la tempera.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Empâtement</dt>
-          <dd>Couche de peinture épaisse, déposée en relief et laissant voir la matière ou le geste.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Gesso</dt>
-          <dd>Préparation de surface, souvent blanche, utilisée pour apprêter notamment les toiles, panneaux et autres supports.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Gouache</dt>
-          <dd>Peinture à l'eau généralement opaque et mate, qui permet de travailler en aplats et en couches couvrantes.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Huile</dt>
-          <dd>Peinture dont le liant est une huile siccative. Elle sèche lentement et permet de travailler longtemps les mélanges.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Liant</dt>
-          <dd>Substance qui rassemble les pigments et les fixe au support après séchage. Il caractérise en partie le type de peinture.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Médium</dt>
-          <dd>Produit ajouté à une peinture pour modifier sa fluidité, sa transparence, son brillant, son temps de séchage ou sa texture.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Peinture extra-fine</dt>
-          <dd>Gamme destinée notamment aux artistes, avec une sélection de pigments et une concentration généralement plus élevée.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Peinture fine</dt>
-          <dd>Gamme adaptée à la pratique régulière et à l'apprentissage, avec un équilibre entre prix et qualité.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Pouvoir couvrant</dt>
-          <dd>Capacité d'une peinture à masquer la couleur ou le dessin situé en dessous.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Siccatif</dt>
-          <dd>Produit qui accélère le séchage oxydatif de certaines peintures à l'huile. À utiliser selon les indications du fabricant.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Texture</dt>
-          <dd>Aspect de la matière : lisse, granuleux, épais, fluide, sableux, etc.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Vernis</dt>
-          <dd>Couche de finition destinée notamment à protéger une œuvre et/ou à modifier son aspect (mat, satiné, brillant).</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- AQUARELLE -->
-
-    <section class="card lexique-section">
-      <h2>Aquarelle et techniques à l'eau</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Aquarelle</dt>
-          <dd>Peinture à l'eau caractérisée par sa transparence : le blanc du papier participe généralement aux lumières.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Granulation</dt>
-          <dd>Effet où certains pigments se déposent dans les creux du papier et créent un aspect légèrement granuleux.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Humide sur humide</dt>
-          <dd>Technique qui consiste à appliquer une couleur sur un papier ou une couche encore humide, pour obtenir des fusions et des contours diffus.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Humide sur sec</dt>
-          <dd>Application d'une couleur humide sur un support sec, qui donne des contours plus nets.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Lavis</dt>
-          <dd>Couche très diluée d'encre ou de peinture à l'eau, souvent transparente et étendue sur le support.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Masquage</dt>
-          <dd>Protection temporaire d'une zone pour qu'elle ne reçoive pas la couleur, par exemple avec un liquide de masquage.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Réserve</dt>
-          <dd>Partie du papier ou du support laissée vierge pour conserver sa luminosité ou sa couleur d'origine.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Rehaut</dt>
-          <dd>Petite touche claire ou lumineuse ajoutée sur une zone déjà peinte ou dessinée.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Superposition</dt>
-          <dd>Application d'une nouvelle couche sur une couche sèche pour enrichir la couleur ou préciser les formes.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- DESSIN -->
-
-    <section class="card lexique-section">
-      <h2>Dessin, encres et outils graphiques</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Conté</dt>
-          <dd>Bâtonnet ou crayon de dessin composé de pigments et de liants, disponible en différentes duretés et couleurs.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Crayon aquarellable</dt>
-          <dd>Crayon de couleur dont les pigments peuvent être activés et diffusés avec un pinceau humide.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Crayon graphite</dt>
-          <dd>Crayon à mine de graphite. Les grades H sont plus durs et plus clairs ; les grades B sont plus tendres et plus foncés.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Encre de Chine</dt>
-          <dd>Encre noire très pigmentée, utilisée au pinceau, à la plume ou au tire-ligne ; certaines formulations résistent à l'eau après séchage.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Estompe</dt>
-          <dd>Outil en papier roulé ou feutre servant à adoucir les traits et fondre les matières sèches.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Fixatif</dt>
-          <dd>Produit pulvérisé pour limiter le transfert ou l'effacement des matières sèches comme le fusain, le pastel ou certains crayons.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Fusain</dt>
-          <dd>Bâtonnet de bois carbonisé, tendre et poudreux, utilisé pour dessiner et réaliser des valeurs.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Gomme mie de pain</dt>
-          <dd>Gomme souple qui se malaxe et retire le graphite ou le fusain par tamponnement, sans frotter fortement.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Graphite</dt>
-          <dd>Minéral utilisé dans les mines de crayons, permettant des tracés du gris clair au noir.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Hachure</dt>
-          <dd>Ensemble de traits rapprochés servant à représenter les ombres, les volumes ou les textures.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Lavis</dt>
-          <dd>Technique qui consiste à étendre une encre ou une peinture très diluée pour obtenir des valeurs transparentes.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Mine</dt>
-          <dd>Partie colorante ou traçante d'un crayon, composée de graphite, de pigments ou d'autres matières.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Plume</dt>
-          <dd>Instrument métallique ou naturel permettant de tracer avec de l'encre, avec une variation possible de l'épaisseur du trait.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Sanguine</dt>
-          <dd>Matériau de dessin rouge-brun, traditionnellement à base d'oxyde de fer, utilisé en bâton ou en crayon.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Sépia</dt>
-          <dd>Teinte brun foncé et matériau de dessin associé à cette couleur.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- SUPPORTS -->
-
-    <section class="card lexique-section">
-      <h2>Papiers, toiles et supports</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Acidité / pH</dt>
-          <dd>Le niveau d'acidité d'un papier influence sa conservation. Un papier dit sans acide est conçu pour mieux résister au jaunissement et à la fragilisation.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Châssis</dt>
-          <dd>Structure en bois sur laquelle une toile est tendue. Il peut être fixe ou réglable selon les modèles.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Collé en plein</dt>
-          <dd>Feuille fixée sur toute sa surface à un support, plutôt que seulement par les bords.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Grain</dt>
-          <dd>Relief ou texture de la surface d'un papier. Il peut être lisse, fin, moyen ou marqué.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Grammage</dt>
-          <dd>Masse du papier exprimée en grammes par mètre carré (g/m²). Il donne une indication de son poids, mais pas à lui seul de sa qualité ou de son épaisseur.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Grain torchon</dt>
-          <dd>Texture très marquée d'un papier, appréciée notamment pour certains effets à l'aquarelle.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Lin</dt>
-          <dd>Fibre textile utilisée pour fabriquer des toiles de peinture, appréciée pour sa résistance et sa stabilité.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Papier coton</dt>
-          <dd>Papier fabriqué en tout ou partie à partir de fibres de coton, souvent apprécié pour sa résistance et son comportement à l'eau.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Papier vergé</dt>
-          <dd>Papier présentant de fines lignes parallèles visibles par transparence, liées à son procédé de fabrication.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Support</dt>
-          <dd>Surface sur laquelle on réalise une œuvre : papier, toile, bois, carton, métal, tissu, mur, etc.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Tension</dt>
-          <dd>État d'une toile tendue sur son châssis. Une tension régulière évite les zones molles ou déformées.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Toile universelle</dt>
-          <dd>Toile préparée pour recevoir plusieurs familles de peinture, selon les indications du fabricant.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- PINCEAUX -->
-
-    <section class="card lexique-section">
-      <h2>Pinceaux et matériel d'atelier</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Brosse</dt>
-          <dd>Pinceau généralement large ou à poils plus fermes, utilisé pour couvrir de grandes surfaces ou travailler la matière.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Éventail</dt>
-          <dd>Forme de pinceau dont les poils sont étalés en éventail, utile pour fondre, texturer ou réaliser certains effets.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Férule / virole</dt>
-          <dd>Pièce métallique qui maintient les poils ou fibres du pinceau et les relie au manche.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Manche court / long</dt>
-          <dd>Le manche court convient souvent au travail de près et à plat ; le manche long facilite le travail à distance du support, notamment sur chevalet.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Petit-gris</dt>
-          <dd>Poil naturel très souple et absorbant, utilisé notamment pour les pinceaux d'aquarelle.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Queue-de-morue</dt>
-          <dd>Pinceau large et plat, souvent utilisé pour les fonds, les aplats et les grandes surfaces.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Soie de porc</dt>
-          <dd>Fibre naturelle ferme utilisée dans les pinceaux destinés notamment aux peintures épaisses comme l'huile ou certaines acryliques.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Fibre synthétique</dt>
-          <dd>Fibre fabriquée pour imiter ou compléter les propriétés des poils naturels ; ses caractéristiques varient selon les gammes.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Couteau à peindre</dt>
-          <dd>Outil à lame souple servant à mélanger la peinture ou à la déposer sur le support.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Palette</dt>
-          <dd>Surface sur laquelle l'artiste prépare et mélange ses couleurs avant de les appliquer.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- PASTEL -->
-
-    <section class="card lexique-section">
-      <h2>Pastel et techniques sèches</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Pastel sec</dt>
-          <dd>Bâtonnet poudreux, tendre ou plus dur, qui dépose directement les pigments sur un papier adapté.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Pastel à l'huile</dt>
-          <dd>Bâtonnet contenant des pigments et un liant gras ou cireux ; il ne se comporte pas comme un pastel sec.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Pastel tendre</dt>
-          <dd>Pastel sec riche en pigments et peu lié, qui dépose facilement la couleur et se fond aisément.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Pastel dur</dt>
-          <dd>Pastel sec plus compact, adapté aux traits, détails et esquisses.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Estomper</dt>
-          <dd>Adoucir ou fondre une matière sèche en la frottant légèrement avec un outil adapté.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Fixation</dt>
-          <dd>Action de stabiliser une œuvre ou une matière poudreuse à l'aide d'un fixatif adapté.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- GRAVURE -->
-
-    <section class="card lexique-section">
-      <h2>Gravure, impression et loisirs créatifs</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Aquatinte</dt>
-          <dd>Technique de gravure en creux qui permet d'obtenir des surfaces de tons, plutôt que seulement des lignes.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Burin</dt>
-          <dd>Outil à pointe métallique utilisé pour inciser une plaque dans certaines techniques de gravure en creux.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Cyanotype</dt>
-          <dd>Procédé photographique ancien qui produit une image bleu de Prusse grâce à un support photosensible exposé aux UV puis rincé.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Eau-forte</dt>
-          <dd>Technique de gravure où une plaque métallique est mordue par un acide à travers un vernis protecteur préalablement dessiné.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Estampe</dt>
-          <dd>Image imprimée à partir d'une matrice gravée, dessinée ou préparée. Chaque tirage est une épreuve.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Linogravure</dt>
-          <dd>Technique d'impression en relief : les parties non creusées du linoléum sont encrées puis imprimées sur papier.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Matrice</dt>
-          <dd>Support préparé qui porte l'image à imprimer : plaque, bloc de bois, linoléum, écran, etc.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Monotype</dt>
-          <dd>Procédé d'impression produisant généralement une image unique à partir d'une surface encrée ou peinte.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>SolarFast</dt>
-          <dd>Gamme de colorants photosensibles utilisés pour créer des images par exposition à la lumière du soleil ou aux UV, selon les consignes du fabricant.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Sérigraphie</dt>
-          <dd>Technique d'impression utilisant un écran à travers lequel l'encre passe dans les zones non bloquées.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Taille-douce</dt>
-          <dd>Famille de procédés d'impression où l'encre est retenue dans les creux d'une matrice, notamment en métal.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Tirage</dt>
-          <dd>Exemplaire obtenu lors de l'impression d'une matrice. Le nombre de tirages peut être limité ou non.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- MODELAGE -->
-
-    <section class="card lexique-section">
-      <h2>Volume, modelage et moulage</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Barbotine</dt>
-          <dd>Mélange fluide d'argile et d'eau utilisé notamment pour assembler des pièces en céramique ou pour couler dans un moule.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Ébauchoir</dt>
-          <dd>Outil de modelage servant à façonner, lisser, creuser ou détailler une matière comme l'argile.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Engobe</dt>
-          <dd>Couche d'argile liquide colorée ou non, appliquée sur une pièce céramique pour modifier sa surface.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Modelage</dt>
-          <dd>Action de donner une forme à une matière malléable, en ajoutant ou retirant de la matière.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Moulage</dt>
-          <dd>Procédé consistant à reproduire une forme en coulant ou pressant une matière dans un moule.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Patine</dt>
-          <dd>Traitement de surface qui modifie l'aspect ou la couleur d'un objet, pour le vieillir, le nuancer ou le protéger selon le produit.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Terre chamottée</dt>
-          <dd>Argile contenant des grains d'argile cuite broyée, qui lui donnent une texture et limitent certains retraits au séchage.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- FINITION -->
-
-    <section class="card lexique-section">
-      <h2>Collage, finition et présentation</h2>
-
-      <dl class="lexique-list">
-        <div class="lexique-entry">
-          <dt>Adhésif neutre</dt>
-          <dd>Adhésif formulé pour limiter les risques d'altération liés à l'acidité, notamment dans les travaux de conservation et d'encadrement.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Carton plume</dt>
-          <dd>Panneau léger composé d'une âme en mousse prise entre deux feuilles de carton, utilisé pour le montage et la présentation.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Colle vinylique</dt>
-          <dd>Colle à base de polymère vinylique, couramment utilisée pour le papier, le carton, le bois et certains travaux créatifs.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Marouflage</dt>
-          <dd>Action de coller une feuille, une toile ou un papier sur un support rigide ou un autre support.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Passe-partout</dt>
-          <dd>Carton découpé avec une fenêtre, placé autour d'une œuvre dans un cadre pour la mettre en valeur et l'éloigner du vitrage.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>pH neutre</dt>
-          <dd>Se dit d'un matériau dont le pH est proche de 7. Pour la conservation, on recherche souvent des matériaux sans acide ou à réserve alcaline selon l'œuvre.</dd>
-        </div>
-
-        <div class="lexique-entry">
-          <dt>Vitrage acrylique</dt>
-          <dd>Plaque transparente en matière plastique, plus légère et moins cassante que le verre, utilisée pour protéger un encadrement.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="card">
-      <p class="small">
-        Ce lexique est un aide-mémoire pratique : les propriétés exactes d'un produit
-        peuvent varier selon sa marque et sa formulation. Pour un conseil précis,
-        toujours vérifier l'étiquette et la fiche du fabricant. Il pourra être complété
-        au fil des questions rencontrées en magasin.
-      </p>
-    </section>
-
-  </main>
-
-  <script>
-    const searchInput = document.getElementById("lexiqueSearch");
-    const sections = [...document.querySelectorAll(".lexique-section")];
-    const entries = [...document.querySelectorAll(".lexique-entry")];
-    const count = document.getElementById("lexiqueCount");
-    const empty = document.getElementById("lexiqueEmpty");
-
-    function normalize(value) {
-      return value
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
-    }
-
-    function filterLexique() {
-      const query = normalize(searchInput.value);
-      let visible = 0;
-
-      entries.forEach(entry => {
-        const match = normalize(entry.textContent).includes(query);
-        entry.hidden = !match;
-
-        if (match) visible++;
-      });
-
-      sections.forEach(section => {
-        section.hidden = !section.querySelector(".lexique-entry:not([hidden])");
-      });
-
-      count.textContent = query
-        ? visible + " terme(s) trouvé(s)"
-        : entries.length + " termes répertoriés";
-
-      empty.style.display = visible ? "none" : "block";
-    }
-
-    searchInput.addEventListener("input", filterLexique);
-    filterLexique();
-  </script>
+
+    <p class="lexique-results-title" id="lexiqueResultsTitle"></p>
+
+    <p class="lexique-empty" id="lexiqueEmpty">
+      Aucun terme ne correspond à cette recherche.
+      Essayez un autre mot ou une formulation plus courte.
+    </p>
+  </section>
+
+  <div id="lexiqueContent"></div>
+
+  <section class="card">
+    <p class="small">
+      Ce lexique est un outil d'aide au conseil et un aide-mémoire.
+      Les caractéristiques exactes des produits peuvent varier selon les
+      marques, les gammes et les formulations. Pour les produits techniques
+      comme les résines, solvants, médiums et fixatifs, toujours vérifier
+      les indications, les précautions d'emploi et les fiches du fabricant.
+    </p>
+  </section>
+
+</main>
+
+<script>
+/*
+  LEXIQUE ARTISTIQUE
+  Chaque entrée comprend :
+  - le terme recherché ;
+  - une définition pratique ;
+  - des précisions utiles pour le conseil en magasin.
+
+  La recherche porte sur le terme ET sa définition.
+  Elle ignore les accents et les majuscules.
+*/
+
+const lexique = {
+
+  "Couleur et vocabulaire général": [
+
+    ["Aplat", "Zone de couleur appliquée de manière relativement uniforme, sans variation importante de ton ou de matière. Un aplat peut être opaque ou transparent selon la peinture utilisée."],
+
+    ["Camaïeu", "Ensemble de couleurs composé de différentes nuances d'une même couleur, ou de couleurs très proches. Un camaïeu de bleus peut par exemple associer un bleu clair, un bleu moyen et un bleu foncé."],
+
+    ["Chromatique", "Terme qui désigne ce qui concerne les couleurs. Le cercle chromatique représente les relations entre les couleurs et permet de comprendre les mélanges et les contrastes."],
+
+    ["Couleur complémentaire", "Couleur située à l'opposé d'une autre sur le cercle chromatique. Les couleurs complémentaires créent un contraste fort lorsqu'elles sont placées côte à côte et peuvent se neutraliser lorsqu'elles sont mélangées."],
+
+    ["Couleur primaire", "Couleur considérée comme fondamentale dans un système de mélange. En peinture, les primaires dépendent du modèle utilisé et des pigments disponibles. Le rouge, le jaune et le bleu sont les primaires traditionnelles, tandis que le cyan, le magenta et le jaune constituent un autre modèle."],
+
+    ["Couleur secondaire", "Couleur obtenue par le mélange de deux couleurs primaires dans un système donné. Dans le modèle traditionnel, le mélange du jaune et du bleu donne un vert."],
+
+    ["Couleur tertiaire", "Couleur obtenue en mélangeant une couleur primaire avec une couleur secondaire voisine sur le cercle chromatique. Elle permet d'obtenir des nuances intermédiaires."],
+
+    ["Contraste", "Différence perceptible entre deux éléments visuels. Il peut s'agir d'un contraste clair-foncé, chaud-froid, complémentaire, de saturation ou de quantité de couleur."],
+
+    ["Dégradé", "Passage progressif d'une couleur à une autre, ou d'une valeur claire à une valeur foncée. Il peut être réalisé par mélange, superposition ou dilution."],
+
+    ["Dominante", "Couleur ou tonalité qui influence l'impression générale d'une œuvre. Une peinture peut présenter une dominante chaude, froide, bleue, rouge ou verdâtre."],
+
+    ["Monochrome", "Œuvre réalisée avec une seule couleur, éventuellement déclinée en plusieurs valeurs, intensités et nuances."],
+
+    ["Nuance", "Variation subtile d'une couleur. Une nuance peut être obtenue en ajoutant une autre couleur, du blanc, du noir ou une couleur complémentaire."],
+
+    ["Pigment", "Matière colorante généralement sous forme de poudre, qui donne sa couleur à une peinture ou une encre. Les pigments peuvent être d'origine minérale, organique, naturelle ou synthétique."],
+
+    ["Pigment organique", "Pigment constitué de composés carbonés. Il peut offrir des couleurs très vives et transparentes, mais ses propriétés de résistance à la lumière dépendent de sa composition."],
+
+    ["Pigment minéral", "Pigment issu de matières minérales naturelles ou synthétiques. Certains pigments minéraux sont particulièrement stables et couvrants."],
+
+    ["Saturation", "Intensité ou pureté d'une couleur. Une couleur très saturée paraît vive et intense ; une couleur peu saturée paraît plus grisée ou neutre."],
+
+    ["Teinte", "Nom ou famille d'une couleur : rouge, bleu, vert, jaune, violet, etc. La teinte permet de distinguer les couleurs entre elles."],
+
+    ["Ton", "Terme qui peut désigner le caractère général d'une couleur ou son degré de clarté et d'obscurité. On parle également de tonalité chaude, froide, claire ou sombre."],
+
+    ["Valeur", "Degré de clarté ou d'obscurité d'une couleur, indépendamment de sa teinte. Deux couleurs différentes peuvent avoir une valeur similaire."],
+
+    ["Couleur chaude", "Couleur qui évoque généralement la chaleur, comme les rouges, les orangés et certains jaunes. La perception dépend aussi des couleurs qui l'entourent."],
+
+    ["Couleur froide", "Couleur qui évoque généralement la fraîcheur, comme les bleus, certains verts et certains violets."],
+
+    ["Désaturation", "Diminution de l'intensité d'une couleur. Elle peut être obtenue en ajoutant une couleur complémentaire ou une couleur neutre."],
+
+    ["Gris coloré", "Gris qui contient une légère dominante colorée, par exemple un gris bleuté, verdâtre ou violacé."],
+
+    ["Opacité", "Capacité d'une peinture à masquer le support ou les couches situées en dessous. Une peinture opaque laisse moins apparaître ce qui se trouve dessous."],
+
+    ["Transparence", "Capacité d'une peinture à laisser voir le support ou les couches précédentes à travers elle."],
+
+    ["Pouvoir colorant", "Capacité d'un pigment à modifier fortement la couleur d'un mélange, même lorsqu'il est utilisé en petite quantité."],
+
+    ["Pouvoir couvrant", "Capacité d'une peinture à masquer la couleur ou le dessin situé en dessous. Il dépend notamment du pigment, de sa concentration et de l'épaisseur appliquée."]
+  ],
+
+  "Peinture : bases et vocabulaire": [
+
+    ["Acrylique", "Peinture dont le liant est une résine acrylique. Elle se dilue généralement à l'eau avant séchage, sèche assez rapidement et forme ensuite un film résistant à l'eau."],
+
+    ["Alla prima", "Technique de peinture directe réalisée généralement en une séance, sans attendre le séchage des couches précédentes. Elle est souvent utilisée en peinture à l'huile, mais peut s'appliquer à d'autres médiums."],
+
+    ["Apprêt", "Préparation appliquée sur un support pour le rendre adapté à la peinture. Il améliore l'accroche, régularise l'absorption et peut modifier la texture de la surface."],
+
+    ["Charge", "Poudre ajoutée à une peinture ou à une préparation pour modifier son volume, sa texture, son aspect ou certaines propriétés physiques."],
+
+    ["Diluant", "Liquide qui diminue la viscosité d'un produit. Le diluant facilite l'application, mais ne joue pas nécessairement le même rôle que le liant ou le médium."],
+
+    ["Détrempe", "Famille de peintures utilisant un liant diluable à l'eau. Le terme peut désigner différentes formulations traditionnelles, notamment à base de colle ou d'émulsion."],
+
+    ["Empâtement", "Couche de peinture épaisse déposée en relief. L'empâtement permet de conserver les traces du pinceau, du couteau ou de l'outil utilisé."],
+
+    ["Gesso", "Préparation de surface utilisée pour apprêter notamment les toiles, panneaux et supports rigides. Le gesso acrylique est courant et permet d'obtenir une surface adaptée à plusieurs techniques."],
+
+    ["Gouache", "Peinture à l'eau généralement opaque et mate. Elle permet de travailler en aplats couvrants, en superpositions et en mélanges. La gouache traditionnelle peut être réactivée à l'eau après séchage."],
+
+    ["Huile", "Peinture dont le liant est une huile siccative. Elle sèche lentement par oxydation, ce qui permet de travailler longtemps les mélanges et les transitions."],
+
+    ["Liant", "Substance qui rassemble les pigments et les fixe au support après séchage. Le type de liant participe à définir la famille de peinture : acrylique, huile, aquarelle, gouache, etc."],
+
+    ["Médium", "Produit ajouté à une peinture pour modifier sa fluidité, sa transparence, son brillant, son temps de séchage ou sa texture. Chaque médium possède des propriétés spécifiques."],
+
+    ["Peinture extra-fine", "Gamme destinée notamment aux artistes professionnels ou confirmés. Elle utilise généralement une sélection exigeante de pigments et une concentration pigmentaire importante."],
+
+    ["Peinture fine", "Gamme destinée à la pratique régulière, à l'apprentissage et aux travaux artistiques courants. Elle offre généralement un équilibre entre qualité et prix."],
+
+    ["Siccatif", "Produit qui accélère le séchage oxydatif de certaines peintures à l'huile. Son utilisation doit respecter les dosages et les recommandations du fabricant."],
+
+    ["Texture", "Aspect physique d'une peinture ou d'une surface : lisse, granuleux, épais, fluide, sableux, mat ou brillant."],
+
+    ["Vernis", "Couche de finition destinée à protéger une œuvre et/ou à modifier son aspect. Il existe des vernis mats, satinés et brillants, adaptés à différents médiums."],
+
+    ["Film de peinture", "Couche de matière qui reste sur le support après application et séchage. Sa résistance dépend du liant, de la préparation et des conditions d'application."],
+
+    ["Couvrance", "Capacité d'une peinture à recouvrir visuellement le support. Une peinture très couvrante masque davantage les couches précédentes."],
+
+    ["Séchage", "Processus par lequel une peinture devient suffisamment stable pour être manipulée ou recouverte. Selon le produit, il peut résulter d'une évaporation, d'une oxydation ou d'une réaction chimique."],
+
+    ["Adhérence", "Capacité d'une peinture ou d'un revêtement à rester fixé sur le support sans se décoller."],
+
+    ["Craquelure", "Fissure apparaissant dans une couche de peinture ou de finition. Elle peut être liée au vieillissement, à une mauvaise compatibilité des couches ou à des conditions d'application inadaptées."],
+
+    ["Glacis", "Couche fine et transparente appliquée sur une couche sèche pour modifier sa couleur ou sa profondeur sans masquer complètement ce qui se trouve dessous."],
+
+    ["Scumbling", "Technique consistant à déposer une couche de peinture peu couvrante ou légèrement sèche sur une autre couche, afin de créer une texture ou un effet de voile."]
+  ],
+
+  "Aquarelle": [
+
+    ["Aquarelle", "Peinture à l'eau caractérisée par sa transparence. Le blanc du papier participe généralement à la luminosité de l'œuvre, car on utilise peu ou pas de peinture blanche."],
+
+    ["Godet", "Petite coupelle contenant de l'aquarelle sèche. La couleur est réactivée avec un pinceau humide pour être utilisée."],
+
+    ["Demi-godet", "Format compact de godet, très courant dans les palettes d'aquarelle. Il permet de composer une palette transportable."],
+
+    ["Tube d'aquarelle", "Aquarelle présentée sous forme de pâte. Elle permet de préparer rapidement des mélanges et de remplir des godets personnels."],
+
+    ["Palette d'aquarelle", "Boîtier ou surface comportant des godets et des espaces de mélange. Certaines palettes sont conçues pour le transport et d'autres pour l'atelier."],
+
+    ["Granulation", "Effet où certains pigments se déposent dans les creux du papier et créent un aspect irrégulier ou granuleux. Cet effet dépend du pigment et de la texture du papier."],
+
+    ["Humide sur humide", "Technique consistant à appliquer une couleur sur un papier ou une couche encore humide. Les pigments diffusent et produisent des contours souples et des mélanges spontanés."],
+
+    ["Humide sur sec", "Application d'une couleur humide sur un support sec. Cette technique donne généralement des contours plus précis et permet de mieux contrôler les formes."],
+
+    ["Lavis", "Couche très diluée d'encre ou de peinture à l'eau, souvent transparente et étendue sur le support. Le lavis permet de créer des fonds, des ombres et des valeurs."],
+
+    ["Fluide de masquage", "Produit pelliculable qui protège temporairement une zone du papier contre l'aquarelle. Après séchage de la peinture, le produit est retiré selon les consignes du fabricant."],
+
+    ["Réserve", "Partie du papier ou du support laissée vierge pour conserver sa luminosité ou sa couleur d'origine. Elle peut être obtenue par masquage ou simplement en évitant de peindre la zone."],
+
+    ["Rehaut", "Petite touche claire ou lumineuse ajoutée sur une zone déjà peinte ou dessinée. Elle permet de renforcer un reflet ou un détail."],
+
+    ["Superposition", "Application d'une nouvelle couche de couleur sur une couche sèche. Elle permet d'enrichir les teintes et de préciser les formes."],
+
+    ["Fleur", "Effet d'auréole qui apparaît lorsqu'une zone d'eau arrive dans une couche encore humide. Le déplacement des pigments crée une forme irrégulière."],
+
+    ["Lifting", "Technique qui consiste à retirer une partie de la couleur déjà posée avec un pinceau humide, une éponge ou un chiffon adapté."],
+
+    ["Papier tendu", "Papier fixé ou préparé de manière à limiter les déformations provoquées par l'eau pendant la peinture."],
+
+    ["Aquarelle en pastille", "Aquarelle sèche conditionnée sous forme de petites pastilles. Elle est réactivée au pinceau avec de l'eau."],
+
+    ["Aquarelle liquide", "Aquarelle présentée sous forme liquide. Elle permet de travailler rapidement les fonds, les mélanges et certaines techniques d'illustration."],
+
+    ["Pigment fugitif", "Pigment dont la résistance à la lumière est limitée. Une œuvre réalisée avec ce pigment peut perdre de son intensité avec le temps."],
+
+    ["Pouvoir de dilution", "Capacité d'une peinture à produire différentes intensités lorsqu'elle est mélangée à l'eau."],
+
+    ["Auréole", "Marque circulaire ou irrégulière qui peut apparaître pendant le séchage d'une zone humide, en raison du déplacement des pigments."],
+
+    ["Réactivation", "Capacité d'une peinture sèche à se redissoudre ou à se ramollir au contact de l'eau. Elle est courante avec l'aquarelle et la gouache traditionnelles."]
+  ],
+
+  "Peinture à l'huile": [
+
+    ["Huile de lin", "Huile siccative couramment utilisée comme liant ou médium pour la peinture à l'huile. Elle améliore généralement la fluidité et peut augmenter le brillant."],
+
+    ["Huile de noix", "Huile siccative utilisée en peinture à l'huile. Elle est notamment appréciée pour sa tendance à moins jaunir que certaines autres huiles."],
+
+    ["Huile de carthame", "Huile siccative relativement peu jaunissante, présente dans certains médiums et peintures à l'huile."],
+
+    ["Essence de térébenthine", "Solvant traditionnel utilisé pour fluidifier certaines peintures à l'huile et nettoyer les outils. Il nécessite une utilisation prudente et une bonne ventilation."],
+
+    ["Essence sans odeur", "Solvant désaromatisé destiné à certains usages de la peinture à l'huile. Une faible odeur ne signifie pas une absence de risque."],
+
+    ["Médium alkyd", "Médium contenant une résine alkyde qui accélère généralement le séchage de la peinture à l'huile et modifie sa fluidité."],
+
+    ["Gras sur maigre", "Principe consistant à appliquer des couches progressivement plus riches en huile. Cette organisation contribue à limiter les risques de craquelure liés à des séchages différents."],
+
+    ["Séchage oxydatif", "Durcissement d'une peinture à l'huile par réaction chimique avec l'oxygène de l'air. Ce processus est différent du simple séchage par évaporation d'un liquide."],
+
+    ["Siccativité", "Aptitude d'une huile ou d'un médium à sécher par oxydation. La vitesse dépend de la composition du produit et des conditions ambiantes."],
+
+    ["Peinture alkyde", "Peinture utilisant une résine alkyde comme liant. Certaines gammes offrent un séchage plus rapide que les peintures à l'huile traditionnelles."],
+
+    ["Couteau à peindre", "Outil à lame souple permettant de mélanger les couleurs sur la palette ou de déposer la peinture directement sur le support."],
+
+    ["Empâtement au couteau", "Application d'une peinture épaisse à l'aide d'un couteau, pour créer des reliefs et des traces de matière."],
+
+    ["Huile standolie", "Huile de lin épaissie par chauffage en l'absence d'air. Elle est utilisée dans certains médiums pour obtenir un film plus lisse et favoriser les effets de glacis."],
+
+    ["Médium à peindre", "Préparation ajoutée à la peinture à l'huile pour modifier sa consistance, son étalement, son brillant ou son temps de séchage."],
+
+    ["Huile siccative", "Huile capable de durcir progressivement au contact de l'oxygène. Elle constitue le liant de nombreuses peintures à l'huile."],
+
+    ["Pâte de peinture", "Matière colorée telle qu'elle sort du tube. Sa consistance varie selon le pigment et la formulation du fabricant."],
+
+    ["Peinture maigre", "Peinture contenant relativement peu d'huile ou de médium gras. Elle est généralement utilisée dans les premières couches d'une peinture à l'huile."],
+
+    ["Peinture grasse", "Peinture enrichie en huile ou en médium gras. Elle est généralement réservée aux couches ultérieures dans une construction en gras sur maigre."]
+  ],
+
+  "Acrylique et gouache": [
+
+    ["Acrylique fluide", "Peinture acrylique de faible viscosité, adaptée aux aplats, coulures, fonds et effets fluides. Elle conserve les propriétés générales du liant acrylique."],
+
+    ["Acrylique heavy body", "Acrylique épaisse qui conserve davantage les traces de pinceau ou de couteau. Elle convient aux empâtements et au travail de matière."],
+
+    ["Acrylique pouring", "Peinture ou préparation fluide destinée aux techniques de coulée. Elle permet de créer des effets de cellules, de marbrures et de mélanges spontanés."],
+
+    ["Médium pouring", "Additif qui facilite l'écoulement de l'acrylique et permet d'adapter sa viscosité pour les techniques de coulée."],
+
+    ["Médium retardateur", "Produit qui ralentit le séchage de l'acrylique et prolonge le temps disponible pour mélanger les couleurs et travailler les transitions."],
+
+    ["Médium brillant", "Médium qui augmente la brillance d'une peinture acrylique. Il peut également modifier sa transparence et sa fluidité."],
+
+    ["Médium matifiant", "Additif qui réduit l'aspect brillant d'une peinture acrylique et permet d'obtenir une finition plus mate."],
+
+    ["Médium textile", "Produit permettant d'adapter certaines peintures acryliques à la décoration de tissus. Les conditions de fixation et de lavage dépendent du fabricant."],
+
+    ["Gel médium", "Médium acrylique épais qui augmente la consistance ou la transparence de la peinture sans ajouter de pigment."],
+
+    ["Pâte de structure", "Pâte épaisse permettant de créer des reliefs, des textures et des effets de matière sur un support préparé."],
+
+    ["Gouache extra-fine", "Gouache de qualité artiste, généralement formulée avec une sélection de pigments et une concentration importante."],
+
+    ["Gouache tempera", "Appellation qui peut varier selon les fabricants. La tempera traditionnelle et la gouache ne désignent pas nécessairement la même formulation."],
+
+    ["Réactivation de la gouache", "La gouache traditionnelle peut être humidifiée et retravaillée après séchage. Cette propriété facilite les corrections et les mélanges."],
+
+    ["Peinture vinylique", "Peinture utilisant un liant vinylique, souvent diluable à l'eau. Ses propriétés varient selon la formulation."],
+
+    ["Coulure", "Effet obtenu lorsqu'une peinture fluide s'écoule sur le support. Il peut être volontairement utilisé dans des techniques abstraites."],
+
+    ["Autonivelant", "Se dit d'un produit qui tend à se lisser de lui-même après application, réduisant certaines traces d'outil."],
+
+    ["Pâte de modelage acrylique", "Préparation épaisse à base de liant acrylique permettant de créer des reliefs ou des textures avant ou pendant la peinture."],
+
+    ["Médium de lissage", "Produit qui aide à obtenir une surface plus régulière et à limiter les traces de pinceau dans certaines applications."]
+  ],
+
+  "Dessin et graphite": [
+
+    ["Crayon graphite", "Crayon dont la mine contient du graphite et un liant. Il permet de réaliser des tracés allant du gris clair au noir selon son grade et la pression exercée."],
+
+    ["Crayon H", "Crayon graphite dur qui produit généralement un trait fin et clair. Il est utile pour les constructions, les tracés précis et les dessins techniques."],
+
+    ["Crayon B", "Crayon graphite tendre qui produit généralement un trait plus sombre et plus facile à estomper. Plus le chiffre devant B augmente, plus la mine est tendre."],
+
+    ["Crayon HB", "Grade intermédiaire entre les mines dures H et les mines tendres B. Il est courant pour les esquisses et le dessin général."],
+
+    ["Crayon 2B", "Mine graphite plus tendre que le HB, qui permet d'obtenir des traits plus foncés et des ombres plus faciles à travailler."],
+
+    ["Crayon 4B", "Mine tendre adaptée aux valeurs foncées, aux ombres et aux tracés expressifs."],
+
+    ["Crayon 6B", "Mine très tendre qui dépose facilement du graphite et permet d'obtenir des noirs plus profonds."],
+
+    ["Crayon sans bois", "Mine de graphite ou de couleur entièrement gainée de matière, utilisable sur une grande partie de sa longueur. Il permet notamment de couvrir de grandes surfaces."],
+
+    ["Porte-mine", "Instrument à mine rechargeable, souvent utilisé pour les tracés réguliers et précis. Il évite de devoir tailler constamment le crayon."],
+
+    ["Mine 0,5 mm", "Mine fine courante pour porte-mine, adaptée à l'écriture, aux détails et aux tracés précis."],
+
+    ["Mine 2 mm", "Mine plus épaisse utilisée dans certains porte-mines de dessin. Elle peut être taillée comme un crayon classique."],
+
+    ["Crayon sépia", "Crayon de dessin produisant une teinte brun foncé ou brun rougeâtre, apprécié pour les études et les dessins de modèle vivant."],
+
+    ["Crayon sanguine", "Crayon de dessin à la teinte rouge-brun, utilisé notamment pour les portraits, les études anatomiques et les dessins de modèle vivant."],
+
+    ["Hachure", "Ensemble de traits rapprochés permettant de représenter les ombres, les volumes et les textures."],
+
+    ["Contre-hachure", "Système de hachures croisées qui renforce les valeurs sombres et permet de créer davantage de profondeur."],
+
+    ["Estompe", "Outil en papier roulé ou en feutre servant à adoucir les traits et à fondre les matières sèches comme le graphite ou le fusain."],
+
+    ["Estomper", "Action de fondre ou d'adoucir une matière sèche en la frottant légèrement avec un doigt ou un outil adapté."],
+
+    ["Gomme mie de pain", "Gomme souple qui se malaxe et retire le graphite ou le fusain par tamponnement. Elle permet d'éclaircir une zone sans frotter fortement."],
+
+    ["Gomme plastique", "Gomme classique qui retire les traces de graphite par frottement. Elle existe en différentes duretés et peut être plus ou moins abrasive selon le modèle."],
+
+    ["Gomme électrique", "Outil motorisé ou manuel à gomme rotative permettant d'effacer précisément de petites zones."],
+
+    ["Fusain", "Bâtonnet de bois carbonisé, tendre et poudreux, utilisé pour dessiner et réaliser des valeurs. Il se travaille facilement par estompage."],
+
+    ["Fusain compressé", "Fusain constitué de poudre de charbon compressée avec un liant. Il est généralement plus dense et plus sombre que le fusain naturel."],
+
+    ["Fixatif", "Produit pulvérisé pour limiter le transfert ou l'effacement des matières sèches comme le fusain, le pastel ou certains crayons. Il peut modifier légèrement l'aspect du dessin."],
+
+    ["Mine", "Partie traçante d'un crayon, composée de graphite, de pigments ou d'autres matières selon le type de crayon."],
+
+    ["Dessin d'observation", "Dessin réalisé à partir d'un sujet réel que l'on observe directement, afin d'en étudier les proportions, les volumes et les détails."],
+
+    ["Esquisse", "Dessin préparatoire rapide qui permet de poser une composition, une forme ou une idée avant de réaliser un travail plus abouti."],
+
+    ["Croquis", "Dessin rapide qui cherche à saisir les grandes lignes, les proportions ou le mouvement d'un sujet."],
+
+    ["Perspective", "Technique de représentation permettant de suggérer la profondeur et le volume sur une surface plane."]
+  ],
+
+  "Feutres, marqueurs et encres": [
+
+    ["Feutre à alcool", "Feutre dont l'encre utilise un solvant alcoolique. Il sèche rapidement, permet les superpositions et les dégradés, et nécessite généralement un papier adapté."],
+
+    ["Feutre à eau", "Feutre utilisant une encre à base d'eau. Il convient au dessin, à l'illustration et à certaines techniques aquarellables."],
+
+    ["Feutre pinceau", "Feutre doté d'une pointe souple qui permet de varier l'épaisseur du trait selon la pression et l'orientation."],
+
+    ["Marqueur", "Instrument de dessin contenant une réserve d'encre ou de peinture et équipé d'une pointe. Il existe des marqueurs à alcool, à eau, acryliques ou pigmentaires."],
+
+    ["Marqueur acrylique", "Marqueur contenant une peinture acrylique. Il permet de dessiner sur différents supports compatibles, avec une finition généralement opaque."],
+
+    ["Marqueur peinture", "Marqueur contenant une peinture plus couvrante qu'une encre classique. Il peut être utilisé sur papier, carton, bois, verre ou d'autres surfaces selon sa formulation."],
+
+    ["Pointe ogive", "Pointe arrondie de feutre, adaptée aux traits réguliers et au coloriage."],
+
+    ["Pointe biseautée", "Pointe coupée en biais qui permet de produire des traits fins ou larges selon l'orientation utilisée."],
+
+    ["Pointe fine", "Pointe étroite destinée aux détails, aux contours et aux écritures précises."],
+
+    ["Pointe pinceau", "Pointe souple qui imite le comportement d'un pinceau et permet de varier l'épaisseur du trait."],
+
+    ["Stylo pigmentaire", "Feutre à encre pigmentée, souvent utilisé pour le dessin au trait, les contours et les illustrations techniques."],
+
+    ["Encre de Chine", "Encre noire très pigmentée utilisée au pinceau, à la plume ou au tire-ligne. Certaines formulations deviennent résistantes à l'eau après séchage."],
+
+    ["Encre acrylique", "Encre utilisant un liant acrylique. Elle peut devenir résistante à l'eau après séchage selon la formulation."],
+
+    ["Encre aquarellable", "Encre qui se dilue ou se diffuse au contact de l'eau. Elle permet de créer des effets proches de l'aquarelle."],
+
+    ["Encre indélébile", "Encre conçue pour résister à l'eau ou à l'effacement sur certains supports. La résistance dépend de la formulation et de la surface."],
+
+    ["Encre pigmentaire", "Encre contenant des pigments solides dispersés dans un liquide. Elle peut offrir une bonne résistance à la lumière et à l'eau selon sa composition."],
+
+    ["Encre à colorant", "Encre dont la couleur est produite par des colorants dissous. Elle peut être très vive, mais sa résistance à la lumière varie."],
+
+    ["Plume pointue", "Plume métallique souple permettant des variations de trait selon la pression exercée."],
+
+    ["Plume biseautée", "Plume à bec coupé en biais, utilisée notamment pour les écritures et les tracés calligraphiques."],
+
+    ["Calame", "Tige taillée, traditionnellement en roseau, utilisée comme instrument de tracé à l'encre."],
+
+    ["Tire-ligne", "Instrument de dessin technique permettant de tracer des lignes régulières à l'encre."],
+
+    ["Papier layout", "Papier lisse et souvent semi-transparent, conçu pour le dessin au feutre et les marqueurs."],
+
+    ["Papier marker", "Papier adapté aux feutres à alcool, souvent conçu pour limiter la diffusion de l'encre et permettre des superpositions."],
+
+    ["Recharge", "Réserve d'encre ou de peinture destinée à remplir un marqueur rechargeable. Tous les feutres ne sont pas rechargeables."]
+  ],
+
+  "Crayons de couleur et techniques associées": [
+
+    ["Crayon de couleur", "Crayon dont la mine contient des pigments et un liant cireux ou huileux. Il permet de réaliser des tracés, des dégradés et des superpositions."],
+
+    ["Crayon aquarellable", "Crayon de couleur dont les pigments peuvent être activés et diffusés avec un pinceau humide. Il permet de combiner dessin et effets d'aquarelle."],
+
+    ["Crayon permanent", "Crayon de couleur conçu pour offrir une bonne tenue et une meilleure résistance à certaines manipulations. La résistance à la lumière dépend de la gamme."],
+
+    ["Crayon cire", "Crayon dont la mine contient une proportion importante de cire. Il dépose une matière souvent douce et permet des superpositions."],
+
+    ["Crayon huile", "Crayon de couleur utilisant un liant à dominante huileuse. Il peut offrir une bonne adhérence et une superposition différente des crayons plus cireux."],
+
+    ["Crayon pastel", "Crayon contenant une matière proche du pastel sec, avec une forme qui permet de travailler les détails et les petites surfaces."],
+
+    ["Crayon blanc", "Crayon de couleur blanche utilisé pour éclaircir certaines zones, réaliser des reflets ou travailler sur papier teinté."],
+
+    ["Crayon métallisé", "Crayon de couleur contenant des pigments ou particules donnant un effet métallique ou brillant."],
+
+    ["Crayon graphite aquarellable", "Crayon à base de graphite dont certaines formulations peuvent être travaillées à l'eau pour créer des effets de diffusion."],
+
+    ["Superposition", "Technique consistant à appliquer plusieurs couches de crayons de couleur pour enrichir les teintes et obtenir des nuances."],
+
+    ["Burnishing", "Technique qui consiste à exercer une pression importante avec un crayon pour lisser et saturer la surface, créant un rendu dense et uniforme."],
+
+    ["Estompage", "Action d'adoucir les traits ou les transitions d'un crayon de couleur à l'aide d'un outil adapté ou d'un crayon blender."],
+
+    ["Blender", "Crayon ou outil incolore utilisé pour mélanger, lisser ou fusionner les couches de crayons de couleur."],
+
+    ["Crayon blender incolore", "Crayon sans pigment destiné à fondre les couleurs et à lisser les superpositions sans ajouter de nouvelle teinte."]
+  ],
+
+  "Pastel sec et pastel gras": [
+
+    ["Pastel sec", "Bâtonnet composé de pigments et d'un liant en faible quantité. Il dépose directement la couleur sur un papier adapté et se travaille par superposition ou estompage."],
+
+    ["Pastel tendre", "Pastel sec riche en pigments et peu lié, qui dépose facilement la couleur et se fond aisément. Il est généralement plus poudreux."],
+
+    ["Pastel dur", "Pastel sec plus compact, adapté aux traits, aux détails et aux esquisses. Il libère généralement moins de matière qu'un pastel tendre."],
+
+    ["Pastel mi-sec", "Pastel sec de dureté intermédiaire qui offre un compromis entre dépôt de matière et précision du tracé."],
+
+    ["Pastel à l'huile", "Bâtonnet contenant des pigments et un liant gras ou cireux. Il est plus onctueux qu'un pastel sec et ne se comporte pas de la même manière."],
+
+    ["Pastel à la cire", "Bâtonnet coloré lié principalement par des cires. Il offre généralement une texture plus ferme et cireuse."],
+
+    ["Pastel écossais", "Appellation pouvant désigner certaines gammes ou formats commerciaux. Il est important de vérifier la nature exacte du produit et sa composition."],
+
+    ["Bâtonnet carré", "Pastel de section carrée dont les arêtes facilitent les traits fins et les aplats."],
+
+    ["Bâtonnet rond", "Pastel de section ronde, confortable pour les aplats et les gestes souples."],
+
+    ["Papier abrasif pour pastel", "Papier dont la surface granuleuse accroche les pigments du pastel et permet de superposer plusieurs couches."],
+
+    ["Papier velours", "Papier à surface fibreuse ou veloutée qui retient les pigments et donne un rendu particulier au pastel."],
+
+    ["Estompage au doigt", "Technique de fusion du pastel avec le doigt. Un outil propre ou une protection adaptée permet de limiter le contact direct avec les pigments."],
+
+    ["Superposition de pastel", "Pose successive de plusieurs couches de couleurs. La capacité du papier à recevoir de nouvelles couches est limitée par sa texture et sa saturation."],
+
+    ["Saturation du papier", "État où la surface ne retient presque plus de matière supplémentaire. Le pastel peut alors glisser ou se déposer moins facilement."],
+
+    ["Fixatif pastel", "Produit destiné à limiter le transfert des pigments et à stabiliser un dessin au pastel. Son application peut modifier légèrement les couleurs."],
+
+    ["Estompe", "Outil en papier roulé ou en feutre qui permet de fondre et de répartir les pigments sur le support."],
+
+    ["Grain accrocheur", "Texture de papier suffisamment marquée pour retenir les pigments poudreux du pastel."],
+
+    ["Fond teinté", "Papier coloré utilisé comme base de travail. Le fond participe à la composition et peut servir de valeur intermédiaire."]
+  ],
+
+  "Papiers et cartons": [
+
+    ["Papier cellulose", "Papier fabriqué principalement à partir de fibres végétales issues de la pâte à papier. Il existe différentes qualités et niveaux de résistance."],
+
+    ["Papier chiffon", "Papier contenant des fibres textiles, souvent du coton ou du lin. Il est apprécié pour sa résistance et son comportement dans certaines techniques."],
+
+    ["Papier coton", "Papier fabriqué en tout ou partie à partir de fibres de coton. Il est souvent utilisé en aquarelle pour sa résistance à l'eau et sa capacité d'absorption."],
+
+    ["Papier satiné", "Papier à surface lisse et fermée, qui facilite les tracés précis mais peut moins accrocher certaines matières poudreuses."],
+
+    ["Papier lisse", "Papier à faible texture, adapté aux détails, au trait fin, à l'encrage et à certaines techniques d'illustration."],
+
+    ["Papier à grain fin", "Papier présentant une texture légère. Il offre un compromis entre précision du dessin et accroche de la matière."],
+
+    ["Papier à grain moyen", "Papier dont la texture offre un compromis entre le détail et l'accroche des pigments."],
+
+    ["Papier grain torchon", "Papier à texture fortement marquée, notamment apprécié pour certains effets à l'aquarelle."],
+
+    ["Papier teinté", "Papier coloré dans la masse ou en surface, utilisé comme ton de départ pour le dessin et les techniques sèches."],
+
+    ["Papier kraft", "Papier brun résistant utilisé pour les croquis, les travaux créatifs, les maquettes et l'emballage."],
+
+    ["Papier calque", "Papier translucide permettant de décalquer, superposer ou reporter un dessin. Il est également utilisé pour certains travaux techniques."],
+
+    ["Papier Bristol", "Papier rigide et très lisse, apprécié pour le dessin précis, l'encrage, les illustrations et les travaux nécessitant une surface régulière."],
+
+    ["Papier millimétré", "Papier imprimé d'un quadrillage régulier permettant de mesurer, construire ou tracer avec précision."],
+
+    ["Papier layout", "Papier lisse et souvent semi-transparent conçu pour le dessin au feutre et les marqueurs."],
+
+    ["Papier vergé", "Papier présentant de fines lignes parallèles visibles par transparence, liées à son procédé de fabrication."],
+
+    ["Papier sans acide", "Papier conçu pour limiter le jaunissement et la fragilisation dans le temps. Il est recherché pour les travaux de conservation et d'archivage."],
+
+    ["Papier recyclé", "Papier fabriqué en partie ou totalement à partir de fibres récupérées. Son aspect, sa résistance et sa texture dépendent de sa fabrication."],
+
+    ["Grammage", "Masse du papier exprimée en grammes par mètre carré. Un grammage élevé indique généralement un papier plus lourd, mais pas nécessairement plus épais ou plus résistant."],
+
+    ["Épaisseur", "Mesure de la distance entre les deux faces du papier. Deux papiers de même grammage peuvent présenter des épaisseurs différentes."],
+
+    ["Main du papier", "Sensation de tenue et de volume du papier lorsqu'on le manipule. Un papier peut avoir une main importante sans être particulièrement lourd."],
+
+    ["Bloc collé", "Bloc de feuilles maintenues ensemble par collage sur un ou plusieurs côtés. Il facilite le transport et le rangement des feuilles."],
+
+    ["Bloc encollé quatre côtés", "Bloc dont les feuilles sont collées sur les quatre bords pour limiter le gondolement pendant le travail à l'eau."],
+
+    ["Carton gris", "Carton dense et rigide utilisé pour les maquettes, l'encadrement, la reliure et la fabrication de supports."],
+
+    ["Carton plume", "Panneau léger composé d'une âme en mousse prise entre deux feuilles de carton. Il est utilisé pour le montage, la présentation et les maquettes."],
+
+    ["Carton bois", "Panneau rigide fabriqué à partir de fibres de bois ou de carton dense, utilisé comme support selon sa préparation."],
+
+    ["Papier aquarelle", "Papier conçu pour supporter l'humidité et les lavis. Son grammage, sa composition et sa texture influencent son comportement à l'eau."],
+
+    ["Pressé à froid", "Papier dont la texture est obtenue par pressage à froid. Il présente généralement un grain intermédiaire."],
+
+    ["Pressé à chaud", "Papier pressé à chaud qui donne une surface plus lisse, souvent appelée satiné."],
+
+    ["Papier marouflé", "Papier collé sur un support plus rigide afin de le stabiliser ou de le préparer à un travail particulier."]
+  ],
+
+  "Toiles, châssis et supports de peinture": [
+
+    ["Toile coton", "Toile fabriquée à partir de fibres de coton. Elle est courante pour la peinture et constitue souvent une solution économique pour les travaux sur châssis."],
+
+    ["Toile lin", "Toile fabriquée à partir de fibres de lin. Elle est appréciée pour sa résistance et sa stabilité dimensionnelle."],
+
+    ["Toile mixte", "Toile composée de plusieurs fibres, par exemple coton et polyester ou coton et lin. Ses propriétés dépendent des proportions et du tissage."],
+
+    ["Toile brute", "Toile non apprêtée qui nécessite généralement une préparation avant certaines peintures. Elle absorbe davantage le liant qu'une toile préparée."],
+
+    ["Toile apprêtée", "Toile ayant reçu une préparation de surface pour permettre l'application de peinture. Elle peut être prête à l'emploi selon le produit."],
+
+    ["Toile grain fin", "Toile à trame discrète, adaptée aux détails et aux surfaces relativement lisses."],
+
+    ["Toile grain moyen", "Toile à texture intermédiaire, polyvalente pour de nombreuses pratiques picturales."],
+
+    ["Toile grain fort", "Toile à trame prononcée qui reste visible sous la peinture et participe à l'aspect de la surface."],
+
+    ["Châssis", "Structure généralement en bois sur laquelle une toile est tendue. Il maintient le support et permet de peindre sur une surface stable."],
+
+    ["Châssis entoilé", "Structure en bois déjà recouverte d'une toile tendue et préparée, prête à recevoir la peinture."],
+
+    ["Châssis à clés", "Châssis dont la tension peut être ajustée à l'aide de petites clés insérées dans les assemblages."],
+
+    ["Clé de châssis", "Petite pièce généralement en bois insérée dans les angles d'un châssis à clés pour ajuster légèrement la tension de la toile."],
+
+    ["Montage galerie", "Toile tendue avec les bords repliés sur les côtés du châssis. Cette présentation permet parfois de laisser les côtés visibles sans encadrement."],
+
+    ["Panneau entoilé", "Panneau rigide recouvert d'une toile apprêtée. Il offre une surface plus stable qu'une toile tendue."],
+
+    ["Panneau toilé", "Support rigide ou semi-rigide préparé avec une surface textile ou une imitation de toile."],
+
+    ["Panneau gessobord", "Panneau rigide recouvert d'une préparation adaptée à la peinture. Sa surface est généralement plus stable qu'une toile tendue."],
+
+    ["Tasseau", "Pièce de bois servant à renforcer ou maintenir un châssis ou un support."],
+
+    ["Tension de toile", "État de la toile tendue sur son châssis. Une tension régulière évite les zones molles et les déformations pendant le travail."],
+
+    ["Toile universelle", "Toile préparée pour recevoir plusieurs familles de peinture, selon les indications du fabricant."],
+
+    ["Support rigide", "Surface qui ne se déforme pas facilement sous l'effet de la pression ou de l'humidité, comme un panneau de bois ou un carton préparé."],
+
+    ["Support absorbant", "Surface qui absorbe une partie du liquide ou du liant de la peinture. Son comportement dépend de sa préparation."],
+
+    ["Support non absorbant", "Surface qui absorbe peu le produit appliqué. Elle nécessite parfois une préparation spécifique pour assurer l'adhérence."],
+
+    ["Panneau de bois", "Support rigide pouvant être préparé pour la peinture. Il doit être adapté au médium utilisé et éventuellement apprêté."]
+  ],
+
+  "Pinceaux et matériel d'application": [
+
+    ["Pointe ronde", "Forme de pinceau terminée en pointe, adaptée aux détails, aux lignes et aux tracés variés. Selon sa taille, elle peut également servir aux aplats."],
+
+    ["Pinceau plat", "Pinceau à virole plate et poils alignés, utile pour les aplats, les bords francs et les traits larges."],
+
+    ["Langue de chat", "Pinceau plat à bout arrondi, qui combine certaines qualités du pinceau plat et du pinceau rond."],
+
+    ["Pinceau usé bombé", "Pinceau dont les poils forment un dôme arrondi. Il est utilisé pour fondre les couleurs, travailler les transitions et créer certains effets."],
+
+    ["Pinceau traceur", "Pinceau très fin et souvent long, conçu pour réaliser des lignes continues et des détails délicats."],
+
+    ["Pinceau à lettres", "Pinceau adapté aux tracés réguliers, au lettrage et à certaines pratiques de calligraphie."],
+
+    ["Pinceau mop", "Pinceau très souple et volumineux, capable de retenir beaucoup de liquide. Il est particulièrement apprécié pour les grands lavis."],
+
+    ["Spalter", "Pinceau très large et plat, utilisé pour les fonds, les grandes surfaces, les vernis et certaines préparations."],
+
+    ["Pinceau biseauté", "Pinceau dont la touffe est coupée en diagonale. Il permet de travailler les angles et de varier l'épaisseur du trait."],
+
+    ["Pinceau éventail", "Pinceau dont les fibres sont étalées en éventail. Il permet de fondre les couleurs, créer des textures et réaliser certains effets."],
+
+    ["Pinceau réservoir", "Pinceau comportant un réservoir d'eau intégré dans le manche. Il permet de travailler sans récipient d'eau séparé."],
+
+    ["Brosse", "Pinceau généralement large ou à poils plus fermes, utilisé pour couvrir de grandes surfaces ou travailler une matière épaisse."],
+
+    ["Queue-de-morue", "Pinceau large et plat, souvent utilisé pour les fonds, les aplats et les grandes surfaces."],
+
+    ["Petit-gris", "Poil naturel très souple et absorbant, utilisé notamment pour les pinceaux d'aquarelle. Il retient une grande quantité d'eau."],
+
+    ["Soie de porc", "Fibre naturelle ferme utilisée dans les pinceaux destinés notamment aux peintures épaisses comme l'huile et certaines acryliques."],
+
+    ["Fibre synthétique", "Fibre fabriquée pour imiter ou compléter les propriétés des poils naturels. Sa souplesse, sa nervosité et sa capacité de réserve varient selon les gammes."],
+
+    ["Férule", "Partie métallique ou plastique qui maintient les poils ou fibres du pinceau et les relie au manche."],
+
+    ["Virole", "Autre nom courant de la pièce qui maintient la touffe du pinceau. Elle peut être ronde, plate ou de forme particulière."],
+
+    ["Touffe", "Ensemble des poils ou fibres qui constitue la partie active du pinceau."],
+
+    ["Nervosité", "Capacité d'un pinceau à reprendre sa forme après avoir été plié ou pressé. Elle influence la précision du geste."],
+
+    ["Réserve d'eau", "Quantité de liquide qu'un pinceau peut retenir dans sa touffe. Elle est particulièrement importante pour les lavis et l'aquarelle."],
+
+    ["Ressort du pinceau", "Capacité des fibres à revenir en place après avoir été pliées ou pressées."],
+
+    ["Manche court", "Manche adapté au travail de près et souvent à plat, notamment pour le dessin et certaines techniques de peinture."],
+
+    ["Manche long", "Manche qui facilite le travail à distance du support, notamment lorsque l'artiste peint sur chevalet."],
+
+    ["Couteau à peindre", "Outil à lame souple permettant de mélanger la peinture sur la palette ou de la déposer directement sur le support."],
+
+    ["Palette", "Surface sur laquelle l'artiste prépare, organise et mélange ses couleurs avant de les appliquer."],
+
+    ["Nettoie-pinceaux", "Récipient ou accessoire destiné au nettoyage des pinceaux. Certains modèles comportent une grille ou un support pour éviter d'écraser les poils."],
+
+    ["Savon pour pinceaux", "Savon formulé pour nettoyer les fibres et retirer les résidus de peinture. Certains produits contribuent également à préserver la souplesse des poils."],
+
+    ["Peigne à pinceaux", "Accessoire permettant de séparer et nettoyer les poils ou fibres d'une touffe."]
+  ],
+
+  "Linogravure et impression": [
+
+    ["Linogravure", "Technique d'impression en relief dans laquelle les parties non creusées d'une plaque de linoléum reçoivent l'encre et sont transférées sur le papier."],
+
+    ["Gouge", "Outil à lame creuse ou profilée servant à retirer la matière d'une matrice. Elle existe en différentes formes et largeurs."],
+
+    ["Gouge en V", "Gouge dont la lame forme un V. Elle permet de creuser des lignes fines et des contours précis."],
+
+    ["Gouge en U", "Gouge à lame arrondie permettant de retirer des sillons plus larges et de dégager des surfaces."],
+
+    ["Plaque de linoléum", "Matrice souple dans laquelle on creuse les parties qui ne doivent pas recevoir l'encre. Les parties en relief constituent l'image imprimée."],
+
+    ["Linoléum souple", "Plaque de gravure tendre, généralement plus facile à creuser. Elle convient notamment à l'apprentissage et aux travaux nécessitant moins de force."],
+
+    ["Plaque de gomme", "Matrice souple en gomme ou polymère utilisée pour la gravure en relief. Elle peut être plus facile à travailler que certains linoléums."],
+
+    ["Encre de linogravure", "Encre conçue pour l'impression en relief. Elle peut être à base d'eau ou d'huile selon les gammes et les usages."],
+
+    ["Encre taille-douce", "Encre épaisse destinée à être retenue dans les creux d'une matrice. Elle est utilisée dans les techniques d'impression en creux."],
+
+    ["Brayer", "Rouleau en caoutchouc servant à étaler l'encre sur une plaque ou une matrice. Il permet d'obtenir une couche régulière."],
+
+    ["Rouleau encreur", "Rouleau permettant de déposer une couche régulière d'encre sur la matrice avant l'impression."],
+
+    ["Baren", "Outil manuel utilisé pour exercer une pression régulière au dos du papier lors d'une impression sans presse."],
+
+    ["Presse à gravure", "Machine qui applique une pression contrôlée pour transférer l'encre de la matrice au papier."],
+
+    ["Matrice", "Support préparé qui porte l'image à imprimer : plaque, bloc de bois, linoléum, écran ou autre matériau."],
+
+    ["Épreuve", "Feuille imprimée lors d'un tirage. Elle peut servir à vérifier le résultat ou constituer une impression définitive."],
+
+    ["Épreuve d'artiste", "Tirage réservé à l'artiste, généralement identifié séparément de la numérotation principale de l'édition."],
+
+    ["Repérage", "Positionnement précis du papier et de la matrice pour obtenir une impression correctement placée, notamment lors d'impressions en plusieurs couleurs."],
+
+    ["Impression en relief", "Procédé dans lequel les parties en relief de la matrice reçoivent l'encre et sont transférées sur le papier."],
+
+    ["Taille-douce", "Famille de procédés d'impression où l'encre est retenue dans les creux d'une matrice, notamment en métal."],
+
+    ["Eau-forte", "Technique de gravure dans laquelle une plaque métallique est mordue par un acide à travers un vernis protecteur préalablement dessiné."],
+
+    ["Aquatinte", "Technique de gravure en creux permettant d'obtenir des surfaces de tons plutôt que seulement des lignes."],
+
+    ["Burin", "Outil à pointe métallique utilisé pour inciser une plaque dans certaines techniques de gravure en creux."],
+
+    ["Estampe", "Image imprimée à partir d'une matrice gravée, dessinée ou préparée. Chaque impression constitue une épreuve."],
+
+    ["Monotype", "Procédé d'impression produisant généralement une image unique à partir d'une surface encrée ou peinte."],
+
+    ["Sérigraphie", "Technique d'impression utilisant un écran à travers lequel l'encre passe dans les zones non bloquées."],
+
+    ["Tirage", "Exemplaire obtenu lors de l'impression d'une matrice. Une édition peut être limitée ou non."],
+
+    ["Tirage limité", "Série d'impressions dont le nombre d'exemplaires est fixé à l'avance et généralement numéroté."],
+
+    ["Cyanotype", "Procédé photographique ancien qui produit une image bleu de Prusse grâce à un support photosensible exposé à la lumière UV puis rincé."],
+
+    ["SolarFast", "Gamme de produits photosensibles utilisés pour créer des images par exposition à la lumière du soleil ou aux UV, selon les consignes du fabricant."]
+  ],
+
+  "Résine et moulage": [
+
+    ["Résine époxy", "Résine bi-composant qui durcit après mélange de la résine et du durcisseur. Elle est utilisée pour les coulées, les inclusions, les revêtements et certaines créations artistiques."],
+
+    ["Durcisseur", "Composant qui permet la réaction de durcissement d'une résine bi-composant. Le dosage doit respecter précisément les indications du fabricant."],
+
+    ["Rapport de mélange", "Proportion précise de résine et de durcisseur à respecter. Il peut être exprimé en poids ou en volume selon le produit."],
+
+    ["Temps de travail", "Durée pendant laquelle un mélange reste utilisable avant de devenir trop visqueux ou de commencer à durcir."],
+
+    ["Temps de prise", "Durée nécessaire pour que le matériau commence à durcir suffisamment pour ne plus être travaillé normalement."],
+
+    ["Polymérisation", "Réaction chimique qui transforme une résine ou un silicone liquide en matériau solide ou élastique."],
+
+    ["Démoulage", "Action de retirer une pièce durcie de son moule. Un démoulage trop précoce peut déformer ou endommager la pièce."],
+
+    ["Agent de démoulage", "Produit appliqué sur un moule pour faciliter le retrait de la pièce sans abîmer sa surface ou le moule."],
+
+    ["Moule souple", "Moule flexible, souvent en silicone, qui facilite le démoulage des formes complexes et des détails en relief."],
+
+    ["Silicone de moulage", "Élastomère qui durcit pour former un moule souple reproduisant les détails d'un modèle original."],
+
+    ["Silicone RTV", "Silicone qui durcit à température ambiante. Il est couramment utilisé pour fabriquer des moules sans nécessiter de cuisson."],
+
+    ["Élastomère", "Matériau capable de se déformer sous une contrainte puis de retrouver en grande partie sa forme initiale."],
+
+    ["Dureté Shore", "Échelle utilisée pour mesurer la dureté de matériaux souples comme certains silicones. Elle aide à choisir un silicone adapté à un type de moulage."],
+
+    ["Bulle d'air", "Poche d'air emprisonnée dans une coulée ou un moulage, pouvant laisser un défaut à la surface de la pièce."],
+
+    ["Dégazage", "Opération visant à retirer les bulles d'air d'un mélange, parfois à l'aide d'une pompe à vide."],
+
+    ["Inclusion", "Objet ou élément incorporé dans une résine transparente ou translucide, par exemple une fleur séchée ou un petit objet décoratif."],
+
+    ["Pigment pour résine", "Colorant ou poudre compatible avec une résine, ajouté en quantité adaptée pour la teinter. Tous les pigments ne conviennent pas à toutes les résines."],
+
+    ["Résine UV", "Résine qui durcit sous une lampe UV ou une lumière adaptée. Elle est souvent utilisée pour de petites pièces et des créations de faible épaisseur."],
+
+    ["Résine polyester", "Résine thermodurcissable utilisée dans certains moulages et stratifiés. Sa formulation nécessite des précautions spécifiques."],
+
+    ["Mastic époxy", "Pâte bi-composant qui durcit et permet de réparer, coller ou modeler selon sa formulation."],
+
+    ["Coulée", "Opération consistant à verser un matériau liquide dans un moule ou sur un support afin qu'il prenne sa forme en durcissant."],
+
+    ["Stratification", "Technique consistant à superposer plusieurs couches de matière, parfois renforcées par un tissu ou une fibre."],
+
+    ["Catalyseur", "Substance qui déclenche ou accélère une réaction chimique dans certaines formulations de résine. Son rôle exact dépend du produit."],
+
+    ["Temps de durcissement", "Durée nécessaire pour qu'un matériau atteigne un état suffisamment solide. Il peut être différent du temps de prise initial."],
+
+    ["Dureté finale", "Niveau de résistance mécanique atteint par le matériau après son durcissement complet."]
+  ],
+
+  "Argile, modelage et sculpture": [
+
+    ["Argile autodurcissante", "Pâte de modelage qui durcit à l'air sans cuisson dans un four de potier. Elle convient aux créations décoratives et aux petits volumes."],
+
+    ["Argile à cuire", "Terre destinée à être cuite dans un four adapté pour acquérir ses propriétés définitives. La température dépend de la famille de terre."],
+
+    ["Terre blanche", "Argile de teinte claire après cuisson. Ses propriétés et sa température de cuisson dépendent de sa composition."],
+
+    ["Terre rouge", "Argile contenant des oxydes de fer, qui prend généralement une teinte rouge ou brune après cuisson."],
+
+    ["Faïence", "Pâte céramique poreuse après cuisson, généralement recouverte d'un émail pour être rendue moins absorbante."],
+
+    ["Grès", "Pâte céramique cuite à haute température, généralement dense et peu poreuse après cuisson."],
+
+    ["Porcelaine", "Pâte céramique fine et claire, cuite à haute température. Elle peut devenir translucide lorsqu'elle est travaillée en faible épaisseur."],
+
+    ["Chamotte", "Argile déjà cuite puis broyée, ajoutée à une terre pour modifier sa texture et son comportement au séchage et à la cuisson."],
+
+    ["Retrait", "Diminution des dimensions d'une argile pendant le séchage et la cuisson. Il doit être pris en compte pour prévoir la taille finale d'une pièce."],
+
+    ["Cuir", "État intermédiaire de l'argile, raffermie mais encore travaillable. Elle peut être découpée, assemblée ou détaillée avant séchage complet."],
+
+    ["Lissage", "Action de régulariser la surface d'une pièce avec un outil ou un peu d'eau. Il permet de supprimer certaines traces et irrégularités."],
+
+    ["Estèque", "Outil plat, souple ou rigide, servant à lisser et façonner l'argile. Elle peut être en métal, en bois, en plastique ou en caoutchouc."],
+
+    ["Fil à couper", "Fil tendu entre deux poignées pour couper une masse d'argile ou séparer une pièce de sa base."],
+
+    ["Tour de potier", "Plateau tournant qui permet de façonner une pièce en rotation. Il est utilisé notamment pour le tournage de formes céramiques."],
+
+    ["Armature", "Structure interne qui soutient une sculpture modelée autour d'elle. Elle peut être en métal, en bois ou dans un autre matériau adapté."],
+
+    ["Pâte polymère", "Pâte de modelage à base de polymères qui durcit généralement par cuisson au four ménager, en respectant les consignes du fabricant."],
+
+    ["Plâtre de moulage", "Plâtre préparé pour réaliser des moules, des empreintes ou des pièces moulées. Il durcit après mélange avec de l'eau."],
+
+    ["Barbotine", "Mélange fluide d'argile et d'eau utilisé notamment pour assembler des pièces en céramique ou pour certaines techniques de moulage."],
+
+    ["Engobe", "Couche d'argile liquide, colorée ou non, appliquée sur une pièce céramique pour modifier sa surface ou sa couleur."],
+
+    ["Ébauchoir", "Outil de modelage servant à façonner, lisser, creuser ou détailler une matière comme l'argile."],
+
+    ["Modelage", "Action de donner une forme à une matière malléable en ajoutant, retirant ou déplaçant de la matière."],
+
+    ["Moulage", "Procédé consistant à reproduire une forme en coulant ou en pressant une matière dans un moule."],
+
+    ["Patine", "Traitement de surface qui modifie l'aspect ou la couleur d'un objet, pour le vieillir, le nuancer ou le protéger selon le produit."],
+
+    ["Terre chamottée", "Argile contenant des grains d'argile cuite broyée. La chamotte donne une texture particulière et peut limiter certains retraits."],
+
+    ["Pâte à papier", "Matière fibreuse humide utilisée pour créer des formes, des objets ou des reliefs après séchage."]
+  ],
+
+  "Cadres et encadrement": [
+
+    ["Cadre flottant", "Cadre conçu pour laisser un espace visuel entre l'œuvre et le bord intérieur du cadre. Il est souvent utilisé pour les toiles sur châssis."],
+
+    ["Baguette", "Profilé qui constitue les côtés d'un cadre. Elle peut être en bois, métal ou matière synthétique et existe en différents profils."],
+
+    ["Feuillure", "Rainure intérieure du cadre qui reçoit le vitrage, le passe-partout, l'œuvre et le fond de montage."],
+
+    ["Fond de cadre", "Panneau placé à l'arrière de l'encadrement pour maintenir et protéger le montage."],
+
+    ["Verre musée", "Vitrage d'encadrement conçu pour réduire les reflets et, selon le modèle, filtrer une partie des rayons UV."],
+
+    ["Verre antireflet", "Vitrage traité pour réduire les reflets. Ses performances dépendent du type de traitement et de sa qualité."],
+
+    ["Verre acrylique", "Plaque transparente légère en matière plastique, souvent appelée plexiglas. Elle est moins cassante que le verre classique."],
+
+    ["Biseau", "Découpe inclinée du bord intérieur d'un passe-partout. Elle permet de créer un effet de profondeur autour de l'œuvre."],
+
+    ["Passe-partout", "Carton découpé avec une fenêtre, placé autour d'une œuvre dans un cadre. Il la met en valeur et peut l'éloigner du vitrage."],
+
+    ["Carton de conservation", "Carton conçu pour limiter les substances susceptibles d'altérer une œuvre ou un document. Il est utilisé dans les montages d'encadrement de qualité."],
+
+    ["Charnière papier", "Petite fixation en papier ou en tissu utilisée pour maintenir une œuvre dans un montage d'encadrement tout en limitant les contraintes."],
+
+    ["Dos kraft", "Bande de papier kraft appliquée à l'arrière d'un cadre pour fermer et protéger le montage."],
+
+    ["Attache crocodile", "Attache métallique dentée permettant de suspendre certains cadres légers."],
+
+    ["Cimaise", "Système de suspension permettant d'accrocher et de déplacer des œuvres sur un rail fixé au mur."],
+
+    ["Feuille de protection", "Feuille placée dans un encadrement ou un rangement pour protéger l'œuvre des frottements ou du contact avec d'autres matériaux."],
+
+    ["Marquise", "Cadre ou ouverture de forme ovale ou arrondie, selon le contexte de l'encadrement."],
+
+    ["Vitrage", "Surface transparente placée devant une œuvre encadrée pour la protéger de la poussière et des contacts."]
+  ],
+
+  "Collage, adhésifs et finitions": [
+
+    ["Adhésif neutre", "Adhésif formulé pour limiter les risques d'altération liés à l'acidité. Il est notamment recherché pour certains travaux de conservation et d'encadrement."],
+
+    ["Colle vinylique", "Colle à base de polymère vinylique, couramment utilisée pour le papier, le carton, le bois et certains travaux créatifs."],
+
+    ["Colle repositionnable", "Colle permettant de déplacer ou repositionner temporairement certains éléments avant fixation définitive. Les propriétés dépendent du fabricant."],
+
+    ["Colle en spray", "Adhésif pulvérisé qui permet de couvrir une surface de manière relativement régulière. Il existe des versions permanentes ou repositionnables."],
+
+    ["Colle contact", "Colle qui nécessite généralement une application sur les deux surfaces et un temps d'attente avant assemblage. Elle offre une prise rapide."],
+
+    ["Colle époxy", "Colle bi-composant qui durcit après mélange de deux éléments. Elle peut offrir une forte résistance sur les matériaux compatibles."],
+
+    ["Colle textile", "Adhésif formulé pour assembler certains tissus. Sa résistance au lavage et sa souplesse varient selon le produit."],
+
+    ["Colle papier", "Colle destinée à l'assemblage du papier et du carton. Elle peut être liquide, en bâton ou en spray."],
+
+    ["Colle repositionnable en spray", "Adhésif pulvérisé qui permet de maintenir temporairement une feuille ou un élément avant fixation définitive."],
+
+    ["Marouflage", "Action de coller une feuille, une toile ou un papier sur un support rigide ou sur un autre support afin de le stabiliser."],
+
+    ["Vernis mat", "Vernis de finition qui réduit les reflets et donne un aspect peu brillant à la surface."],
+
+    ["Vernis satiné", "Vernis de finition offrant un niveau de brillance intermédiaire entre le mat et le brillant."],
+
+    ["Vernis brillant", "Vernis qui augmente la réflexion de la lumière et donne un aspect lustré à la surface."],
+
+    ["Vernis de retouche", "Vernis léger utilisé notamment en peinture à l'huile pour uniformiser temporairement l'aspect d'une surface ou raviver certaines zones."],
+
+    ["Vernis définitif", "Vernis destiné à constituer une couche de finition durable. Il s'applique généralement lorsque la peinture a suffisamment séché selon les recommandations du fabricant."],
+
+    ["Carton plume", "Panneau léger composé d'une âme en mousse prise entre deux feuilles de carton, utilisé pour le montage, les présentations et les maquettes."],
+
+    ["pH neutre", "Se dit d'un matériau dont le pH est proche de 7. Pour la conservation, on recherche souvent des matériaux sans acide ou à réserve alcaline selon l'œuvre."],
+
+    ["Protection de surface", "Produit ou matériau destiné à limiter les effets de l'humidité, des frottements, de la poussière ou d'autres agressions sur une œuvre."]
+  ],
+
+  "Transport, rangement et matériel d'atelier": [
+
+    ["Carton à dessin", "Pochette ou étui rigide destiné au transport et au rangement de feuilles, dessins et travaux plats. Il existe en différents formats."],
+
+    ["Portfolio", "Porte-documents ou étui destiné à transporter des dessins, planches, photographies ou œuvres sur papier."],
+
+    ["Tube à dessin", "Tube rigide ou extensible qui protège et transporte des feuilles roulées. Il convient aux grands formats qui ne peuvent pas être pliés."],
+
+    ["Pochette à rabats", "Pochette de rangement avec des rabats qui maintiennent les feuilles en place et limitent les risques de chute."],
+
+    ["Valise d'artiste", "Mallette compartimentée permettant de transporter peintures, pinceaux, crayons et accessoires de manière organisée."],
+
+    ["Chevalet de campagne", "Chevalet pliant ou transportable conçu pour travailler hors de l'atelier, notamment en extérieur."],
+
+    ["Chevalet de table", "Petit chevalet posé sur une table ou un bureau. Il permet de maintenir une toile ou un panneau de petit format."],
+
+    ["Chevalet d'atelier", "Chevalet stable destiné à maintenir une toile ou un panneau pendant le travail. Il peut être réglable en hauteur et en inclinaison."],
+
+    ["Sacoche à pinceaux", "Étui compartimenté qui protège et transporte les pinceaux en évitant d'écraser leurs poils."],
+
+    ["Étui à crayons", "Pochette ou rangement destiné à organiser et protéger les crayons et outils graphiques."],
+
+    ["Papier intercalaire", "Feuille placée entre deux œuvres pour éviter les frottements, les transferts de matière ou les contacts directs."],
+
+    ["Papier cristal", "Papier translucide utilisé pour protéger certaines surfaces et séparer des feuilles, selon sa compatibilité avec l'œuvre."],
+
+    ["Coins de protection", "Pièces qui protègent les angles d'une œuvre ou d'un carton pendant le transport et le stockage."],
+
+    ["Mousse de calage", "Matériau souple utilisé pour immobiliser et protéger les objets dans un emballage."],
+
+    ["Tube télescopique", "Tube dont la longueur peut être ajustée pour transporter différents formats de papier."],
+
+    ["Boîte d'atelier", "Boîte de rangement destinée à organiser le matériel de peinture, dessin ou loisirs créatifs."],
+
+    ["Organiseur", "Accessoire de rangement permettant de classer et de retrouver rapidement les petits outils et consommables."],
+
+    ["Chevalet de campagne", "Chevalet transportable conçu pour permettre de peindre ou dessiner en extérieur."]
+  ]
+
+};
+
+
+/* -------------------------------------------------------
+   AFFICHAGE DES CATÉGORIES ET DES TERMES
+------------------------------------------------------- */
+
+const content = document.getElementById("lexiqueContent");
+
+function afficherLexique() {
+  content.innerHTML = "";
+
+  for (const [categorie, termes] of Object.entries(lexique)) {
+    const section = document.createElement("section");
+    section.className = "card lexique-section";
+
+    const titre = document.createElement("h2");
+    titre.textContent = categorie;
+
+    const liste = document.createElement("dl");
+    liste.className = "lexique-list";
+
+    termes.forEach(([terme, definition]) => {
+      const entree = document.createElement("div");
+      entree.className = "lexique-entry";
+
+      const dt = document.createElement("dt");
+      dt.textContent = terme;
+
+      const dd = document.createElement("dd");
+      dd.textContent = definition;
+
+      entree.append(dt, dd);
+      liste.append(entree);
+    });
+
+    section.append(titre, liste);
+    content.append(section);
+  }
+}
+
+
+/* -------------------------------------------------------
+   RECHERCHE
+------------------------------------------------------- */
+
+const searchInput = document.getElementById("lexiqueSearch");
+const count = document.getElementById("lexiqueCount");
+const empty = document.getElementById("lexiqueEmpty");
+const resultsTitle = document.getElementById("lexiqueResultsTitle");
+
+function normaliser(texte) {
+  return texte
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function filtrerLexique() {
+  const recherche = normaliser(searchInput.value);
+  const sections = [...document.querySelectorAll(".lexique-section")];
+
+  let nombreVisible = 0;
+  let nombreTotal = 0;
+
+  sections.forEach(section => {
+    const entrees = [...section.querySelectorAll(".lexique-entry")];
+    let resultatDansCategorie = 0;
+
+    entrees.forEach(entree => {
+      nombreTotal++;
+
+      const terme = entree.querySelector("dt").textContent;
+      const definition = entree.querySelector("dd").textContent;
+
+      const texteComplet = normaliser(terme + " " + definition);
+
+      const correspond = recherche === "" || texteComplet.includes(recherche);
+
+      /*
+        On masque uniquement l'entrée qui ne correspond pas.
+        La règle CSS [hidden] garantit que display:grid ne la réaffiche pas.
+      */
+      entree.hidden = !correspond;
+
+      if (correspond) {
+        nombreVisible++;
+        resultatDansCategorie++;
+      }
+    });
+
+    /*
+      Une catégorie entière disparaît uniquement si aucun terme
+      de cette catégorie ne correspond à la recherche.
+    */
+    section.hidden = resultatDansCategorie === 0;
+  });
+
+  if (recherche === "") {
+    count.textContent = nombreTotal + " termes répertoriés";
+    resultsTitle.textContent = "";
+  } else {
+    count.textContent =
+      nombreVisible +
+      (nombreVisible > 1 ? " termes trouvés" : " terme trouvé");
+
+    resultsTitle.textContent =
+      "Résultats de recherche pour : " + searchInput.value;
+  }
+
+  empty.style.display = nombreVisible === 0 ? "block" : "none";
+}
+
+afficherLexique();
+
+searchInput.addEventListener("input", filtrerLexique);
+
+filtrerLexique();
+
+</script>
 
 </body>
 </html>
