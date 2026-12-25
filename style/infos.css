@@ -30,7 +30,7 @@
 .empty-state{padding:22px;border:1px dashed #c9c4bb;border-radius:5px;color:var(--couleur-texte-secondaire);background:rgba(255,255,255,.25)}
 .meeting-date{color:var(--couleur-texte-secondaire);font-size:12px}
 .meeting-card h3{margin-top:5px}
-.meeting-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:15px}
+.meeting-columns{display:grid;grid-template-columns:1fr;gap:16px;margin-top:15px}
 .meeting-columns section{min-width:0;padding:13px;background:#eae7e0;border-radius:4px}
 .meeting-columns h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
 .meeting-columns p{margin:0;overflow-wrap:anywhere}
