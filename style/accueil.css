@@ -35,7 +35,7 @@ body {
 
 /* HEADER ANTHRACITE */
 .home-header {
-  width: 100vw;
+  width: 80vw;
   margin: 0 calc(50% - 50vw) 38px;
   padding: 35px 20px 30px;
   text-align: center;
