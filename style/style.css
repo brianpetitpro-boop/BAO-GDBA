@@ -598,9 +598,18 @@ td:first-child {
     gap: 5px;
   }
 
-  .melange-rectangle {
-    height: 42px;
-  }
+.melange-rectangle {
+    display: block !important;
+    width: 100%;
+    min-width: 50px;
+    height: 55px;
+    min-height: 55px;
+    border-radius: 7px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    margin-bottom: 8px;
+    opacity: 1;
+    visibility: visible;
+}
 
   .melange-couleur span {
     font-size: 0.7rem;
