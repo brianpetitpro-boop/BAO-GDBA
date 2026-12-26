@@ -1,325 +1,340 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les pigments — Ressources | BAO-GDBA</title>
+  <title>BAO GDBA — Les pigments</title>
+
+  <!-- Feuille de style principale du site -->
+  <link rel="stylesheet" href="../../style/style.css?v=5">
+  <link rel="icon" href="../../ressources/logo-palette.png">
 
   <style>
-    :root {
-      --ink: #292824;
-      --muted: #77736b;
-      --paper: #f7f5f0;
-      --surface: #fffefa;
-      --line: #dedbd2;
-      --accent: #a64f36;
-      --accent-soft: #f1e5de;
-      --header: #302f2b;
-      --radius: 10px;
-    }
+    /* Styles spécifiques à la page pigments */
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.55;
-    }
-
-    a { color: inherit; }
-
-    .page {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 34px 0 64px;
-    }
-
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--accent);
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.1;
-      letter-spacing: -.045em;
-    }
-
-    .intro {
-      max-width: 720px;
-      margin: 16px 0 26px;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-
-    .breadcrumb {
-      display: flex;
-      gap: 9px;
-      align-items: center;
-      margin-bottom: 34px;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .breadcrumb a { text-decoration: none; }
-    .breadcrumb a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .toolbar {
+    .pigment-controls {
       display: grid;
-      grid-template-columns: minmax(220px, 1fr) auto;
+      grid-template-columns: 1fr 180px;
       gap: 12px;
-      padding: 16px;
-      margin: 28px 0 18px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      align-items: end;
+      margin-bottom: 16px;
     }
 
-    .search-wrap label,
-    .filter-wrap label {
-      display: block;
-      margin-bottom: 5px;
-      font-size: .78rem;
-      font-weight: 700;
-      color: var(--muted);
+    .pigment-controls label {
+      margin-top: 0;
     }
 
-    input, select {
+    .pigment-count {
+      color: var(--couleur-texte-secondaire);
+      font-size: 13px;
+      margin: 12px 0;
+    }
+
+    .pigment-table-wrapper {
       width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      color: var(--ink);
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font: inherit;
+      overflow-x: auto;
     }
 
-    input:focus, select:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .filter-wrap { min-width: 190px; }
-
-    .result-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0 2px 12px;
-      color: var(--muted);
-      font-size: .86rem;
-    }
-
-    .table-shell {
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-
-    .table-scroll { overflow-x: auto; }
-
-    table {
+    table.pigment-table {
       width: 100%;
+      min-width: 650px;
+      table-layout: auto;
       border-collapse: collapse;
+    }
+
+    .pigment-table th {
+      background: var(--couleur-entete);
+      color: #f3f0e9;
+      padding: 12px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .pigment-table th:first-child,
+    .pigment-table td:first-child {
+      width: 85px;
       text-align: left;
     }
 
-    thead {
-      color: #fff;
-      background: var(--header);
+    .pigment-table th:nth-child(2),
+    .pigment-table td:nth-child(2) {
+      width: 115px;
+      text-align: left;
     }
 
-    th {
-      padding: 14px 16px;
-      font-size: .76rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      white-space: nowrap;
+    .pigment-table th:nth-child(3),
+    .pigment-table td:nth-child(3) {
+      width: 30%;
+      text-align: left;
     }
 
-    td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-      font-size: .93rem;
+    .pigment-table th:last-child,
+    .pigment-table td:last-child {
+      width: auto;
+      padding-right: 13px;
+      text-align: left;
     }
 
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: #f8f2ed; }
+    .pigment-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--couleur-bordure);
+      vertical-align: middle;
+    }
 
-    td:first-child {
-      width: 105px;
+    .pigment-table tbody tr:nth-child(even) {
+      background: #e8e5de;
+    }
+
+    .pigment-table tbody tr:hover {
+      background: #dedad2;
+    }
+
+    /* Codes pigmentaires */
+
+    .pigment-code {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 3px;
+      background: #dedad2;
+      color: #514d46;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .code {
-      display: inline-block;
-      padding: 3px 7px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-radius: 4px;
-      font-size: .82rem;
+    /* Couleurs des noms de pigments */
+
+    .pigment-name {
+      font-weight: 650;
     }
 
-    .origin { color: var(--muted); }
+    .pigment-blue {
+      color: #315d91;
+    }
 
-    .empty {
+    .pigment-red {
+      color: #a43838;
+    }
+
+    .pigment-yellow {
+      color: #92700b;
+    }
+
+    .pigment-green {
+      color: #47764d;
+    }
+
+    .pigment-orange {
+      color: #b65b24;
+    }
+
+    .pigment-violet {
+      color: #77518e;
+    }
+
+    .pigment-brown {
+      color: #79513b;
+    }
+
+    .pigment-black {
+      color: #292824;
+    }
+
+    .pigment-white {
+      color: #77736b;
+    }
+
+    .pigment-neutral {
+      color: var(--couleur-texte);
+    }
+
+    .pigment-empty {
       display: none;
-      padding: 28px;
-      color: var(--muted);
+      padding: 22px;
+      color: var(--couleur-texte-secondaire);
       text-align: center;
     }
 
-    .note {
-      margin: 20px 2px 0;
-      color: var(--muted);
-      font-size: .85rem;
+    .pigment-info {
+      margin-top: 18px;
+      color: var(--couleur-texte-secondaire);
+      font-size: 13px;
+      line-height: 1.6;
     }
 
-    .source {
-      margin-top: 30px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .85rem;
+    .pigment-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 15px;
+      margin-top: 15px;
+      font-size: 12px;
     }
 
-    .source a { color: var(--accent); }
+    .pigment-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
 
-    @media (max-width: 650px) {
-      .page {
-        width: min(100% - 24px, 1120px);
-        padding-top: 22px;
+    .pigment-legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    @media (max-width: 600px) {
+      .pigment-controls {
+        grid-template-columns: 1fr;
+        gap: 4px;
       }
 
-      .toolbar { grid-template-columns: 1fr; }
-      th, td { padding: 11px 12px; }
-
-      .result-line {
-        flex-direction: column;
-        gap: 3px;
+      table.pigment-table {
+        min-width: 650px;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="page">
 
-    <nav class="breadcrumb" aria-label="Fil d’Ariane">
-      <a href="../../index.html">Ressources</a>
-      <span>›</span>
-      <span aria-current="page">Pigments</span>
-    </nav>
-
-    <header>
-      <p class="eyebrow">Ressources · Arts plastiques</p>
-
-      <h1>Les pigments</h1>
-
-      <p class="intro">
-        Tableau de référence des pigments utilisés en peinture :
-        codes Colour Index, origine, noms usuels et compositions.
-        Utilise la recherche ou le filtre pour retrouver rapidement
-        un pigment.
-      </p>
-    </header>
-
-    <section class="toolbar" aria-label="Outils de recherche">
-
-      <div class="search-wrap">
-        <label for="search">Rechercher un pigment</label>
-        <input
-          id="search"
-          type="search"
-          placeholder="Ex. : outremer, PB29, oxyde de fer…"
-          autocomplete="off"
-        >
-      </div>
-
-      <div class="filter-wrap">
-        <label for="origin">Filtrer par origine</label>
-        <select id="origin">
-          <option value="">Toutes les origines</option>
-          <option>Organique</option>
-          <option>Minéral</option>
-          <option>Animal</option>
-          <option>Végétal</option>
-        </select>
-      </div>
-
-    </section>
-
-    <div class="result-line">
-      <span id="count" aria-live="polite">
-        Chargement du tableau…
-      </span>
-      <span>Classement par code pigmentaire</span>
+  <!-- EN-TÊTE DU SITE -->
+  <header>
+    <div>
+      <h1>RESSOURCES</h1>
+      <p>Compilation de toutes les ressources utiles sur le matériel et la pratique de l'art</p>
     </div>
 
-    <section class="table-shell" aria-label="Tableau des pigments">
+    <a class="btn secondary" href="../ressources.html">Ressources</a>
+    <a class="btn secondary" href="../../index.html">BAO</a>
+  </header>
 
-      <div class="table-scroll">
-        <table>
+  <main class="home">
+
+    <section class="card">
+
+      <h2>Les pigments</h2>
+
+      <p class="small">
+        Liste des pigments utilisés dans le domaine des arts plastiques.
+        Les codes Colour Index permettent d'identifier la composition
+        des couleurs indépendamment de leur appellation commerciale.
+      </p>
+
+      <!-- RECHERCHE ET FILTRES -->
+
+      <div class="pigment-controls">
+
+        <div>
+          <label for="pigment-search">Rechercher un pigment</label>
+          <input
+            type="search"
+            id="pigment-search"
+            placeholder="Nom, code, composition..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div>
+          <label for="pigment-filter">Origine</label>
+          <select id="pigment-filter">
+            <option value="">Toutes</option>
+            <option value="Organique">Organique</option>
+            <option value="Minéral">Minéral</option>
+            <option value="Animal">Animal</option>
+            <option value="Végétal">Végétal</option>
+          </select>
+        </div>
+
+      </div>
+
+      <p class="pigment-count" id="pigment-count" aria-live="polite"></p>
+
+      <!-- TABLEAU -->
+
+      <div class="pigment-table-wrapper">
+
+        <table class="pigment-table">
+
           <thead>
             <tr>
-              <th scope="col">Code</th>
-              <th scope="col">Origine</th>
-              <th scope="col">Nom usuel</th>
-              <th scope="col">Composition</th>
+              <th>N°</th>
+              <th>Origine</th>
+              <th>Nom usuel</th>
+              <th>Composition</th>
             </tr>
           </thead>
 
-          <tbody id="pigment-rows"></tbody>
+          <tbody id="pigment-list"></tbody>
+
         </table>
+
+        <p class="pigment-empty" id="pigment-empty">
+          Aucun pigment trouvé.
+        </p>
+
       </div>
 
-      <p class="empty" id="empty">
-        Aucun pigment ne correspond à cette recherche.
-      </p>
+      <!-- LÉGENDE -->
+
+      <div class="pigment-legend">
+        <span><i style="background:#315d91"></i>Bleus</span>
+        <span><i style="background:#a43838"></i>Rouges</span>
+        <span><i style="background:#92700b"></i>Jaunes</span>
+        <span><i style="background:#47764d"></i>Verts</span>
+        <span><i style="background:#b65b24"></i>Oranges</span>
+        <span><i style="background:#77518e"></i>Violets</span>
+        <span><i style="background:#79513b"></i>Bruns</span>
+        <span><i style="background:#292824"></i>Noirs</span>
+        <span><i style="background:#aaa69e"></i>Blancs</span>
+      </div>
+
+      <div class="pigment-info">
+        <strong>À propos du Colour Index :</strong>
+        les lettres identifient la famille chromatique du pigment :
+        PB (bleu), PR (rouge), PY (jaune), PG (vert), PO (orange),
+        PV (violet), PBr (brun), PBk (noir) et PW (blanc).
+
+        <br><br>
+
+        Les couleurs affichées sur les noms sont indicatives :
+        elles servent à faciliter la lecture et ne représentent
+        pas une reproduction exacte de la teinte réelle du pigment.
+      </div>
 
     </section>
 
-    <p class="note">
-      À noter : l’origine indique la famille générale du pigment.
-      La composition et les appellations peuvent varier selon les
-      formulations et les fabricants.
-    </p>
+    <section class="card">
 
-    <footer class="source">
-      Source du tableau :
-      <a
-        href="https://fr.wikipedia.org/wiki/Liste_de_couleurs_(pigments)"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Wikipédia — Liste de couleurs (pigments)
-      </a>.
-      Les codes sont ceux du Colour Index.
-      Page conçue pour les ressources du BAO-GDBA.
-    </footer>
+      <p class="small">
+        Source :
+        <a
+          href="https://fr.wikipedia.org/wiki/Liste_de_couleurs_(pigments)"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Wikipédia — Liste de couleurs (pigments)
+        </a>.
+      </p>
+
+    </section>
 
   </main>
 
   <script>
-    // Tableau des pigments
-    // Format : Code / Origine / Nom usuel / Composition
+
+    /*
+      TABLEAU DES PIGMENTS
+
+      Format :
+      [Code, Origine, Nom usuel, Composition]
+    */
 
     const pigments = [
+
+      // BLEUS
+
       ["PB15","Organique","Bleu phtalo","Phtalocyanine de cuivre"],
       ["PB16","Organique","Turquoise de phtalo","Phtalocyanine"],
       ["PB27","Minéral","Bleu de Prusse","Ferrocyanure de fer"],
@@ -332,6 +347,8 @@
       ["PB66","Organique","Indigo","Indigo synthétique"],
       ["PB72","Minéral","Bleu de cobalt foncé","Aluminate de cobalt et zinc"],
       ["PB74","Minéral","Bleu de cobalt foncé","Silicate de cobalt et zinc"],
+
+      // ROUGES
 
       ["NR4","Animal","Carmin","Laque de cochenille"],
       ["NR9","Végétal","Laque de garance véritable","Laque de garance naturelle"],
@@ -361,6 +378,8 @@
       ["PR254","Organique","Rouge DPP/pyrrole","Dicéto pyrrolo pyrrole"],
       ["PR255","Organique","Rouge DPP/pyrrole","Dicéto pyrrolo pyrrole"],
       ["PR264","Organique","Rouge DPP/pyrrole","Dicéto pyrrolo pyrrole"],
+
+      // JAUNES
 
       ["PY1","Organique","Jaune Hansa","Azoïque (Hansa)"],
       ["PY3","Organique","Jaune Hansa","Azoïque (Hansa)"],
@@ -397,6 +416,8 @@
       ["PY184","Minéral","Jaune de bismuth","Vanadate de bismuth"],
       ["PY216","Minéral","Jaune d’oxydes mixtes","Oxydes d’étain, titane, zinc, antimoine"],
 
+      // VERTS
+
       ["PG7","Organique","Vert de phtalo (nuance bleue)","Phtalocyanine de cuivre"],
       ["PG8","Organique","Vert naphtol","Vert nitroso-naphtol"],
       ["PG17","Minéral","Vert oxyde de chrome","Oxyde de chrome (non hydraté)"],
@@ -406,6 +427,8 @@
       ["PG26","Minéral","Vert de cobalt chrome","Oxydes de chrome cobalt"],
       ["PG36","Organique","Vert de phtalo (nuance jaune)","Phtalocyanine de cuivre chloro-bromée"],
       ["PG50","Minéral","Vert de cobalt titane","Oxydes de cobalt et titane"],
+
+      // ORANGES
 
       ["PO20","Minéral","Orange de cadmium","Sulfo-séléniure de cadmium"],
       ["PO36","Organique","Orange benzimidazolone","Azoïque (benzimidazolone)"],
@@ -418,6 +441,8 @@
       ["PO71","Organique","Orange DPP/pyrrole","Dicéto pyrrolo pyrrole"],
       ["PO73","Organique","Orange DPP/pyrrole","Dicéto pyrrolo pyrrole"],
 
+      // VIOLETS
+
       ["PV14","Minéral","Violet de cobalt","Phosphate de cobalt"],
       ["PV15","Minéral","Violet d’outremer","Aluminosilicate de sodium soufré"],
       ["PV16","Minéral","Violet de manganèse","Phosphate de manganèse"],
@@ -425,6 +450,8 @@
       ["PV23","Organique","Violet de dioxazine","Dioxazine carboazole"],
       ["PV29","Organique","Violet de pérylène","Pérylène"],
       ["PV42","Organique","Rose de quinacridone","Quinacridone"],
+
+      // BRUNS
 
       ["PBr7","Minéral","Terre de Sienne","Terres (oxydes de fer naturels et brûlés)"],
       ["PBr7","Minéral","Terre d’ombre","Terres (oxydes de fer et de manganèse naturels et brûlés)"],
@@ -434,6 +461,8 @@
       ["PBr25","Organique","Brun benzimidazolone","Azoïque (benzimidazolone)"],
       ["PBr33","Minéral","Brun spinelle","Oxydes de zinc, fer et chrome"],
       ["PBr41","Organique","Brun azoïque","Disazoïque de condensation"],
+
+      // NOIRS
 
       ["PBk1","Organique","Noir d’aniline","Indamine"],
       ["NBk6","Minéral","Bitume","Gilsonite"],
@@ -445,56 +474,133 @@
       ["PBk28","Minéral","Noir spinelle","Oxydes de cuivre, chrome et manganèse"],
       ["PBk31","Organique","Noir de pérylène","Pérylène"],
 
+      // BLANCS
+
       ["PW1","Minéral","Blanc d’argent/de plomb","Carbonate basique de plomb"],
       ["PW4","Minéral","Blanc de zinc","Oxyde de zinc"],
       ["PW5","Minéral","Blanc de lithopone","Sulfure de zinc et sulfate de baryum"],
       ["PW6","Minéral","Blanc de titane","Dioxyde de titane"],
       ["PW7","Minéral","Blanc de sulfure de zinc","Sulfure de zinc"],
       ["PW18","Minéral","Blanc de craie","Carbonate de calcium"]
+
     ];
 
-    const tbody = document.getElementById("pigment-rows");
-    const search = document.getElementById("search");
-    const origin = document.getElementById("origin");
-    const count = document.getElementById("count");
-    const empty = document.getElementById("empty");
 
-    function render() {
-      const term = search.value.trim().toLocaleLowerCase("fr");
-      const selectedOrigin = origin.value;
+    // DÉTERMINER LA COULEUR DU NOM SELON LE CODE
 
-      const filtered = pigments.filter(
-        ([code, family, name, composition]) => {
-          const content = [
-            code, family, name, composition
-          ].join(" ").toLocaleLowerCase("fr");
+    function getPigmentColor(code) {
 
-          return content.includes(term) &&
-            (!selectedOrigin || family === selectedOrigin);
-        }
-      );
+      if (code.startsWith("PBk") || code.startsWith("NBk")) {
+        return "pigment-black";
+      }
 
-      tbody.innerHTML = filtered.map(
-        ([code, family, name, composition]) => `
-          <tr>
-            <td><span class="code">${code}</span></td>
-            <td class="origin">${family}</td>
-            <td>${name}</td>
-            <td>${composition}</td>
-          </tr>
-        `
-      ).join("");
+      if (code.startsWith("PBr") || code.startsWith("NBr")) {
+        return "pigment-brown";
+      }
 
-      count.textContent =
-        `${filtered.length} pigment${filtered.length > 1 ? "s" : ""} affiché${filtered.length > 1 ? "s" : ""} sur ${pigments.length}`;
+      if (code.startsWith("PW")) {
+        return "pigment-white";
+      }
 
-      empty.style.display = filtered.length ? "none" : "block";
+      const colors = {
+        PB: "pigment-blue",
+        PR: "pigment-red",
+        PY: "pigment-yellow",
+        PG: "pigment-green",
+        PO: "pigment-orange",
+        PV: "pigment-violet",
+        NR: "pigment-red"
+      };
+
+      return colors[code.substring(0, 2)] || "pigment-neutral";
     }
 
-    search.addEventListener("input", render);
-    origin.addEventListener("change", render);
 
-    render();
+    // AFFICHAGE DU TABLEAU
+
+    const list = document.getElementById("pigment-list");
+    const search = document.getElementById("pigment-search");
+    const filter = document.getElementById("pigment-filter");
+    const counter = document.getElementById("pigment-count");
+    const empty = document.getElementById("pigment-empty");
+
+
+    function displayPigments() {
+
+      const searchValue = search.value
+        .trim()
+        .toLocaleLowerCase("fr");
+
+      const selectedOrigin = filter.value;
+
+      const filtered = pigments.filter(pigment => {
+
+        const content = pigment.join(" ")
+          .toLocaleLowerCase("fr");
+
+        const matchesSearch = content.includes(searchValue);
+
+        const matchesOrigin =
+          !selectedOrigin || pigment[1] === selectedOrigin;
+
+        return matchesSearch && matchesOrigin;
+
+      });
+
+
+      // Création des lignes
+
+      list.innerHTML = filtered.map(pigment => {
+
+        const [code, origin, name, composition] = pigment;
+
+        const colorClass = getPigmentColor(code);
+
+        return `
+          <tr>
+            <td>
+              <span class="pigment-code">${code}</span>
+            </td>
+
+            <td>${origin}</td>
+
+            <td>
+              <span class="pigment-name ${colorClass}">
+                ${name}
+              </span>
+            </td>
+
+            <td>${composition}</td>
+          </tr>
+        `;
+
+      }).join("");
+
+
+      // Compteur
+
+      counter.textContent =
+        `${filtered.length} pigment(s) affiché(s) sur ${pigments.length}`;
+
+
+      // Aucun résultat
+
+      empty.style.display =
+        filtered.length === 0 ? "block" : "none";
+
+    }
+
+
+    // ÉVÉNEMENTS
+
+    search.addEventListener("input", displayPigments);
+    filter.addEventListener("change", displayPigments);
+
+    // Premier affichage
+
+    displayPigments();
+
   </script>
+
 </body>
 </html>
